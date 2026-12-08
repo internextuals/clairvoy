@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: aws
+name: Amazon Web Services
+categories:
+  - hyperscaler_ai
+  - coding_assistant
+headquarters: US
+homepage: https://aws.amazon.com/bedrock/
+docs_root: https://docs.aws.amazon.com/bedrock/
+trust_center: https://aws.amazon.com/compliance/
+notes: Hyperscaler AI platform (Amazon Bedrock) and developer tooling (Kiro).

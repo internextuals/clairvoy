@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clairvoy.dev/schemas/endpoint.json",
+  "title": "Endpoints",
+  "description": "An array of endpoints operated by a single provider. One file per provider under endpoints/.",
+  "type": "array",
+  "minItems": 1,
+  "items": { "$ref": "#/$defs/endpoint" },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "host_pattern",
+        "match_type",
+        "provider",
+        "provider_category",
+        "endpoint_purpose",
+        "confidence",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EP-[A-Z0-9]+-\\d{4}$",
+          "description": "Optional stable endpoint ID."
+        },
+        "host_pattern": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Hostname or pattern. Interpretation depends on match_type."
+        },
+        "match_type": {
+          "type": "string",
+          "enum": ["exact", "suffix", "regex"]
+        },
+        "protocols": {
+          "type": "array",
+          "default": ["https"],
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["https", "http", "wss", "ws"] }
+        },
+        "ports": {
+          "type": "array",
+          "default": [443],
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 65535 }
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Provider id; must match a file in providers/."
+        },
+        "provider_category": {
+          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/providerCategory"
+        },
+        "endpoint_purpose": {
+          "type": "string",
+          "enum": [
+            "inference",
+            "web_ui",
+            "telemetry",
+            "model_download",
+            "console",
+            "auth",
+            "cdn_assets",
+            "file_upload"
+          ]
+        },
+        "shared_infrastructure": {
+          "type": "boolean",
+          "default": false,
+          "description": "True if this host is also used by non-AI workloads (e.g., generic CDN or shared cloud domain)."
+        },
+        "confidence": {
+          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+        },
+        "auth_dependencies": {
+          "type": "array",
+          "default": [],
+          "items": { "type": "string" },
+          "description": "Other endpoints required for auth (e.g., OAuth flow)."
+        },
+        "first_added": {
+          "type": "string",
+          "format": "date"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "deprecated_at": {
+          "type": ["string", "null"],
+          "format": "date",
+          "default": null
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "format": "uri" }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

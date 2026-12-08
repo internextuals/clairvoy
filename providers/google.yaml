@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: google
+name: Google
+categories:
+  - frontier_lab_api
+  - frontier_lab_ui
+  - hyperscaler_ai
+headquarters: US
+homepage: https://about.google
+docs_root: https://ai.google.dev/docs
+trust_center: https://safety.google/cybersecurity-advancements

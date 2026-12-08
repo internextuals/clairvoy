@@ -1,0 +1,17 @@
+# Go binaries & temp build outputs
+/clairvoy
+/clv
+/dist-tmp/
+
+# Python tooling
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: openrouter
+name: OpenRouter
+categories:
+  - aggregator
+headquarters: US
+homepage: https://openrouter.ai
+docs_root: https://openrouter.ai/docs
+trust_center: https://trust.openrouter.ai
+notes: Unified LLM API aggregator routing requests across multiple frontier and open-weight model providers.

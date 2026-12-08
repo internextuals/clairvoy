@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: kiro
+name: AWS Kiro
+categories:
+  - coding_assistant
+headquarters: US
+homepage: https://kiro.dev
+docs_root: https://kiro.dev/docs
+notes: AWS's spec-driven agentic IDE and CLI (kiro-cli) built on Amazon Bedrock.

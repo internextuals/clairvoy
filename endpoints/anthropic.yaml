@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: api.anthropic.com
+  match_type: exact
+  provider: anthropic
+  provider_category: frontier_lab_api
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.claude.com/en/api/overview
+    - https://docs.claude.com/en/api/getting-started
+  notes: Primary Messages API host for direct Anthropic API access.
+
+- host_pattern: claude.ai
+  match_type: suffix
+  provider: anthropic
+  provider_category: frontier_lab_ui
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://claude.ai
+    - https://support.anthropic.com/en/articles/8114523-how-can-i-access-claude
+  notes: Consumer web UI. Suffix match also covers regional and asset subdomains.
+
+- host_pattern: console.anthropic.com
+  match_type: exact
+  provider: anthropic
+  provider_category: frontier_lab_api
+  endpoint_purpose: console
+  confidence: verified_vendor_docs
+  sources:
+    - https://console.anthropic.com
+    - https://docs.claude.com/en/api/getting-started
+  notes: Developer console for API key management, billing, and workbench.
+
+- host_pattern: claude.com
+  match_type: suffix
+  provider: anthropic
+  provider_category: frontier_lab_api
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://code.claude.com/docs/en/network-config
+  notes: Anthropic Claude product, documentation, and sign-in redirect domain.
+
+- host_pattern: platform.claude.com
+  match_type: exact
+  provider: anthropic
+  provider_category: frontier_lab_api
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://code.claude.com/docs/en/network-config
+  notes: Anthropic Console OAuth token exchange, refresh, and revocation endpoint.
+
+- host_pattern: sso.claude.com
+  match_type: exact
+  provider: anthropic
+  provider_category: frontier_lab_api
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://code.claude.com/docs/en/network-config
+  notes: Enterprise SSO sign-in endpoint for Claude.ai and Claude Code.

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: General questions and discussion
+    url: https://github.com/internextuals/clairvoy/discussions
+    about: For non-contribution questions about clairvoy, detection strategy, or the data model.

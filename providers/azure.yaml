@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: azure
+name: Microsoft Azure
+categories:
+  - hyperscaler_ai
+headquarters: US
+homepage: https://ai.azure.com
+docs_root: https://learn.microsoft.com/en-us/azure/ai-foundry/
+trust_center: https://www.microsoft.com/en-us/trust-center
+notes: Hyperscaler AI platform (Microsoft Foundry / Azure AI Foundry and Azure OpenAI).

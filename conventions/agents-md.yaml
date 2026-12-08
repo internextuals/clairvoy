@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schemas/convention.schema.json
+id: agents-md
+name: AGENTS.md
+description: Shared repository-level markdown instruction file read by AI coding harnesses.
+homepage: https://agents.md
+artifacts:
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/AGENTS.md
+        - <workspace>/AGENTS.override.md
+    confidence: verified_vendor_docs
+    notes: Root and override agent instruction files in project repositories.
+sources:
+  - https://agents.md

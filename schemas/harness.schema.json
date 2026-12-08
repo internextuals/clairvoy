@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clairvoy.dev/schemas/harness.json",
+  "title": "Harness",
+  "description": "An AI harness (coding agent, IDE, desktop app, extension, or local runtime) that wraps model inference with user interaction, local state, or tool execution. Captures multi-OS installations, agentic artifacts (MCP, skills, plugins, hooks, policies, credentials, transcripts), and network modes.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "vendor",
+    "homepage",
+    "open_source",
+    "categories",
+    "surfaces",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable slug; matches the filename."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "vendor": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Vendor or maintainer slug."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated", "sunset"],
+      "default": "active"
+    },
+    "status_notes": { "type": "string" },
+    "homepage": { "type": "string", "format": "uri" },
+    "repository": { "type": "string", "format": "uri" },
+    "open_source": { "type": "boolean" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/providerCategory"
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/surface" }
+    },
+    "related_harnesses": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "supports_conventions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "listening_ports": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/listeningPort" }
+    },
+    "installations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/installation" }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "modes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/mode" }
+    },
+    "byok_providers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "supports_local_endpoints": { "type": "boolean" },
+    "supports_custom_openai_base_url": { "type": "boolean" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "format": "uri" }
+    },
+    "first_added": { "type": "string", "format": "date" },
+    "last_verified": { "type": "string", "format": "date" },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "surface": {
+      "type": "string",
+      "enum": ["cli", "ide", "desktop_app", "ide_extension", "daemon_service", "web"]
+    },
+    "installMethod": {
+      "type": "string",
+      "enum": [
+        "dmg_pkg",
+        "msi_exe",
+        "ms_store",
+        "homebrew",
+        "winget",
+        "scoop",
+        "chocolatey",
+        "apt_rpm",
+        "appimage_tarball",
+        "native_installer",
+        "npm",
+        "pip_uv",
+        "cargo",
+        "git_clone",
+        "vscode_extension",
+        "jetbrains_plugin",
+        "web_saas"
+      ]
+    },
+    "osSlug": {
+      "type": "string",
+      "enum": ["macos", "windows", "linux", "web"]
+    },
+    "listeningPort": {
+      "type": "object",
+      "required": ["port", "protocol", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "protocol": { "type": "string", "enum": ["tcp", "udp"] },
+        "bind_scope": { "type": "string", "enum": ["loopback", "lan_optional"] },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "installation": {
+      "type": "object",
+      "required": ["surface", "method", "os"],
+      "additionalProperties": false,
+      "properties": {
+        "surface": { "$ref": "#/$defs/surface" },
+        "method": { "$ref": "#/$defs/installMethod" },
+        "os": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/osSlug" }
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "bundle_id": { "type": "string", "minLength": 1 },
+        "package_id": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "process_names": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "confidence": {
+          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "config",
+        "managed_policy",
+        "mcp_config",
+        "skills",
+        "plugins_extensions",
+        "rules_instructions",
+        "hooks",
+        "credentials",
+        "transcripts_state"
+      ]
+    },
+    "artifactScope": {
+      "type": "string",
+      "enum": ["user", "workspace", "system"]
+    },
+    "artifactFormat": {
+      "type": "string",
+      "enum": [
+        "json",
+        "jsonc",
+        "json5",
+        "yaml",
+        "toml",
+        "dotenv",
+        "markdown",
+        "sqlite",
+        "jsonl",
+        "directory",
+        "keychain",
+        "binary",
+        "text"
+      ]
+    },
+    "pathMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "unix": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "macos": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "linux": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "windows": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "all": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["type", "scope", "paths"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/artifactType" },
+        "scope": { "$ref": "#/$defs/artifactScope" },
+        "format": { "$ref": "#/$defs/artifactFormat" },
+        "paths": { "$ref": "#/$defs/pathMap" },
+        "confidence": {
+          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "mode": {
+      "type": "object",
+      "required": ["id", "description", "endpoints"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/modeId" },
+        "description": { "type": "string", "minLength": 1 },
+        "endpoints": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "description": "Must match a host_pattern declared in endpoints/*.yaml."
+          }
+        },
+        "confidence": {
+          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "modeId": {
+      "type": "string",
+      "description": "Locked enum: default | byok[_<vendor>] | proxied | self_hosted | platform_managed[_<platform>].",
+      "pattern": "^(default|byok(_[a-z0-9][a-z0-9_]*)?|proxied|self_hosted|platform_managed(_[a-z0-9][a-z0-9_]*)?)$"
+    }
+  }
+}

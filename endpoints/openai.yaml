@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: api.openai.com
+  match_type: exact
+  provider: openai
+  provider_category: frontier_lab_api
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://platform.openai.com/docs/api-reference/introduction
+  notes: Primary REST API for chat completions, responses, embeddings, etc.
+
+- host_pattern: chatgpt.com
+  match_type: suffix
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://chatgpt.com
+    - https://help.openai.com/en/articles/6783457-what-is-chatgpt
+  notes: Consumer ChatGPT UI. Suffix covers ab.chatgpt.com and other subdomains.
+
+- host_pattern: chat.openai.com
+  match_type: exact
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://help.openai.com/en/articles/9624314-chat-openai-com-is-now-chatgpt-com
+  notes: Legacy ChatGPT host; still resolves and 301-redirects to chatgpt.com.
+
+- host_pattern: platform.openai.com
+  match_type: exact
+  provider: openai
+  provider_category: frontier_lab_api
+  endpoint_purpose: console
+  confidence: verified_vendor_docs
+  sources:
+    - https://platform.openai.com
+  notes: Developer console for API key management, usage, and docs.
+
+- host_pattern: oaistatic.com
+  match_type: suffix
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: cdn_assets
+  confidence: verified_observed
+  sources:
+    - https://chatgpt.com
+  notes: |
+    CDN host for ChatGPT static assets (JS, CSS, fonts). Observed via DevTools
+    Network tab on chatgpt.com. Suffix match covers cdn.oaistatic.com and
+    persistent.oaistatic.com.
+
+- host_pattern: oaiusercontent.com
+  match_type: suffix
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: cdn_assets
+  confidence: verified_observed
+  sources:
+    - https://chatgpt.com
+  notes: |
+    CDN host for user-uploaded content and DALL-E generations. Observed in
+    ChatGPT image attachment and generation flows.
+
+- host_pattern: auth.openai.com
+  match_type: suffix
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
+  notes: OpenAI authentication endpoints (including auth.openai.com subdomains).
+
+- host_pattern: auth0.openai.com
+  match_type: exact
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
+  notes: OpenAI Auth0 login endpoint.
+
+- host_pattern: desktop.chat.openai.com
+  match_type: exact
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
+  notes: ChatGPT desktop app web UI / session endpoint.
+
+- host_pattern: oaistatsig.com
+  match_type: suffix
+  provider: openai
+  provider_category: frontier_lab_ui
+  endpoint_purpose: telemetry
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
+  notes: OpenAI feature flagging and client telemetry domain.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: api.githubcopilot.com
+  match_type: exact
+  provider: github
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+  notes: Primary GitHub Copilot inference, chat, and Copilot CLI API endpoint.
+
+- host_pattern: githubcopilot.com
+  match_type: suffix
+  provider: github
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+  notes: Covers *.individual.githubcopilot.com, *.business.githubcopilot.com, and *.enterprise.githubcopilot.com.
+
+- host_pattern: copilot-proxy.githubusercontent.com
+  match_type: exact
+  provider: github
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+  notes: GitHub Copilot inline completion proxy endpoint.
+
+- host_pattern: api.github.com
+  match_type: exact
+  provider: github
+  provider_category: coding_assistant
+  endpoint_purpose: auth
+  shared_infrastructure: true
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+  notes: GitHub REST API used for Copilot token exchange, user verification, and org membership.
+
+- host_pattern: github.com
+  match_type: exact
+  provider: github
+  provider_category: coding_assistant
+  endpoint_purpose: auth
+  shared_infrastructure: true
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+  notes: GitHub OAuth login and web UI surfaces for Copilot.

@@ -1,0 +1,301 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: claude-code
+name: Claude Code
+vendor: anthropic
+status: active
+homepage: https://code.claude.com/docs/en/overview
+repository: https://github.com/anthropics/claude-code
+open_source: false
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+  - desktop_app
+  - ide_extension
+  - web
+related_harnesses:
+  - claude-desktop
+supports_conventions:
+  - mcp-workspace-json
+  - agent-skills
+  - agents-md
+
+installations:
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/claude
+      - ~/.local/share/claude/versions/*
+    url: https://claude.ai/install.sh
+    process_names: [claude]
+    confidence: verified_vendor_docs
+    notes: Recommended native binary installer on macOS and Linux.
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    paths:
+      - "%USERPROFILE%\\.local\\bin\\claude.exe"
+      - "%LOCALAPPDATA%\\Claude\\claude.exe"
+    url: https://claude.ai/install.ps1
+    process_names: [claude.exe]
+    confidence: verified_vendor_docs
+    notes: Recommended native binary installer on Windows (PowerShell/CMD).
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: claude-code
+    process_names: [claude]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: winget
+    os: [windows]
+    package_id: Anthropic.ClaudeCode
+    process_names: [claude.exe]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@anthropic-ai/claude-code"
+    process_names: [claude, node]
+    confidence: verified_vendor_docs
+    notes: Deprecated in favor of the native installer; still supported for Node.js 18+ environments.
+
+  - surface: ide_extension
+    method: vscode_extension
+    os: [macos, linux, windows]
+    package_id: anthropic.claude-code
+    confidence: verified_vendor_docs
+
+  - surface: ide_extension
+    method: jetbrains_plugin
+    os: [macos, linux, windows]
+    package_id: com.anthropic.code.plugin
+    confidence: verified_vendor_docs
+
+  - surface: web
+    method: web_saas
+    os: [web]
+    url: https://claude.ai/code
+    confidence: verified_vendor_docs
+    notes: Cloud-hosted Claude Code sessions on claude.ai/code.
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.claude/settings.json
+        - ~/.claude.json
+      windows:
+        - "%USERPROFILE%\\.claude\\settings.json"
+        - "%USERPROFILE%\\.claude.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.claude/settings.json
+        - <workspace>/.claude/settings.local.json
+    confidence: verified_vendor_docs
+
+  - type: managed_policy
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /Library/Application Support/ClaudeCode/managed-settings.json
+        - /Library/Application Support/ClaudeCode/managed-settings.d
+        - /Library/Application Support/ClaudeCode/managed-mcp.json
+      linux:
+        - /etc/claude-code/managed-settings.json
+        - /etc/claude-code/managed-settings.d
+        - /etc/claude-code/managed-mcp.json
+      windows:
+        - "%PROGRAMFILES%\\ClaudeCode\\managed-settings.json"
+        - "%PROGRAMFILES%\\ClaudeCode\\managed-settings.d"
+        - "%PROGRAMFILES%\\ClaudeCode\\managed-mcp.json"
+        - "registry:HKLM\\SOFTWARE\\Policies\\ClaudeCode"
+    confidence: verified_vendor_docs
+    notes: Enterprise MDM-enforced settings, drop-in policy fragments (managed-settings.d/), Windows registry policies, and managed MCP allowlists/denylists.
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.claude.json
+      windows:
+        - "%USERPROFILE%\\.claude.json"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.claude/skills
+        - ~/.claude/commands
+      windows:
+        - "%USERPROFILE%\\.claude\\skills"
+        - "%USERPROFILE%\\.claude\\commands"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.claude/skills
+        - <workspace>/.claude/commands
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.claude/plugins
+        - ~/.claude/agents
+      windows:
+        - "%USERPROFILE%\\.claude\\plugins"
+        - "%USERPROFILE%\\.claude\\agents"
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.claude/agents
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.claude/CLAUDE.md
+        - ~/.claude/rules
+      windows:
+        - "%USERPROFILE%\\.claude\\CLAUDE.md"
+        - "%USERPROFILE%\\.claude\\rules"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/CLAUDE.md
+        - <workspace>/CLAUDE.local.md
+        - <workspace>/.claude/CLAUDE.md
+        - <workspace>/.claude/rules
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.claude/settings.json
+      windows:
+        - "%USERPROFILE%\\.claude\\settings.json"
+    confidence: verified_vendor_docs
+    notes: User-level PreToolUse/PostToolUse/SessionStart hooks under the 'hooks' key in settings.json.
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.claude/settings.json
+        - <workspace>/.claude/settings.local.json
+    confidence: verified_vendor_docs
+    notes: Workspace PreToolUse/PostToolUse/SessionStart shell and HTTP hooks under the 'hooks' key in settings.json.
+
+  - type: credentials
+    scope: user
+    format: keychain
+    paths:
+      macos:
+        - "keychain:Claude Code-credentials"
+        - ~/.claude/.credentials.json
+      linux:
+        - ~/.claude/.credentials.json
+      windows:
+        - "%USERPROFILE%\\.claude\\.credentials.json"
+    confidence: verified_vendor_docs
+    notes: macOS uses Keychain ('Claude Code-credentials') with fallback to ~/.claude/.credentials.json when keychain is locked.
+
+  - type: transcripts_state
+    scope: user
+    format: jsonl
+    paths:
+      unix:
+        - ~/.claude/projects
+        - ~/.claude/history.jsonl
+      windows:
+        - "%USERPROFILE%\\.claude\\projects"
+        - "%USERPROFILE%\\.claude\\history.jsonl"
+    confidence: verified_vendor_docs
+
+modes:
+  - id: default
+    description: Direct Anthropic API and Claude.ai / Anthropic Console OAuth access (default Claude Code configuration).
+    endpoints:
+      - api.anthropic.com
+      - claude.ai
+      - claude.com
+      - console.anthropic.com
+      - platform.claude.com
+      - sso.claude.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: AWS Bedrock backend (CLAUDE_CODE_USE_BEDROCK=1). Routes inference through Bedrock; AWS credentials authorize calls.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+    confidence: verified_vendor_docs
+    notes: Region-specific. Real deployments hit whichever region the AWS profile is configured for.
+
+  - id: platform_managed_vertex
+    description: Google Vertex AI backend (CLAUDE_CODE_USE_VERTEX=1). Uses GCP service-account credentials.
+    endpoints:
+      - us-east5-aiplatform.googleapis.com
+      - europe-west1-aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+    notes: Region-specific. Real deployments hit the configured Vertex region.
+
+  - id: platform_managed_foundry
+    description: Microsoft Foundry backend (CLAUDE_CODE_USE_FOUNDRY=1). Uses Microsoft Entra ID or Foundry API credentials.
+    endpoints:
+      - services.ai.azure.com
+    confidence: verified_vendor_docs
+    notes: Resource-specific (<ANTHROPIC_FOUNDRY_RESOURCE>.services.ai.azure.com).
+
+supports_local_endpoints: true
+supports_custom_openai_base_url: false
+
+sources:
+  - https://code.claude.com/docs/en/overview
+  - https://code.claude.com/docs/en/setup
+  - https://code.claude.com/docs/en/settings
+  - https://code.claude.com/docs/en/mcp
+  - https://code.claude.com/docs/en/skills
+  - https://code.claude.com/docs/en/hooks
+  - https://code.claude.com/docs/en/memory
+  - https://code.claude.com/docs/en/network-config
+  - https://github.com/anthropics/claude-code
+last_verified: "2026-12-08"
+notes: |
+  Anthropic's agentic coding harness across CLI, IDE extensions, and desktop (Code tab in Claude Desktop) / web surfaces.
+  Supports direct Anthropic API, AWS Bedrock, Google Vertex AI, Microsoft Foundry, and custom/local Anthropic-compatible endpoints via ANTHROPIC_BASE_URL.

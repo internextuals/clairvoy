@@ -1,0 +1,303 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: opencode
+name: OpenCode
+vendor: opencode
+status: active
+homepage: https://opencode.ai
+repository: https://github.com/anomalyco/opencode
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+  - desktop_app
+  - daemon_service
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+listening_ports:
+  - port: 4096
+    protocol: tcp
+    bind_scope: loopback
+    description: Default local HTTP/OpenAPI server port for opencode serve and opencode web.
+
+installations:
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    url: https://opencode.ai/install
+    paths:
+      - ~/.opencode/bin/opencode
+      - ~/.local/bin/opencode
+    process_names: [opencode]
+    confidence: verified_vendor_docs
+    notes: Official install script places the binary under ~/.opencode/bin or ~/.local/bin.
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: anomalyco/tap/opencode
+    process_names: [opencode]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: opencode-ai
+    process_names: [opencode, node]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: scoop
+    os: [windows]
+    package_id: opencode
+    process_names: [opencode.exe]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: chocolatey
+    os: [windows]
+    package_id: opencode
+    process_names: [opencode.exe]
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/OpenCode.app
+      - ~/Applications/OpenCode.app
+    bundle_id: ai.opencode.desktop
+    process_names: [OpenCode]
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: homebrew
+    os: [macos]
+    package_id: opencode-desktop
+    bundle_id: ai.opencode.desktop
+    process_names: [OpenCode]
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: msi_exe
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\Programs\\OpenCode\\OpenCode.exe"
+      - "%LOCALAPPDATA%\\OpenCode\\OpenCode.exe"
+    process_names: [OpenCode.exe]
+    confidence: inferred
+
+  - surface: desktop_app
+    method: appimage_tarball
+    os: [linux]
+    paths:
+      - ~/.local/bin/OpenCode.AppImage
+      - /usr/bin/opencode-desktop
+    process_names: [opencode-desktop]
+    confidence: inferred
+
+artifacts:
+  - type: config
+    scope: user
+    format: jsonc
+    paths:
+      unix:
+        - ~/.config/opencode/opencode.json
+        - ~/.config/opencode/opencode.jsonc
+      windows:
+        - "%USERPROFILE%\\.config\\opencode\\opencode.json"
+        - "%USERPROFILE%\\.config\\opencode\\opencode.jsonc"
+        - "%APPDATA%\\opencode\\opencode.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: jsonc
+    paths:
+      all:
+        - <workspace>/opencode.json
+        - <workspace>/opencode.jsonc
+        - <workspace>/.opencode/opencode.json
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: user
+    format: jsonc
+    paths:
+      unix:
+        - ~/.config/opencode/opencode.json
+      windows:
+        - "%USERPROFILE%\\.config\\opencode\\opencode.json"
+    confidence: verified_vendor_docs
+    notes: MCP servers are configured under the mcp key in opencode.json.
+
+  - type: mcp_config
+    scope: workspace
+    format: jsonc
+    paths:
+      all:
+        - <workspace>/opencode.json
+        - <workspace>/.opencode/opencode.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.config/opencode/skills
+        - ~/.config/opencode/skill
+      windows:
+        - "%USERPROFILE%\\.config\\opencode\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.opencode/skills
+        - <workspace>/.opencode/skill
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.config/opencode/plugins
+        - ~/.config/opencode/plugin
+      windows:
+        - "%USERPROFILE%\\.config\\opencode\\plugins"
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.opencode/plugins
+        - <workspace>/.opencode/plugin
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.config/opencode/AGENTS.md
+      windows:
+        - "%USERPROFILE%\\.config\\opencode\\AGENTS.md"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/AGENTS.md
+    confidence: verified_vendor_docs
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.local/share/opencode/auth.json
+      windows:
+        - "%USERPROFILE%\\.local\\share\\opencode\\auth.json"
+    confidence: verified_vendor_docs
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.local/share/opencode/storage
+      windows:
+        - "%USERPROFILE%\\.local\\share\\opencode\\storage"
+    confidence: verified_vendor_docs
+
+modes:
+  - id: default
+    description: OpenCode Zen curated model gateway (https://opencode.ai/zen/v1).
+    endpoints:
+      - opencode.ai
+    confidence: verified_vendor_docs
+
+  - id: byok_anthropic
+    description: Direct Anthropic API access via user-provided API key or OAuth.
+    endpoints:
+      - api.anthropic.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openai
+    description: Direct OpenAI API access via user-provided API key.
+    endpoints:
+      - api.openai.com
+    confidence: verified_vendor_docs
+
+  - id: byok_google
+    description: Direct Google Gemini API access via user-provided API key.
+    endpoints:
+      - generativelanguage.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openrouter
+    description: Aggregated model access through OpenRouter.
+    endpoints:
+      - openrouter.ai
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: Amazon Bedrock backend using AWS credentials.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_vertex
+    description: Google Cloud Vertex AI backend using GCP credentials.
+    endpoints:
+      - aiplatform.googleapis.com
+      - us-east5-aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_azure
+    description: Azure OpenAI / Microsoft Foundry backend using Azure API key or endpoint.
+    endpoints:
+      - openai.azure.com
+      - services.ai.azure.com
+    confidence: verified_vendor_docs
+
+  - id: byok_github
+    description: GitHub Copilot model access via /connect OAuth login.
+    endpoints:
+      - api.githubcopilot.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - anthropic
+  - openai
+  - google
+  - openrouter
+  - aws
+  - gcp
+  - azure
+  - github
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://opencode.ai
+  - https://opencode.ai/docs
+  - https://opencode.ai/docs/config
+  - https://opencode.ai/docs/providers
+  - https://opencode.ai/docs/zen
+  - https://opencode.ai/docs/server
+  - https://github.com/anomalyco/opencode
+last_verified: "2026-12-08"
+notes: |
+  Open-source AI coding agent with TUI CLI, Electron desktop app (ai.opencode.desktop),
+  and headless HTTP server mode (opencode serve on port 4096).

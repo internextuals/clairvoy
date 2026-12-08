@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: app.devin.ai
+  match_type: exact
+  provider: cognition
+  provider_category: agent_platform
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.devin.ai
+  notes: Devin Cloud web dashboard and interactive session workspace.
+
+- host_pattern: api.devin.ai
+  match_type: exact
+  provider: cognition
+  provider_category: agent_platform
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.devin.ai
+  notes: Devin REST API for programmatic sessions, CLI backend, and organization workflows.
+
+- host_pattern: cli.devin.ai
+  match_type: exact
+  provider: cognition
+  provider_category: coding_assistant
+  endpoint_purpose: cdn_assets
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.devin.ai
+  notes: Devin CLI installer script and binary distribution.
+
+- host_pattern: static.devin.ai
+  match_type: exact
+  provider: cognition
+  provider_category: coding_assistant
+  endpoint_purpose: cdn_assets
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.devin.ai
+  notes: Static assets and Windows CLI installer distribution.

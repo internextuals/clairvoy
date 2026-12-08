@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: gcp
+name: Google Cloud Vertex AI
+categories:
+  - hyperscaler_ai
+headquarters: US
+homepage: https://cloud.google.com/vertex-ai
+docs_root: https://cloud.google.com/vertex-ai/docs
+trust_center: https://cloud.google.com/security
+notes: Google Cloud enterprise AI inference platform (Vertex AI).

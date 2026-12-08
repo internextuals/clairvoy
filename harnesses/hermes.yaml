@@ -1,0 +1,243 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: hermes
+name: Hermes Agent
+vendor: nous-research
+status: active
+homepage: https://hermes-agent.nousresearch.com
+repository: https://github.com/NousResearch/hermes-agent
+open_source: true
+categories:
+  - agent_platform
+  - coding_assistant
+surfaces:
+  - cli
+  - desktop_app
+  - daemon_service
+supports_conventions:
+  - agent-skills
+  - agents-md
+
+listening_ports:
+  - port: 8642
+    protocol: tcp
+    bind_scope: loopback
+    description: Default local OpenAI-compatible API server (`API_SERVER_PORT`, http://127.0.0.1:8642/v1) and Nous Portal OAuth callback loopback port.
+  - port: 9119
+    protocol: tcp
+    bind_scope: loopback
+    description: Hermes web dashboard (`hermes dashboard` / `HERMES_DASHBOARD=1`) default local port.
+
+installations:
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/hermes
+      - ~/.hermes/hermes-agent
+    process_names: [hermes, python3]
+    confidence: verified_vendor_docs
+    notes: Official installer (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`) bootstrapping uv and the hermes CLI/gateway.
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\hermes\\hermes-agent"
+    process_names: [hermes.exe, python.exe]
+    confidence: verified_vendor_docs
+    notes: Official PowerShell installer (`iex (irm https://hermes-agent.nousresearch.com/install.ps1)`). Default HermesHome is `%LOCALAPPDATA%\hermes` and InstallDir is `%LOCALAPPDATA%\hermes\hermes-agent`.
+
+  - surface: cli
+    method: git_clone
+    os: [macos, linux]
+    paths:
+      - ~/.hermes/hermes-agent
+    process_names: [hermes, python3]
+    confidence: verified_vendor_docs
+    notes: Source checkout managed with uv/pip; Windows users can also run via WSL2 Ubuntu.
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/Hermes Agent.app
+    bundle_id: com.nousresearch.hermes
+    process_names: [Hermes]
+    confidence: verified_vendor_docs
+    notes: Hermes Desktop macOS DMG/ZIP for Apple Silicon (arm64); `hermes desktop` also launches the GUI from CLI.
+
+  - surface: desktop_app
+    method: ms_store
+    os: [windows]
+    url: https://hermes-agent.nousresearch.com/docs
+    process_names: [Hermes.exe]
+    confidence: verified_vendor_docs
+    notes: Hermes Desktop distributed via the Microsoft Store and signed `.appinstaller` MSIX bundle.
+
+  - surface: desktop_app
+    method: appimage_tarball
+    os: [linux]
+    url: https://hermes-agent.nousresearch.com/docs
+    process_names: [hermes]
+    confidence: verified_vendor_docs
+    notes: Hermes Desktop distributed as `HermesBundled-*.AppImage` for x86_64 and arm64.
+
+artifacts:
+  - type: config
+    scope: user
+    format: yaml
+    paths:
+      unix:
+        - ~/.hermes/config.yaml
+        - ~/.hermes/.env
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\config.yaml"
+        - "%LOCALAPPDATA%\\hermes\\.env"
+        - "%USERPROFILE%\\.hermes\\config.yaml"
+        - "%USERPROFILE%\\.hermes\\.env"
+    confidence: verified_vendor_docs
+    notes: Primary non-secret configuration (model, terminal backend, toolsets, MCP servers) and environment overrides.
+
+  - type: mcp_config
+    scope: user
+    format: yaml
+    paths:
+      unix:
+        - ~/.hermes/config.yaml
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\config.yaml"
+        - "%USERPROFILE%\\.hermes\\config.yaml"
+    confidence: verified_vendor_docs
+    notes: MCP stdio and remote HTTP/SSE servers are configured under `mcp_servers` in config.yaml.
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.hermes/skills
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\skills"
+        - "%USERPROFILE%\\.hermes\\skills"
+    confidence: verified_vendor_docs
+    notes: Procedural memory SKILL.md packs (built-in, community hub, and agent-authored skills).
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.hermes/plugins
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\plugins"
+        - "%USERPROFILE%\\.hermes\\plugins"
+    confidence: verified_vendor_docs
+    notes: User plugins (`plugin.yaml` + `__init__.py`) and catalog-installed extensions (`hermes plugins install`).
+
+  - type: hooks
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.hermes/hooks
+        - ~/.hermes/agent-hooks
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\hooks"
+        - "%LOCALAPPDATA%\\hermes\\agent-hooks"
+        - "%USERPROFILE%\\.hermes\\hooks"
+        - "%USERPROFILE%\\.hermes\\agent-hooks"
+    confidence: verified_vendor_docs
+    notes: Gateway event hooks (`HOOK.yaml` + `handler.py` in `hooks/`) and shell hook scripts (`agent-hooks/`, configured under `hooks:` in config.yaml).
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.hermes/SOUL.md
+        - ~/.hermes/memories/USER.md
+        - ~/.hermes/memories/MEMORY.md
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\SOUL.md"
+        - "%LOCALAPPDATA%\\hermes\\memories\\USER.md"
+        - "%LOCALAPPDATA%\\hermes\\memories\\MEMORY.md"
+        - "%USERPROFILE%\\.hermes\\SOUL.md"
+        - "%USERPROFILE%\\.hermes\\memories\\USER.md"
+        - "%USERPROFILE%\\.hermes\\memories\\MEMORY.md"
+    confidence: verified_vendor_docs
+    notes: Agent profile identity/personality (SOUL.md) and persistent operator/agent memory files (USER.md, MEMORY.md).
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/AGENTS.md
+        - <workspace>/CLAUDE.md
+        - <workspace>/.hermes.md
+    confidence: verified_vendor_docs
+    notes: Workspace-level project rules and agent instructions.
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.hermes/auth.json
+        - ~/.hermes/.env
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\auth.json"
+        - "%LOCALAPPDATA%\\hermes\\.env"
+        - "%USERPROFILE%\\.hermes\\auth.json"
+        - "%USERPROFILE%\\.hermes\\.env"
+    confidence: verified_vendor_docs
+    notes: Nous Portal OAuth refresh tokens (auth.json) and BYOK provider API keys (.env).
+
+  - type: transcripts_state
+    scope: user
+    format: sqlite
+    paths:
+      unix:
+        - ~/.hermes/state.db
+      windows:
+        - "%LOCALAPPDATA%\\hermes\\state.db"
+        - "%USERPROFILE%\\.hermes\\state.db"
+    confidence: verified_vendor_docs
+    notes: SQLite session database with FTS5 search, token tracking, and full message/tool-call history.
+
+modes:
+  - id: default
+    description: Nous Research Portal OAuth subscription and Tool Gateway (`hermes setup --portal`).
+    endpoints:
+      - inference-api.nousresearch.com
+      - portal.nousresearch.com
+    confidence: verified_vendor_docs
+    notes: Mints short-lived JWTs via portal.nousresearch.com for inference-api.nousresearch.com/v1.
+
+  - id: byok
+    description: OpenRouter multi-provider routing (`OPENROUTER_API_KEY` + `provider_routing` in config.yaml).
+    endpoints:
+      - openrouter.ai
+    confidence: verified_vendor_docs
+    notes: Supports OpenRouter provider sorting/allowlists/denylists alongside direct BYOK keys.
+
+byok_providers:
+  - openrouter
+  - anthropic
+  - openai
+  - google
+  - aws
+  - gcp
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+
+sources:
+  - https://hermes-agent.nousresearch.com
+  - https://hermes-agent.nousresearch.com/docs
+  - https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing/
+  - https://github.com/NousResearch/hermes-agent
+  - https://github.com/NousResearch/hermes-agent/tree/main/apps/desktop
+last_verified: "2026-12-08"
+notes: |
+  Nous Research's self-improving autonomous agent across CLI/TUI, Hermes Desktop, and always-on messaging gateway (Telegram, Discord, Slack).
+  Supports Nous Portal OAuth, OpenRouter, direct BYOK providers, and custom OpenAI-compatible local/remote endpoints.

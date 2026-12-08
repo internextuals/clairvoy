@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: github
+name: GitHub
+categories:
+  - coding_assistant
+headquarters: US
+homepage: https://github.com/features/copilot
+docs_root: https://docs.github.com/en/copilot
+notes: Operator of GitHub Copilot across IDE extensions and GitHub Copilot CLI.

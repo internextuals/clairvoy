@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://cloud.google.com/vertex-ai/docs/reference/rest
+  notes: Global Vertex AI API endpoint.
+
+- host_pattern: us-east5-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://cloud.google.com/vertex-ai/docs/reference/rest
+  notes: Regional Vertex AI endpoint for us-east5 (commonly used for Anthropic Claude on Vertex).
+
+- host_pattern: us-central1-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://cloud.google.com/vertex-ai/docs/reference/rest
+  notes: Regional Vertex AI endpoint for us-central1.
+
+- host_pattern: europe-west1-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://cloud.google.com/vertex-ai/docs/reference/rest
+  notes: Regional Vertex AI endpoint for europe-west1.

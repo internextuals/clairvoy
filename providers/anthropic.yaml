@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: anthropic
+name: Anthropic
+categories:
+  - frontier_lab_api
+  - frontier_lab_ui
+headquarters: US
+homepage: https://www.anthropic.com
+docs_root: https://docs.claude.com
+trust_center: https://trust.anthropic.com

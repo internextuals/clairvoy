@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: kiro
+name: AWS Kiro
+vendor: aws
+status: active
+homepage: https://kiro.dev
+open_source: false
+categories:
+  - coding_assistant
+surfaces:
+  - ide
+  - cli
+  - ide_extension
+  - web
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+installations:
+  - surface: ide
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/Kiro.app
+      - ~/Applications/Kiro.app
+    bundle_id: dev.kiro.desktop
+    process_names: [Kiro, "Kiro Helper"]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: homebrew
+    os: [macos]
+    package_id: kiro
+    process_names: [Kiro]
+    confidence: verified_vendor_docs
+    notes: Homebrew Cask (`brew install --cask kiro`).
+
+  - surface: ide
+    method: msi_exe
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\Programs\\Kiro\\Kiro.exe"
+      - "%PROGRAMFILES%\\Kiro\\Kiro.exe"
+    process_names: [Kiro.exe]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: winget
+    os: [windows]
+    package_id: Amazon.Kiro
+    process_names: [Kiro.exe]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: appimage_tarball
+    os: [linux]
+    paths:
+      - /opt/Kiro/kiro
+      - ~/.local/bin/kiro
+    process_names: [kiro]
+    confidence: community_reported
+
+  - surface: ide_extension
+    method: vscode_extension
+    os: [macos, linux, windows]
+    package_id: kiro.kiro-for-vscode
+    confidence: verified_vendor_docs
+    notes: Kiro for VS Code extension (VS Code Marketplace and Open VSX Registry; requires VS Code 1.145+).
+
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/kiro-cli
+    process_names: [kiro-cli]
+    confidence: verified_vendor_docs
+    notes: Kiro CLI (`curl -fsSL https://cli.kiro.dev/install | bash`).
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    url: https://cli.kiro.dev/install.ps1
+    process_names: [kiro-cli.exe]
+    confidence: verified_vendor_docs
+    notes: Kiro CLI for Windows 11 via PowerShell (`irm 'https://cli.kiro.dev/install.ps1' | iex`).
+
+  - surface: cli
+    method: homebrew
+    os: [macos]
+    package_id: kiro-cli
+    process_names: [kiro-cli]
+    confidence: verified_vendor_docs
+    notes: Homebrew Cask (`brew install --cask kiro-cli`).
+
+  - surface: web
+    method: web_saas
+    os: [web]
+    url: https://app.kiro.dev
+    confidence: verified_vendor_docs
+    notes: Kiro Web browser workspace for cloud sessions.
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      macos:
+        - ~/Library/Application Support/Kiro/User/settings.json
+        - ~/Library/Preferences/dev.kiro.desktop.plist
+      linux:
+        - ~/.config/Kiro/User/settings.json
+      windows:
+        - "%APPDATA%\\Kiro\\User\\settings.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.kiro/settings/cli.json
+      windows:
+        - "%USERPROFILE%\\.kiro\\settings\\cli.json"
+    confidence: verified_vendor_docs
+    notes: Kiro CLI global settings (`kiro-cli settings`).
+
+  - type: managed_policy
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /Library/Application Support/Kiro/managed-settings.json
+      linux:
+        - /etc/kiro/managed-settings.json
+      windows:
+        - "%PROGRAMDATA%\\Kiro\\managed-settings.json"
+    confidence: verified_vendor_docs
+    notes: Enterprise governance policies (permission rules, sign-in controls, TLS settings) enforced across Kiro IDE and CLI.
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.kiro/settings/mcp.json
+      windows:
+        - "%USERPROFILE%\\.kiro\\settings\\mcp.json"
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.kiro/settings/mcp.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.kiro/skills
+        - ~/.agents/skills
+      windows:
+        - "%USERPROFILE%\\.kiro\\skills"
+        - "%USERPROFILE%\\.agents\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.kiro/skills
+        - <workspace>/.agents/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.kiro/powers
+        - ~/.kiro/agents
+      windows:
+        - "%USERPROFILE%\\.kiro\\powers"
+        - "%USERPROFILE%\\.kiro\\agents"
+    confidence: verified_vendor_docs
+    notes: Kiro Powers (modular bundles of MCP configs, workflows, and skills) and custom agents.
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.kiro/steering
+      windows:
+        - "%USERPROFILE%\\.kiro\\steering"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/.kiro/steering
+        - <workspace>/.kiro/agents
+        - <workspace>/AGENTS.md
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.kiro/hooks
+      windows:
+        - "%USERPROFILE%\\.kiro\\hooks"
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.kiro/hooks
+    confidence: verified_vendor_docs
+
+  - type: credentials
+    scope: user
+    format: sqlite
+    paths:
+      macos:
+        - ~/Library/Application Support/kiro-cli/data.sqlite3
+      linux:
+        - ~/.local/share/kiro-cli/data.sqlite3
+      windows:
+        - "%LOCALAPPDATA%\\kiro-cli\\data.sqlite3"
+    confidence: verified_observed
+    notes: SQLite auth_kv table for Builder ID / IAM Identity Center tokens; also uses standard AWS SSO cache (~/.aws/sso/cache) when configured.
+
+  - type: transcripts_state
+    scope: user
+    format: sqlite
+    paths:
+      macos:
+        - ~/Library/Application Support/Kiro/User/globalStorage/state.vscdb
+        - ~/Library/Application Support/kiro-cli/data.sqlite3
+      linux:
+        - ~/.config/Kiro/User/globalStorage/state.vscdb
+        - ~/.local/share/kiro-cli/data.sqlite3
+      windows:
+        - "%APPDATA%\\Kiro\\User\\globalStorage\\state.vscdb"
+        - "%LOCALAPPDATA%\\kiro-cli\\data.sqlite3"
+    confidence: verified_observed
+
+modes:
+  - id: default
+    description: AWS Kiro managed service endpoints (IDE, CLI, Web, auth, downloads, and telemetry).
+    endpoints:
+      - app.kiro.dev
+      - assets.app.kiro.dev
+      - runtime.us-east-1.kiro.dev
+      - management.us-east-1.kiro.dev
+      - telemetry.us-east-1.kiro.dev
+      - prod.us-east-1.auth.desktop.kiro.dev
+      - prod.download.desktop.kiro.dev
+      - kiro.dev
+      - kiro.aws.dev
+    confidence: verified_vendor_docs
+
+sources:
+  - https://kiro.dev
+  - https://kiro.dev/docs/privacy-and-security/firewalls/
+  - https://kiro.dev/docs/cli/
+  - https://kiro.dev/docs/cli/installation/
+  - https://kiro.dev/docs/cli/settings/
+  - https://kiro.dev/docs/skills/
+  - https://kiro.dev/docs/steering/
+  - https://kiro.dev/docs/hooks/
+  - https://kiro.dev/docs/powers/
+  - https://kiro.dev/docs/enterprise/
+last_verified: "2026-12-08"
+notes: |
+  AWS Kiro is a spec-driven agentic IDE (Code OSS fork), unified CLI (kiro-cli), VS Code extension (kiro.kiro-for-vscode), and Web cloud session hub (app.kiro.dev).
+  Supports AWS PrivateLink VPC endpoints for private enterprise routing.

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: openai
+name: OpenAI
+categories:
+  - frontier_lab_api
+  - frontier_lab_ui
+headquarters: US
+homepage: https://openai.com
+docs_root: https://platform.openai.com/docs
+trust_center: https://trust.openai.com

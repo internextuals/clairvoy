@@ -1,0 +1,296 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: codex
+name: Codex
+vendor: openai
+status: active
+homepage: https://developers.openai.com/codex
+repository: https://github.com/openai/codex
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+  - desktop_app
+  - ide_extension
+  - web
+related_harnesses:
+  - chatgpt
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+listening_ports:
+  - port: 1455
+    protocol: tcp
+    bind_scope: loopback
+    description: Local OAuth authorization callback server used by codex login.
+
+installations:
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@openai/codex"
+    process_names: [codex, node]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: codex
+    process_names: [codex]
+    confidence: verified_vendor_docs
+    notes: Installed via brew install --cask codex.
+
+  - surface: cli
+    method: winget
+    os: [windows]
+    package_id: OpenAI.Codex
+    process_names: [codex.exe]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    url: https://chatgpt.com/codex/install.sh
+    process_names: [codex]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    url: https://chatgpt.com/codex/install.ps1
+    process_names: [codex.exe]
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    bundle_id: com.openai.codex
+    paths:
+      - /Applications/Codex.app
+      - ~/Applications/Codex.app
+    process_names: [Codex]
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: ms_store
+    os: [windows]
+    package_id: 9PLM9XGG6VKS
+    process_names: [Codex.exe, ChatGPT.exe]
+    confidence: verified_vendor_docs
+    notes: Distributed via Microsoft Store for Windows.
+
+  - surface: ide_extension
+    method: vscode_extension
+    os: [macos, linux, windows]
+    package_id: openai.chatgpt
+    confidence: verified_vendor_docs
+    notes: Codex extension for VS Code, Cursor, and Windsurf.
+
+  - surface: web
+    method: web_saas
+    os: [web]
+    url: https://chatgpt.com/codex
+    confidence: verified_vendor_docs
+
+artifacts:
+  - type: config
+    scope: user
+    format: toml
+    paths:
+      unix:
+        - ~/.codex/config.toml
+      windows:
+        - "%USERPROFILE%\\.codex\\config.toml"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: toml
+    paths:
+      all:
+        - <workspace>/.codex/config.toml
+    confidence: verified_vendor_docs
+
+  - type: managed_policy
+    scope: system
+    format: toml
+    paths:
+      macos:
+        - /etc/codex/requirements.toml
+        - /etc/codex/managed_config.toml
+      linux:
+        - /etc/codex/requirements.toml
+        - /etc/codex/managed_config.toml
+      windows:
+        - "%PROGRAMDATA%\\OpenAI\\Codex\\requirements.toml"
+    confidence: verified_vendor_docs
+    notes: Admin-enforced requirements.toml constraints and legacy managed_config.toml defaults.
+
+  - type: mcp_config
+    scope: user
+    format: toml
+    paths:
+      unix:
+        - ~/.codex/config.toml
+      windows:
+        - "%USERPROFILE%\\.codex\\config.toml"
+    confidence: verified_vendor_docs
+    notes: MCP servers are configured under [mcp_servers.*] in config.toml.
+
+  - type: mcp_config
+    scope: workspace
+    format: toml
+    paths:
+      all:
+        - <workspace>/.codex/config.toml
+    confidence: verified_vendor_docs
+    notes: Project-scoped MCP server definitions in trusted repositories.
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.codex/skills
+      windows:
+        - "%USERPROFILE%\\.codex\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.codex/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.codex/plugins
+      windows:
+        - "%USERPROFILE%\\.codex\\plugins"
+    confidence: verified_vendor_docs
+    notes: Local plugin packages containing plugin.json, skills, MCP configs, and hooks.
+
+  - type: plugins_extensions
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.agents/plugins/marketplace.json
+    confidence: verified_vendor_docs
+    notes: Repository-level plugin marketplace catalog.
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.codex/AGENTS.md
+        - ~/.codex/AGENTS.override.md
+        - ~/.codex/rules/default.rules
+      windows:
+        - "%USERPROFILE%\\.codex\\AGENTS.md"
+        - "%USERPROFILE%\\.codex\\AGENTS.override.md"
+        - "%USERPROFILE%\\.codex\\rules\\default.rules"
+    confidence: verified_vendor_docs
+    notes: Global AGENTS.md/AGENTS.override.md instructions and Starlark execpolicy rules under rules/.
+
+  - type: rules_instructions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.codex/rules
+    confidence: verified_vendor_docs
+    notes: Project-local Starlark command execution policy files (*.rules) loaded in trusted workspaces.
+
+  - type: hooks
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /etc/codex/hooks.json
+      linux:
+        - /etc/codex/hooks.json
+      windows:
+        - "%PROGRAMDATA%\\OpenAI\\Codex\\hooks.json"
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.codex/hooks.json
+      windows:
+        - "%USERPROFILE%\\.codex\\hooks.json"
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.codex/hooks.json
+    confidence: verified_vendor_docs
+    notes: Lifecycle and tool hooks (SessionStart, PreToolUse, PostToolUse, etc.) in trusted workspaces.
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.codex/auth.json
+      windows:
+        - "%USERPROFILE%\\.codex\\auth.json"
+    confidence: verified_vendor_docs
+    notes: Cached OAuth or API key credentials when cli_auth_credentials_store is file or auto fallback; keyring mode uses OS credential store.
+
+  - type: transcripts_state
+    scope: user
+    format: jsonl
+    paths:
+      unix:
+        - ~/.codex/sessions
+        - ~/.codex/history.jsonl
+        - ~/.codex/memories
+      windows:
+        - "%USERPROFILE%\\.codex\\sessions"
+        - "%USERPROFILE%\\.codex\\history.jsonl"
+        - "%USERPROFILE%\\.codex\\memories"
+    confidence: verified_vendor_docs
+    notes: Local session rollout JSONL files, command/prompt history, and distilled memories.
+
+modes:
+  - id: default
+    description: OpenAI API or ChatGPT OAuth backend for Codex CLI, IDE extension, desktop app, and web.
+    endpoints:
+      - api.openai.com
+      - chatgpt.com
+      - auth.openai.com
+      - oaistatsig.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - openai
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://developers.openai.com/codex
+  - https://developers.openai.com/codex/app
+  - https://developers.openai.com/codex/ide
+  - https://developers.openai.com/codex/config-reference
+  - https://developers.openai.com/codex/enterprise/managed-configuration
+  - https://developers.openai.com/codex/rules
+  - https://developers.openai.com/codex/hooks
+  - https://developers.openai.com/codex/plugins
+  - https://github.com/openai/codex
+last_verified: "2026-12-08"
+notes: |
+  OpenAI Codex coding harness (CLI, desktop app, IDE extension, and web).
+  Supports ChatGPT login, OPENAI_API_KEY, and custom OpenAI-compatible base URLs via [model_providers.*] in config.toml.

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: kilo
+name: Kilo
+categories:
+  - coding_assistant
+  - aggregator
+homepage: https://kilo.ai
+docs_root: https://kilo.ai/docs
+notes: Maintainer of Kilo Code and the Kilo AI Gateway (api.kilo.ai) routing across 500+ models.

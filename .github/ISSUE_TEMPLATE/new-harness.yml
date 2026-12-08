@@ -1,0 +1,152 @@
+name: New harness
+description: Suggest an AI coding harness, desktop app, IDE extension, or local runtime to add to the catalog.
+title: "[harness] <name>"
+labels: ["new-harness"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! A maintainer will turn this into a PR.
+        Fields marked **required** must be filled.
+
+  - type: input
+    id: id
+    attributes:
+      label: Harness slug (required)
+      description: Lowercase, hyphenated. Becomes `harnesses/<id>.yaml` (e.g., `cursor`, `kiro`, `pi`).
+      placeholder: my-harness
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Display name (required)
+      placeholder: My Harness
+    validations:
+      required: true
+
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor / maintainer slug (required)
+      placeholder: my-vendor
+    validations:
+      required: true
+
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage URL (required)
+      placeholder: https://my-harness.dev
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Source repository URL (optional)
+      placeholder: https://github.com/my-vendor/my-harness
+
+  - type: dropdown
+    id: open_source
+    attributes:
+      label: Open source? (required)
+      options:
+        - "true"
+        - "false"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status (required)
+      options:
+        - active
+        - deprecated
+        - sunset
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary category (required)
+      options:
+        - coding_assistant
+        - agent_platform
+        - frontier_lab_ui
+        - self_hosted
+        - meeting_assistant
+        - image_video_gen
+        - embedded_saas_ai
+        - aggregator
+        - hyperscaler_ai
+        - frontier_lab_api
+        - model_hub
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: surfaces
+    attributes:
+      label: Surfaces (select all that apply)
+      options:
+        - label: cli
+        - label: ide
+        - label: desktop_app
+        - label: ide_extension
+        - label: daemon_service
+        - label: web
+
+  - type: textarea
+    id: installations
+    attributes:
+      label: Installations per OS (optional)
+      description: |
+        List install methods, canonical paths (`~/`, `%LOCALAPPDATA%\`), macOS `bundle_id`, package IDs (`npm`, `homebrew`, `winget`, `vscode_extension`), and `process_names`.
+      placeholder: |
+        macos: /Applications/MyHarness.app (bundle_id: dev.example.harness)
+        windows: %LOCALAPPDATA%\Programs\MyHarness\MyHarness.exe
+        linux: ~/.local/bin/my-harness
+        npm: @my-vendor/my-harness
+
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Agentic artifacts — MCP, skills, plugins, hooks, policies, credentials (optional)
+      description: |
+        Where does the harness store MCP configs, skills, plugins, rules, hooks, managed policies, credentials, or transcripts?
+      placeholder: |
+        mcp_config (user): ~/.my-harness/mcp.json | %USERPROFILE%\.my-harness\mcp.json
+        skills (user): ~/.my-harness/skills
+        rules_instructions (workspace): <workspace>/AGENTS.md
+
+  - type: textarea
+    id: network
+    attributes:
+      label: Network modes, endpoints & BYOK providers (optional)
+      description: |
+        List vendor endpoints (`default` / `proxied`), `byok_providers` (e.g., `anthropic`, `openai`, `google`, `aws`, `gcp`), and whether local/Ollama endpoints are supported.
+      placeholder: |
+        default: api.my-harness.dev
+        byok_providers: anthropic, openai, openrouter
+        supports_local_endpoints: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources (required)
+      description: One URL per line. Official vendor docs or GitHub repos strongly preferred.
+      placeholder: |
+        https://my-harness.dev/docs
+        https://github.com/my-vendor/my-harness
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything else useful — auth methods, listening ports, telemetry behavior, or related harnesses.

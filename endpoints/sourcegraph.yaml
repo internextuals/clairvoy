@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: ampcode.com
+  match_type: exact
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://ampcode.com
+    - https://ampcode.com/manual
+  notes: Amp web console, thread sync, and documentation portal.
+
+- host_pattern: api.ampcode.com
+  match_type: exact
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://ampcode.com/manual
+  notes: Backend API for Amp authentication, thread synchronization, and agent model routing.
+
+- host_pattern: sourcegraph.com
+  match_type: exact
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://sourcegraph.com
+  notes: Sourcegraph primary web and code intelligence domain.
+
+- host_pattern: auth.ampcode.com
+  match_type: exact
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://ampcode.com/security
+  notes: Amp authentication endpoint.
+
+- host_pattern: static.ampcode.com
+  match_type: exact
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: cdn_assets
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://ampcode.com/security
+  notes: Amp binary installers, Linux apt/rpm repos, and update archives.
+
+- host_pattern: tunnel.ampcode.com
+  match_type: exact
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: console
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://ampcode.com/security
+  notes: Amp tunnel/portal endpoint for local threads.
+
+- host_pattern: onamp.dev
+  match_type: suffix
+  provider: sourcegraph
+  provider_category: coding_assistant
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://ampcode.com/security
+  notes: Amp portal domain suffix (*.onamp.dev) for orb threads.

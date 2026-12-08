@@ -1,0 +1,349 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: cursor
+name: Cursor
+vendor: cursor
+status: active
+homepage: https://cursor.com
+open_source: false
+categories:
+  - coding_assistant
+surfaces:
+  - ide
+  - cli
+  - web
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+installations:
+  - surface: ide
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/Cursor.app
+      - ~/Applications/Cursor.app
+    bundle_id: com.todesktop.230313mzl4w4u92
+    process_names: [Cursor, "Cursor Helper", "Cursor Helper (Plugin)"]
+    confidence: verified_vendor_docs
+    notes: macOS desktop IDE packaged via ToDesktop.
+
+  - surface: ide
+    method: homebrew
+    os: [macos]
+    package_id: cursor
+    process_names: [Cursor]
+    confidence: verified_vendor_docs
+    notes: Homebrew Cask (`brew install --cask cursor`).
+
+  - surface: ide
+    method: msi_exe
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\Programs\\cursor\\Cursor.exe"
+      - "%PROGRAMFILES%\\Cursor\\Cursor.exe"
+    process_names: [Cursor.exe]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: winget
+    os: [windows]
+    package_id: Anysphere.Cursor
+    process_names: [Cursor.exe]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: appimage_tarball
+    os: [linux]
+    paths:
+      - ~/Applications/Cursor.appimage
+      - /opt/cursor.appimage
+    process_names: [cursor]
+    confidence: community_reported
+
+  - surface: ide
+    method: apt_rpm
+    os: [linux]
+    paths:
+      - /usr/share/cursor/cursor
+      - /usr/bin/cursor
+    process_names: [cursor]
+    confidence: community_reported
+
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/agent
+      - ~/.local/bin/cursor-agent
+    process_names: [agent, cursor-agent]
+    confidence: verified_vendor_docs
+    notes: Cursor CLI (`curl https://cursor.com/install -fsS | bash`); WSL is also supported.
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\cursor-agent\\agent.exe"
+    process_names: [agent.exe, cursor-agent.exe]
+    confidence: verified_vendor_docs
+    notes: Native Windows PowerShell installer (`irm 'https://cursor.com/install?win32=true' | iex`).
+
+  - surface: cli
+    method: homebrew
+    os: [macos]
+    package_id: cursor-cli
+    process_names: [agent, cursor-agent]
+    confidence: verified_vendor_docs
+    notes: Homebrew Cask (`brew install --cask cursor-cli`).
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      macos:
+        - ~/Library/Application Support/Cursor/User/settings.json
+      linux:
+        - ~/.config/Cursor/User/settings.json
+      windows:
+        - "%APPDATA%\\Cursor\\User\\settings.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.cursor/cli-config.json
+    confidence: verified_vendor_docs
+    notes: Global Cursor CLI configuration (permissions, sandbox, editor preferences).
+
+  - type: config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.cursor/cli.json
+    confidence: verified_vendor_docs
+    notes: Project-level Cursor CLI configuration overrides.
+
+  - type: managed_policy
+    scope: user
+    format: json
+    paths:
+      linux:
+        - ~/.cursor/policy.json
+    confidence: verified_vendor_docs
+    notes: Linux managed policy JSON file (AllowedExtensions, AllowedTeamId, WorkspaceTrustEnabled); macOS uses .mobileconfig MDM profiles and Windows uses Group Policy/registry.
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.cursor/mcp.json
+      windows:
+        - "%USERPROFILE%\\.cursor\\mcp.json"
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.cursor/mcp.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.cursor/skills
+        - ~/.agents/skills
+      windows:
+        - "%USERPROFILE%\\.cursor\\skills"
+        - "%USERPROFILE%\\.agents\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.cursor/skills
+        - <workspace>/.agents/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.cursor/extensions
+        - ~/.cursor/agents
+      windows:
+        - "%USERPROFILE%\\.cursor\\extensions"
+        - "%USERPROFILE%\\.cursor\\agents"
+    confidence: verified_vendor_docs
+    notes: Editor extensions and user-level custom subagent definitions.
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.cursor/agents
+        - <workspace>/.cursor/commands
+    confidence: verified_vendor_docs
+    notes: Workspace custom subagent definitions and reusable slash commands.
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/.cursor/rules
+        - <workspace>/.cursorrules
+        - <workspace>/AGENTS.md
+        - <workspace>/CLAUDE.md
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.cursor/hooks.json
+      windows:
+        - "%USERPROFILE%\\.cursor\\hooks.json"
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.cursor/hooks.json
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /Library/Application Support/Cursor/hooks.json
+      linux:
+        - /etc/cursor/hooks.json
+      windows:
+        - "%PROGRAMDATA%\\Cursor\\hooks.json"
+    confidence: verified_vendor_docs
+    notes: Enterprise system-level agent hooks configuration.
+
+  - type: credentials
+    scope: user
+    format: keychain
+    paths:
+      macos:
+        - "keychain:Cursor"
+      windows:
+        - "wincred:Cursor"
+    confidence: inferred
+    notes: Auth tokens and BYOK API keys stored in OS credential store or Electron safeStorage.
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.config/cursor/auth.json
+    confidence: community_reported
+    notes: Cursor CLI authentication token store created by `agent login`.
+
+  - type: transcripts_state
+    scope: user
+    format: sqlite
+    paths:
+      macos:
+        - ~/Library/Application Support/Cursor/User/globalStorage/state.vscdb
+        - ~/Library/Application Support/Cursor/User/workspaceStorage
+      linux:
+        - ~/.config/Cursor/User/globalStorage/state.vscdb
+        - ~/.config/Cursor/User/workspaceStorage
+      windows:
+        - "%APPDATA%\\Cursor\\User\\globalStorage\\state.vscdb"
+        - "%APPDATA%\\Cursor\\User\\workspaceStorage"
+    confidence: verified_observed
+    notes: SQLite state databases storing Composer chats, prompt history, and workspace state.
+
+modes:
+  - id: default
+    description: Cursor managed cloud inference, Cursor Tab (HTTP/2), codebase indexing, and Cloud Agents.
+    endpoints:
+      - api2.cursor.sh
+      - api3.cursor.sh
+      - api4.cursor.sh
+      - api5.cursor.sh
+      - api.cursor.com
+      - repo42.cursor.sh
+      - cursor.sh
+      - cursorapi.com
+      - cursor-cdn.com
+      - cursorvm.com
+      - downloads.cursor.com
+      - cursor.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openai
+    description: Bring Your Own Key for OpenAI models (Chat/Agent only; Cursor Tab remains managed).
+    endpoints:
+      - api.openai.com
+      - api2.cursor.sh
+    confidence: verified_vendor_docs
+
+  - id: byok_anthropic
+    description: Bring Your Own Key for Anthropic models (Chat/Agent only).
+    endpoints:
+      - api.anthropic.com
+      - api2.cursor.sh
+    confidence: verified_vendor_docs
+
+  - id: byok_google
+    description: Bring Your Own Key for Google Gemini models (Chat/Agent only).
+    endpoints:
+      - generativelanguage.googleapis.com
+      - api2.cursor.sh
+    confidence: verified_vendor_docs
+
+  - id: byok_azure
+    description: Bring Your Own Key for Azure OpenAI deployments (Chat/Agent only).
+    endpoints:
+      - openai.azure.com
+      - api2.cursor.sh
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: AWS Bedrock backend configured via Cursor API Keys or enterprise IAM role.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+      - api2.cursor.sh
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - openai
+  - anthropic
+  - google
+  - azure
+  - aws
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://cursor.com
+  - https://cursor.com/docs
+  - https://cursor.com/docs/reference/network
+  - https://cursor.com/docs/cli/overview
+last_verified: "2026-12-08"
+notes: |
+  Anysphere's AI-first code editor (VS Code fork) and terminal coding agent (`agent`).
+  Supports BYOK API keys and OpenAI-compatible base URL overrides for Chat and Agent panels.

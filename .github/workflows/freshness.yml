@@ -1,0 +1,73 @@
+name: Freshness
+
+on:
+  schedule:
+    # Daily at 06:00 UTC.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Re-resolve all exact endpoints into enrichment state
+        run: go run ./cmd/clairvoy resolve --all --update-state
+
+      - name: Rebuild dist/ with refreshed enrichment state
+        run: go run ./cmd/clairvoy build
+
+      - name: Compute stale endpoint report
+        run: go run ./cmd/clairvoy resolve --report-stale --threshold 7 --output /tmp/stale.json
+
+      - name: Open PR with freshness updates
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: freshness/auto
+          commit-message: "chore(freshness): nightly endpoint resolution"
+          title: "chore(freshness): nightly endpoint resolution"
+          body: |
+            Automated freshness update.
+
+            - Refreshed `state/endpoint-enrichment.json` (`cidr_ranges`, `tls_san_patterns`, `last_resolved_at`).
+            - Rebuilt `dist/` artifacts.
+          labels: |
+            freshness
+            automated
+
+      - name: Open tracking issue for chronically-failing endpoints
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('/tmp/stale.json')) return;
+            const stale = JSON.parse(fs.readFileSync('/tmp/stale.json', 'utf8'));
+            if (!stale.length) return;
+            const lines = stale.map(e =>
+              `- \`${e.host_pattern}\` (provider: ${e.provider}, ${e.failures} consecutive failures)`
+            );
+            const body = [
+              'The following endpoints have failed nightly resolution beyond the configured threshold.',
+              'A maintainer should investigate and either fix the entry or set `deprecated_at`.',
+              '',
+              ...lines,
+            ].join('\n');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Stale endpoints detected during nightly freshness run',
+              labels: ['freshness', 'stale-endpoint'],
+              body,
+            });

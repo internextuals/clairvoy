@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: pi
+name: Pi Coding Agent
+vendor: earendil-works
+status: active
+homepage: https://pi.dev
+repository: https://github.com/earendil-works/pi
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+related_harnesses:
+  - oh-my-pi
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+installations:
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    url: https://pi.dev/install.sh
+    process_names: [pi]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    url: https://pi.dev/install.ps1
+    process_names: [pi.exe]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@earendil-works/pi-coding-agent"
+    process_names: [pi, node]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@mariozechner/pi-coding-agent"
+    process_names: [pi, node]
+    confidence: verified_vendor_docs
+    notes: Deprecated predecessor npm package prior to the move to @earendil-works/pi-coding-agent.
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: pi-coding-agent
+    process_names: [pi, node]
+    confidence: verified_vendor_docs
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.pi/agent/settings.json
+        - ~/.pi/agent/models.json
+        - ~/.pi/agent/keybindings.json
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\settings.json"
+        - "%USERPROFILE%\\.pi\\agent\\models.json"
+        - "%USERPROFILE%\\.pi\\agent\\keybindings.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.pi/settings.json
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.pi/agent/mcp.json
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\mcp.json"
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.pi/mcp.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.pi/agent/skills
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.pi/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.pi/agent/extensions
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\extensions"
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.pi/extensions
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.pi/agent/AGENTS.md
+        - ~/.pi/agent/SYSTEM.md
+        - ~/.pi/agent/APPEND_SYSTEM.md
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\AGENTS.md"
+        - "%USERPROFILE%\\.pi\\agent\\SYSTEM.md"
+        - "%USERPROFILE%\\.pi\\agent\\APPEND_SYSTEM.md"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/AGENTS.md
+        - <workspace>/CLAUDE.md
+        - <workspace>/.pi/AGENTS.md
+        - <workspace>/.pi/SYSTEM.md
+        - <workspace>/.pi/APPEND_SYSTEM.md
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.pi/agent/prompts
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\prompts"
+    confidence: verified_vendor_docs
+    notes: User-level markdown prompt templates invoked as slash commands.
+
+  - type: rules_instructions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.pi/prompts
+    confidence: verified_vendor_docs
+    notes: Workspace-level markdown prompt templates invoked as slash commands.
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.pi/agent/auth.json
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\auth.json"
+    confidence: verified_vendor_docs
+
+  - type: transcripts_state
+    scope: user
+    format: jsonl
+    paths:
+      unix:
+        - ~/.pi/agent/sessions
+      windows:
+        - "%USERPROFILE%\\.pi\\agent\\sessions"
+    confidence: verified_vendor_docs
+
+modes:
+  - id: byok_anthropic
+    description: Direct Anthropic API access via API key or OAuth in auth.json.
+    endpoints:
+      - api.anthropic.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openai
+    description: Direct OpenAI API access via API key or ChatGPT OAuth.
+    endpoints:
+      - api.openai.com
+    confidence: verified_vendor_docs
+
+  - id: byok_google
+    description: Direct Google Gemini API access via API key.
+    endpoints:
+      - generativelanguage.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openrouter
+    description: Aggregated model access via OpenRouter.
+    endpoints:
+      - openrouter.ai
+    confidence: verified_vendor_docs
+
+  - id: byok_github
+    description: GitHub Copilot model access via COPILOT_GITHUB_TOKEN or OAuth in auth.json.
+    endpoints:
+      - api.githubcopilot.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_azure
+    description: Azure OpenAI / Microsoft Foundry backend using Azure API key or endpoint config.
+    endpoints:
+      - openai.azure.com
+      - services.ai.azure.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: Amazon Bedrock backend using AWS credentials.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_vertex
+    description: Google Cloud Vertex AI backend using GCP credentials.
+    endpoints:
+      - aiplatform.googleapis.com
+      - us-east5-aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - anthropic
+  - openai
+  - google
+  - openrouter
+  - github
+  - azure
+  - aws
+  - gcp
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://pi.dev
+  - https://github.com/earendil-works/pi
+  - https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/providers.md
+  - https://formulae.brew.sh/formula/pi-coding-agent
+  - https://github.com/badlogic/pi-mono
+last_verified: "2026-12-08"
+notes: |
+  Minimalist, extensible terminal coding agent originally created by Mario Zechner (badlogic) and now maintained under Earendil Works.
+  Supports TypeScript extensions, Agent Skills, MCP servers, custom models.json endpoints, and multi-provider BYOK.

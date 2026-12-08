@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: inference-api.nousresearch.com
+  match_type: exact
+  provider: nous-research
+  provider_category: frontier_lab_api
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing/
+    - https://github.com/NousResearch/hermes-agent
+  notes: Nous Research Portal OpenAI-compatible inference API endpoint used by hermes-agent (`hermes setup --portal`).
+
+- host_pattern: portal.nousresearch.com
+  match_type: exact
+  provider: nous-research
+  provider_category: agent_platform
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  sources:
+    - https://portal.nousresearch.com
+    - https://github.com/NousResearch/hermes-agent
+  notes: Nous Research Portal OAuth login, subscription management, and Tool Gateway hub for hermes-agent.

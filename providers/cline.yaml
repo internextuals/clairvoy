@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: cline
+name: Cline
+categories:
+  - coding_assistant
+  - aggregator
+headquarters: US
+homepage: https://cline.bot
+docs_root: https://docs.cline.bot
+notes: Maintainer of the open-source Cline coding agent and the first-party Cline API/cloud router (api.cline.bot).

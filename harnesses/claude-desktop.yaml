@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: claude-desktop
+name: Claude Desktop
+vendor: anthropic
+status: active
+homepage: https://claude.ai/download
+open_source: false
+categories:
+  - frontier_lab_ui
+surfaces:
+  - desktop_app
+related_harnesses:
+  - claude-code
+
+installations:
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    bundle_id: com.anthropic.claudefordesktop
+    paths:
+      - /Applications/Claude.app
+      - ~/Applications/Claude.app
+    process_names: [Claude, claude]
+    confidence: verified_vendor_docs
+    notes: Official .dmg (drag-and-drop) and enterprise .pkg (MDM) installers.
+
+  - surface: desktop_app
+    method: homebrew
+    os: [macos]
+    package_id: claude
+    paths:
+      - /Applications/Claude.app
+    process_names: [Claude, claude]
+    confidence: community_reported
+    notes: Homebrew cask (`brew install --cask claude`).
+
+  - surface: desktop_app
+    method: msi_exe
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\AnthropicClaude\\claude.exe"
+    process_names: [claude.exe, Claude.exe]
+    confidence: verified_vendor_docs
+    notes: Standard Windows .exe installer and enterprise MSIX package (Claude.msix).
+
+  - surface: desktop_app
+    method: winget
+    os: [windows]
+    package_id: Anthropic.Claude
+    process_names: [claude.exe, Claude.exe]
+    confidence: community_reported
+    notes: Windows Package Manager (`winget install Anthropic.Claude`).
+
+  - surface: desktop_app
+    method: apt_rpm
+    os: [linux]
+    package_id: claude-desktop
+    paths:
+      - /usr/bin/claude-desktop
+    process_names: [claude-desktop, claude]
+    confidence: verified_vendor_docs
+    notes: Official Linux beta via Anthropic APT repository (downloads.claude.ai) and .deb packages for Ubuntu 22.04+ and Debian 12+ (x64/arm64).
+
+artifacts:
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      macos:
+        - ~/Library/Application Support/Claude/claude_desktop_config.json
+      linux:
+        - ~/.config/Claude/claude_desktop_config.json
+      windows:
+        - "%APPDATA%\\Claude\\claude_desktop_config.json"
+        - "%LOCALAPPDATA%\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\claude_desktop_config.json"
+    confidence: verified_vendor_docs
+    notes: Standard user MCP server config; Windows Microsoft Store / MSIX installs read from the virtualized LocalCache path.
+
+  - type: managed_policy
+    scope: system
+    paths:
+      macos:
+        - /Library/Managed Preferences/com.anthropic.claudefordesktop.plist
+      windows:
+        - "registry:HKLM\\SOFTWARE\\Policies\\Claude"
+        - "registry:HKCU\\SOFTWARE\\Policies\\Claude"
+    confidence: verified_vendor_docs
+    notes: Enterprise MDM/GPO policies for auto-updates, desktop extensions allowlists, local dev MCP, and embedded Claude Code.
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      macos:
+        - ~/Library/Application Support/Claude/Claude Extensions
+        - ~/Library/Application Support/Claude/Claude Extensions Settings
+      linux:
+        - ~/.config/Claude/Claude Extensions
+        - ~/.config/Claude/Claude Extensions Settings
+      windows:
+        - "%APPDATA%\\Claude\\Claude Extensions"
+        - "%APPDATA%\\Claude\\Claude Extensions Settings"
+    confidence: community_reported
+    notes: Local Desktop Extensions (.mcpb, formerly .dxt) installation and per-extension settings directories.
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      macos:
+        - ~/Library/Logs/Claude
+        - ~/Library/Application Support/Claude
+      linux:
+        - ~/.config/Claude/logs
+      windows:
+        - "%APPDATA%\\Claude\\logs"
+    confidence: verified_vendor_docs
+    notes: Application logs and local Electron state directories.
+
+modes:
+  - id: default
+    description: Standard desktop app; authenticates as a Claude.ai user and proxies through claude.ai infra (downloads hosted on downloads.claude.ai).
+    endpoints:
+      - claude.ai
+      - api.anthropic.com
+    confidence: verified_vendor_docs
+
+sources:
+  - https://claude.ai/download
+  - https://support.claude.com
+  - https://support.anthropic.com/en/articles/10065433-installing-claude-for-desktop
+  - https://modelcontextprotocol.io/quickstart/user
+last_verified: "2026-12-08"
+notes: Native macOS, Windows, and Linux (beta) desktop app for Claude.ai with local MCP server support, .mcpb Desktop Extensions, and embedded Claude Code / Cowork workspaces.

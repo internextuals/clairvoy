@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: opencode.ai
+  match_type: exact
+  provider: opencode
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://opencode.ai/docs/zen
+    - https://opencode.ai/docs
+  notes: Hosts OpenCode Zen pay-as-you-go model gateway (https://opencode.ai/zen/v1), OpenCode Console, and documentation.

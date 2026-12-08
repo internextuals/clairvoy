@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: chatgpt
+name: ChatGPT
+vendor: openai
+status: active
+homepage: https://chatgpt.com
+open_source: false
+categories:
+  - frontier_lab_ui
+surfaces:
+  - desktop_app
+  - web
+related_harnesses:
+  - codex
+
+installations:
+  - surface: web
+    method: web_saas
+    os: [web]
+    url: https://chatgpt.com
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    bundle_id: com.openai.chat
+    paths:
+      - /Applications/ChatGPT.app
+      - ~/Applications/ChatGPT.app
+    process_names: [ChatGPT]
+    url: https://chatgpt.com/download
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: ms_store
+    os: [windows]
+    package_id: "9PLM9XGG6VKS"
+    url: https://apps.microsoft.com/detail/9plm9xgg6vks
+    process_names: [ChatGPT.exe]
+    confidence: verified_vendor_docs
+    notes: Microsoft Store package (OpenAI.ChatGPT-Desktop_*); also installable via winget install --id 9PLM9XGG6VKS -s msstore or Microsoft Intune.
+
+artifacts:
+  - type: managed_policy
+    scope: system
+    paths:
+      macos:
+        - /Library/Managed Preferences/com.openai.codex.plist
+      windows:
+        - "registry:HKLM\\SOFTWARE\\Policies\\OpenAI\\Codex"
+        - "registry:HKCU\\SOFTWARE\\Policies\\OpenAI\\Codex"
+    confidence: verified_vendor_docs
+    notes: Enterprise MDM/GPO policies for the unified ChatGPT desktop app's built-in Chromium browser (preference domain com.openai.codex on macOS; SOFTWARE\Policies\OpenAI\Codex registry path on Windows).
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      macos:
+        - ~/Library/Application Support/com.openai.chat
+      windows:
+        - "%LOCALAPPDATA%\\Packages\\OpenAI.ChatGPT-Desktop_*"
+    confidence: community_reported
+    notes: Local app support, caches, and MSIX package state; core conversation history is cloud-synced.
+
+modes:
+  - id: default
+    description: Consumer ChatGPT (web and desktop). Both authenticate as a ChatGPT user and hit the same backend hosts.
+    endpoints:
+      - chatgpt.com
+      - chat.openai.com
+      - desktop.chat.openai.com
+      - auth.openai.com
+      - auth0.openai.com
+      - oaistatic.com
+      - oaiusercontent.com
+      - oaistatsig.com
+    confidence: verified_vendor_docs
+    notes: Uses WebSockets over TCP/443 to chatgpt.com and UDP/3478 for ChatGPT Voice.
+
+supports_local_endpoints: false
+supports_custom_openai_base_url: false
+
+sources:
+  - https://chatgpt.com
+  - https://chatgpt.com/download
+  - https://openai.com/chatgpt/desktop
+  - https://help.openai.com/en/articles/9471835-downloading-the-chatgpt-macos-app
+  - https://help.openai.com/en/articles/9996905-chatgpt-desktop-app-for-windows
+  - https://help.openai.com/en/articles/9471840-data-retention-in-the-chatgpt-macos-app
+  - https://apps.microsoft.com/detail/9plm9xgg6vks
+last_verified: "2026-12-08"
+notes: Web and desktop ChatGPT surfaces share equivalent network endpoints. Unified desktop app combines Chat, Work, and Codex.

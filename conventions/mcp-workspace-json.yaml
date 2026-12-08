@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schemas/convention.schema.json
+id: mcp-workspace-json
+name: Workspace .mcp.json
+description: Shared workspace-root MCP server configuration file supported across multiple coding harnesses.
+homepage: https://modelcontextprotocol.io
+artifacts:
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.mcp.json
+    confidence: verified_vendor_docs
+    notes: Team-shared project MCP server definitions checked into repositories.
+sources:
+  - https://modelcontextprotocol.io
+  - https://docs.claude.com/en/docs/claude-code/mcp

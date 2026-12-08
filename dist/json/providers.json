@@ -1,0 +1,190 @@
+[
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "categories": [
+      "frontier_lab_api",
+      "frontier_lab_ui"
+    ],
+    "headquarters": "US",
+    "homepage": "https://www.anthropic.com",
+    "docs_root": "https://docs.claude.com",
+    "trust_center": "https://trust.anthropic.com"
+  },
+  {
+    "id": "aws",
+    "name": "Amazon Web Services",
+    "categories": [
+      "hyperscaler_ai",
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://aws.amazon.com/bedrock/",
+    "docs_root": "https://docs.aws.amazon.com/bedrock/",
+    "trust_center": "https://aws.amazon.com/compliance/",
+    "notes": "Hyperscaler AI platform (Amazon Bedrock) and developer tooling (Kiro)."
+  },
+  {
+    "id": "azure",
+    "name": "Microsoft Azure",
+    "categories": [
+      "hyperscaler_ai"
+    ],
+    "headquarters": "US",
+    "homepage": "https://ai.azure.com",
+    "docs_root": "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+    "trust_center": "https://www.microsoft.com/en-us/trust-center",
+    "notes": "Hyperscaler AI platform (Microsoft Foundry / Azure AI Foundry and Azure OpenAI)."
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "categories": [
+      "coding_assistant",
+      "aggregator"
+    ],
+    "headquarters": "US",
+    "homepage": "https://cline.bot",
+    "docs_root": "https://docs.cline.bot",
+    "notes": "Maintainer of the open-source Cline coding agent and the first-party Cline API/cloud router (api.cline.bot)."
+  },
+  {
+    "id": "cognition",
+    "name": "Cognition",
+    "categories": [
+      "agent_platform",
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://cognition.ai",
+    "docs_root": "https://docs.devin.ai",
+    "notes": "Maker of Devin (cloud autonomous software engineering agent, Devin CLI, and Devin Desktop)."
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "categories": [
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://cursor.com",
+    "docs_root": "https://cursor.com/docs",
+    "notes": "Anysphere's AI-first code editor (IDE) and terminal coding agent (Cursor CLI)."
+  },
+  {
+    "id": "gcp",
+    "name": "Google Cloud Vertex AI",
+    "categories": [
+      "hyperscaler_ai"
+    ],
+    "headquarters": "US",
+    "homepage": "https://cloud.google.com/vertex-ai",
+    "docs_root": "https://cloud.google.com/vertex-ai/docs",
+    "trust_center": "https://cloud.google.com/security",
+    "notes": "Google Cloud enterprise AI inference platform (Vertex AI)."
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "categories": [
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://github.com/features/copilot",
+    "docs_root": "https://docs.github.com/en/copilot",
+    "notes": "Operator of GitHub Copilot across IDE extensions and GitHub Copilot CLI."
+  },
+  {
+    "id": "google",
+    "name": "Google",
+    "categories": [
+      "frontier_lab_api",
+      "frontier_lab_ui",
+      "hyperscaler_ai"
+    ],
+    "headquarters": "US",
+    "homepage": "https://about.google",
+    "docs_root": "https://ai.google.dev/docs",
+    "trust_center": "https://safety.google/cybersecurity-advancements"
+  },
+  {
+    "id": "kilo",
+    "name": "Kilo",
+    "categories": [
+      "coding_assistant",
+      "aggregator"
+    ],
+    "homepage": "https://kilo.ai",
+    "docs_root": "https://kilo.ai/docs",
+    "notes": "Maintainer of Kilo Code and the Kilo AI Gateway (api.kilo.ai) routing across 500+ models."
+  },
+  {
+    "id": "kiro",
+    "name": "AWS Kiro",
+    "categories": [
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://kiro.dev",
+    "docs_root": "https://kiro.dev/docs",
+    "notes": "AWS's spec-driven agentic IDE and CLI (kiro-cli) built on Amazon Bedrock."
+  },
+  {
+    "id": "nous-research",
+    "name": "Nous Research",
+    "categories": [
+      "frontier_lab_api",
+      "agent_platform"
+    ],
+    "headquarters": "US",
+    "homepage": "https://nousresearch.com",
+    "docs_root": "https://hermes-agent.nousresearch.com/docs",
+    "notes": "Developer of Hermes models, Nous Portal, and the open-source hermes-agent harness."
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "categories": [
+      "frontier_lab_api",
+      "frontier_lab_ui"
+    ],
+    "headquarters": "US",
+    "homepage": "https://openai.com",
+    "docs_root": "https://platform.openai.com/docs",
+    "trust_center": "https://trust.openai.com"
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "categories": [
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://opencode.ai",
+    "docs_root": "https://opencode.ai/docs",
+    "notes": "Anomaly's OpenCode project, operating the OpenCode Zen curated model gateway and console."
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "categories": [
+      "aggregator"
+    ],
+    "headquarters": "US",
+    "homepage": "https://openrouter.ai",
+    "docs_root": "https://openrouter.ai/docs",
+    "trust_center": "https://trust.openrouter.ai",
+    "notes": "Unified LLM API aggregator routing requests across multiple frontier and open-weight model providers."
+  },
+  {
+    "id": "sourcegraph",
+    "name": "Sourcegraph",
+    "categories": [
+      "coding_assistant"
+    ],
+    "headquarters": "US",
+    "homepage": "https://sourcegraph.com",
+    "docs_root": "https://ampcode.com/manual",
+    "notes": "Developer of the Amp coding agent (ampcode.com) and Sourcegraph code search/intelligence platform."
+  }
+]

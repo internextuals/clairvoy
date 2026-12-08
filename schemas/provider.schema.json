@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clairvoy.dev/schemas/provider.json",
+  "title": "Provider",
+  "description": "An organization that operates one or more AI endpoints.",
+  "type": "object",
+  "required": ["id", "name", "categories", "homepage"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable slug; matches the filename and the 'provider' field on endpoints."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/providerCategory" }
+    },
+    "headquarters": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code, or short region label (e.g., 'US', 'EU')."
+    },
+    "homepage": { "type": "string", "format": "uri" },
+    "docs_root": { "type": "string", "format": "uri" },
+    "trust_center": { "type": "string", "format": "uri" },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "providerCategory": {
+      "type": "string",
+      "enum": [
+        "frontier_lab_api",
+        "frontier_lab_ui",
+        "hyperscaler_ai",
+        "aggregator",
+        "coding_assistant",
+        "meeting_assistant",
+        "embedded_saas_ai",
+        "self_hosted",
+        "model_hub",
+        "image_video_gen",
+        "agent_platform"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "verified_vendor_docs",
+        "verified_observed",
+        "community_reported",
+        "inferred"
+      ]
+    }
+  }
+}

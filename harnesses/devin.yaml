@@ -1,0 +1,266 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: devin
+name: Devin
+vendor: cognition
+status: active
+homepage: https://devin.ai
+open_source: false
+categories:
+  - agent_platform
+  - coding_assistant
+surfaces:
+  - web
+  - cli
+  - desktop_app
+  - ide_extension
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+installations:
+  - surface: web
+    method: web_saas
+    os: [web]
+    url: https://app.devin.ai
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/devin
+    url: https://cli.devin.ai/install.sh
+    process_names: [devin]
+    confidence: verified_vendor_docs
+    notes: Devin CLI (`curl -fsSL https://cli.devin.ai/install.sh | bash`). Also installable from Devin Desktop command palette.
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\devin\\devin.exe"
+      - "%USERPROFILE%\\.local\\bin\\devin.exe"
+    url: https://static.devin.ai/cli/setup.ps1
+    process_names: [devin.exe]
+    confidence: verified_vendor_docs
+    notes: Devin CLI PowerShell installer (`irm https://static.devin.ai/cli/setup.ps1 | iex`).
+
+  - surface: cli
+    method: homebrew
+    os: [macos]
+    package_id: devin-cli
+    process_names: [devin]
+    confidence: verified_vendor_docs
+    notes: Installed via `brew install --cask devin-cli`.
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/Devin.app
+      - ~/Applications/Devin.app
+    url: https://devin.ai/download
+    process_names: [Devin]
+    confidence: verified_vendor_docs
+    notes: Devin Desktop (agent command center evolved from Windsurf).
+
+  - surface: desktop_app
+    method: homebrew
+    os: [macos]
+    package_id: devin-desktop
+    process_names: [Devin]
+    confidence: verified_vendor_docs
+    notes: Installed via `brew install --cask devin-desktop` (or `devin-desktop@next`).
+
+  - surface: desktop_app
+    method: msi_exe
+    os: [windows]
+    url: https://devin.ai/download
+    process_names: [Devin.exe]
+    confidence: verified_vendor_docs
+    notes: Devin Desktop Windows installer (x64 and arm64).
+
+  - surface: desktop_app
+    method: apt_rpm
+    os: [linux]
+    package_id: devin-desktop
+    url: https://devin.ai/download
+    process_names: [devin-desktop]
+    confidence: verified_vendor_docs
+    notes: Devin Desktop `.deb` and `.rpm` packages and `apt`/`yum` repositories.
+
+  - surface: desktop_app
+    method: appimage_tarball
+    os: [linux]
+    url: https://devin.ai/download
+    process_names: [devin-desktop]
+    confidence: verified_vendor_docs
+    notes: Devin Desktop `.AppImage` and `.tar.gz` distributions for Linux.
+
+  - surface: ide_extension
+    method: vscode_extension
+    os: [macos, linux, windows]
+    package_id: cognition.devin
+    confidence: verified_vendor_docs
+    notes: Devin Sessions VS Code extension powered by Agent Client Protocol (ACP); JetBrains IDEs also connect via ACP.
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.config/devin/config.json
+      windows:
+        - "%APPDATA%\\devin\\config.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.devin/config.json
+        - <workspace>/.devin/config.local.json
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: system
+    format: json
+    paths:
+      unix:
+        - /etc/devin/models.json
+      windows:
+        - "%PROGRAMDATA%\\Devin\\models.json"
+    confidence: verified_vendor_docs
+    notes: Air-gapped / custom OpenAI-compatible model endpoint catalog (`models.json`, overridable via `DEVIN_MODELS_FILE`).
+
+  - type: managed_policy
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /Library/Application Support/Devin/system.json
+      linux:
+        - /etc/devin/system.json
+      windows:
+        - "%PROGRAMDATA%\\Devin\\system.json"
+    confidence: verified_vendor_docs
+    notes: Enterprise system-level policy enforcement for Devin CLI and Desktop.
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.config/devin/mcp_config.json
+      windows:
+        - "%APPDATA%\\devin\\mcp_config.json"
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.devin/mcp_config.json
+        - <workspace>/.devin/mcp_config.local.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.config/devin/skills
+        - ~/.agents/skills
+      windows:
+        - "%USERPROFILE%\\.agents\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.devin/skills
+        - <workspace>/.agents/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.devin-plugin/plugin.json
+    confidence: verified_vendor_docs
+    notes: Devin plugin manifest bundling skills, rules, hooks, custom subagents, and MCP servers.
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.config/devin/AGENTS.md
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/AGENTS.md
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.devin/hooks.v1.json
+    confidence: verified_vendor_docs
+    notes: Lifecycle hooks (`PreToolUse`, `PostToolUse`, `PermissionRequest`, `UserPromptSubmit`); also detects `.claude/` hooks.
+
+  - type: credentials
+    scope: user
+    format: toml
+    paths:
+      unix:
+        - ~/.local/share/devin/credentials.toml
+      windows:
+        - "%APPDATA%\\devin\\credentials.toml"
+    confidence: verified_vendor_docs
+    notes: Persistent CLI API token (`cog_` prefix) created by `devin auth login`.
+
+  - type: transcripts_state
+    scope: user
+    format: sqlite
+    paths:
+      unix:
+        - ~/.local/share/devin/cli
+      windows:
+        - "%APPDATA%\\devin\\cli"
+    confidence: verified_vendor_docs
+    notes: Local CLI session state and history database (`sessions.db`).
+
+modes:
+  - id: default
+    description: Devin Cloud web app, API, and local CLI/Desktop cloud-backed sessions.
+    endpoints:
+      - app.devin.ai
+      - api.devin.ai
+    confidence: verified_vendor_docs
+
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+
+sources:
+  - https://docs.devin.ai
+  - https://devin.ai/download
+  - https://app.devin.ai
+  - https://cognition.ai
+last_verified: "2026-12-08"
+notes: |
+  Cognition's autonomous software engineering platform spanning Devin Cloud,
+  Devin CLI (with /handoff to cloud), Devin Desktop (formerly Windsurf),
+  and VS Code / ACP IDE integrations.

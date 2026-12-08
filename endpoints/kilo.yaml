@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: api.kilo.ai
+  match_type: exact
+  provider: kilo
+  provider_category: aggregator
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://kilo.ai/docs
+    - https://kilo.ai
+  notes: Kilo Gateway API endpoint for authentication, cloud agent tasks, and multi-model inference routing.
+
+- host_pattern: app.kilo.ai
+  match_type: exact
+  provider: kilo
+  provider_category: coding_assistant
+  endpoint_purpose: console
+  confidence: verified_vendor_docs
+  sources:
+    - https://kilo.ai
+    - https://kilo.ai/docs
+  notes: Kilo web dashboard, account management, and cloud agent portal.
+
+- host_pattern: kilo.ai
+  match_type: exact
+  provider: kilo
+  provider_category: coding_assistant
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://kilo.ai
+  notes: Kilo primary product and documentation domain.
+
+- host_pattern: ai-gateway.kilo.ai
+  match_type: exact
+  provider: kilo
+  provider_category: aggregator
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://kilo.ai/docs
+  notes: Kilo AI Gateway OpenAI-compatible inference endpoint.

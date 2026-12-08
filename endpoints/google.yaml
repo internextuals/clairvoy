@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: generativelanguage.googleapis.com
+  match_type: exact
+  provider: google
+  provider_category: frontier_lab_api
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://ai.google.dev/api/rest
+    - https://ai.google.dev/gemini-api/docs/quickstart
+  notes: Gemini API inference host (the AI Studio / developer-tier API, distinct from Vertex AI).
+
+- host_pattern: gemini.google.com
+  match_type: exact
+  provider: google
+  provider_category: frontier_lab_ui
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://gemini.google.com
+    - https://support.google.com/gemini
+  notes: Consumer Gemini web UI.
+
+- host_pattern: aistudio.google.com
+  match_type: exact
+  provider: google
+  provider_category: frontier_lab_api
+  endpoint_purpose: console
+  confidence: verified_vendor_docs
+  sources:
+    - https://aistudio.google.com
+    - https://ai.google.dev/aistudio
+  notes: Google AI Studio - the developer console for Gemini API keys, prompts, and tuning.
+
+- host_pattern: cloudcode-pa.googleapis.com
+  match_type: exact
+  provider: google
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://github.com/google-gemini/gemini-cli
+    - https://geminicli.com/docs/
+  notes: Cloud Code Private API endpoint used by Gemini CLI and Gemini Code Assist OAuth sessions.
+
+- host_pattern: daily-cloudcode-pa.googleapis.com
+  match_type: exact
+  provider: google
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://antigravity.google/docs/getting-started
+  notes: Daily/staging Cloud Code Private API endpoint used by Antigravity.
+
+- host_pattern: antigravity.google
+  match_type: exact
+  provider: google
+  provider_category: coding_assistant
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://antigravity.google
+    - https://antigravity.google/download
+  notes: Google Antigravity homepage, documentation, and installer/update downloads.
+
+- host_pattern: workspacemcp.googleapis.com
+  match_type: exact
+  provider: google
+  provider_category: agent_platform
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://antigravity.google/docs/mcp
+  notes: Google Workspace managed remote MCP server endpoint.
+
+- host_pattern: mcp.googleapis.com
+  match_type: suffix
+  provider: google
+  provider_category: agent_platform
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://antigravity.google/docs/mcp
+  notes: Google managed remote MCP server domain suffix (e.g. drivemcp.googleapis.com, tasksmcp.googleapis.com).

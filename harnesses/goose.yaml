@@ -1,0 +1,263 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: goose
+name: Goose
+vendor: aaif-goose
+status: active
+homepage: https://goose-docs.ai
+repository: https://github.com/aaif-goose/goose
+open_source: true
+categories:
+  - coding_assistant
+  - agent_platform
+surfaces:
+  - cli
+  - desktop_app
+  - daemon_service
+supports_conventions:
+  - agents-md
+  - agent-skills
+
+listening_ports:
+  - port: 3284
+    protocol: tcp
+    bind_scope: loopback
+    description: Default HTTP/WebSocket server port for goose serve (goosed agent server; configurable via --port or GOOSE_PORT).
+
+installations:
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: block-goose-cli
+    process_names: [goose, goosed]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/goose
+    url: https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh
+    process_names: [goose, goosed]
+    confidence: verified_vendor_docs
+    notes: Official install script (`curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash`).
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    paths:
+      - "%USERPROFILE%\\.local\\bin\\goose.exe"
+    url: https://raw.githubusercontent.com/aaif-goose/goose/main/download_cli.ps1
+    process_names: [goose.exe, goosed.exe]
+    confidence: verified_vendor_docs
+    notes: Official PowerShell installer (`download_cli.ps1`) or extracted from GitHub Releases Windows MSVC archive.
+
+  - surface: cli
+    method: winget
+    os: [windows]
+    package_id: AgenticAIFoundation.gooseCLI
+    process_names: [goose.exe, goosed.exe]
+    confidence: community_reported
+    notes: Windows Package Manager CLI package (`winget install -e --id AgenticAIFoundation.gooseCLI`).
+
+  - surface: desktop_app
+    method: homebrew
+    os: [macos]
+    package_id: block-goose
+    paths:
+      - /Applications/Goose.app
+    bundle_id: com.electron.goose
+    process_names: [Goose, goosed]
+    confidence: verified_vendor_docs
+    notes: Goose Desktop Electron app (`brew install --cask block-goose`).
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/Goose.app
+    bundle_id: com.electron.goose
+    process_names: [Goose, goosed]
+    confidence: verified_vendor_docs
+    notes: Direct macOS Desktop download from goose-docs.ai / GitHub Releases.
+
+  - surface: desktop_app
+    method: msi_exe
+    os: [windows]
+    url: https://github.com/aaif-goose/goose/releases
+    process_names: [Goose.exe, goosed.exe]
+    confidence: verified_vendor_docs
+    notes: Official Windows Installer (.msi) or Portable ZIP from goose-docs.ai / GitHub Releases.
+
+  - surface: desktop_app
+    method: apt_rpm
+    os: [linux]
+    url: https://github.com/aaif-goose/goose/releases
+    process_names: [Goose, goosed]
+    confidence: verified_vendor_docs
+    notes: Official .deb (Debian/Ubuntu) and .rpm (RHEL/Fedora) packages from goose-docs.ai / GitHub Releases (Flatpak and Snap also available).
+
+artifacts:
+  - type: config
+    scope: user
+    format: yaml
+    paths:
+      unix:
+        - ~/.config/goose/config.yaml
+      windows:
+        - "%APPDATA%\\Block\\goose\\config\\config.yaml"
+    confidence: verified_vendor_docs
+    notes: Global provider, model, and MCP extension configuration.
+
+  - type: config
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.config/goose/custom_providers
+      windows:
+        - "%APPDATA%\\Block\\goose\\config\\custom_providers"
+    confidence: verified_vendor_docs
+    notes: Custom LLM provider JSON definitions (OpenAI-, Anthropic-, or Ollama-compatible endpoints).
+
+  - type: mcp_config
+    scope: user
+    format: yaml
+    paths:
+      unix:
+        - ~/.config/goose/config.yaml
+      windows:
+        - "%APPDATA%\\Block\\goose\\config\\config.yaml"
+    confidence: verified_vendor_docs
+    notes: MCP extensions are defined under the `extensions` key in config.yaml.
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.agents/skills
+        - ~/.claude/skills
+      windows:
+        - "%USERPROFILE%\\.agents\\skills"
+        - "%USERPROFILE%\\.claude\\skills"
+    confidence: verified_vendor_docs
+    notes: Global Agent Skills directories; ~/.agents/skills is primary and ~/.claude/skills is scanned for compatibility.
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.agents/skills
+        - <workspace>/.goose/skills
+        - <workspace>/.claude/skills
+    confidence: verified_vendor_docs
+    notes: Project-level Agent Skills directories (.agents/skills recommended; .goose/skills and .claude/skills supported for compatibility).
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.agents/plugins
+      windows:
+        - "%USERPROFILE%\\.agents\\plugins"
+    confidence: verified_vendor_docs
+    notes: User-scoped Open Plugins directories containing skills and lifecycle hooks.
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.agents/plugins
+    confidence: verified_vendor_docs
+    notes: Project-scoped Open Plugins directory.
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.agents/plugins/*/hooks/hooks.json
+      windows:
+        - "%USERPROFILE%\\.agents\\plugins\\*\\hooks\\hooks.json"
+    confidence: verified_vendor_docs
+    notes: Open Plugins lifecycle hooks (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, SessionEnd).
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.agents/plugins/*/hooks/hooks.json
+    confidence: verified_vendor_docs
+    notes: Project-scoped Open Plugins lifecycle hooks.
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.config/goose/.goosehints
+      windows:
+        - "%APPDATA%\\Block\\goose\\config\\.goosehints"
+    confidence: verified_vendor_docs
+    notes: Global user instructions loaded into Goose sessions.
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/.goosehints
+        - <workspace>/AGENTS.md
+    confidence: verified_vendor_docs
+    notes: Project-level .goosehints and AGENTS.md instruction files (additional filenames configurable via CONTEXT_FILE_NAMES).
+
+  - type: credentials
+    scope: user
+    format: keychain
+    paths:
+      macos:
+        - "keychain:goose"
+        - ~/.config/goose/secrets.yaml
+      linux:
+        - ~/.config/goose/secrets.yaml
+      windows:
+        - "%APPDATA%\\Block\\goose\\config\\secrets.yaml"
+    confidence: verified_vendor_docs
+    notes: Uses OS keyring by default; falls back to secrets.yaml when keyring is unavailable or GOOSE_DISABLE_KEYRING=1 is set.
+
+  - type: transcripts_state
+    scope: user
+    format: sqlite
+    paths:
+      unix:
+        - ~/.local/share/goose/sessions/sessions.db
+      windows:
+        - "%APPDATA%\\Block\\goose\\data\\sessions\\sessions.db"
+    confidence: verified_vendor_docs
+    notes: SQLite database storing conversation sessions, tool logs, and token usage (migrated from legacy .jsonl files in the same directory).
+
+byok_providers:
+  - anthropic
+  - openai
+  - google
+  - aws
+  - gcp
+  - azure
+  - github
+  - openrouter
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+
+sources:
+  - https://goose-docs.ai
+  - https://github.com/aaif-goose/goose
+  - https://formulae.brew.sh/cask/block-goose
+  - https://formulae.brew.sh/formula/block-goose-cli
+last_verified: "2026-12-08"
+notes: |
+  Open-source extensible AI developer agent (CLI, Electron desktop app, and `goosed` / `goose serve` local server) originally created by Block and governed by the Agentic AI Foundation (AAIF).
+  BYOK-first architecture supporting 85+ LLM providers, local runtimes, and custom OpenAI/Anthropic-compatible endpoints.

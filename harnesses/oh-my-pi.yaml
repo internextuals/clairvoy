@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: oh-my-pi
+name: Oh My Pi
+vendor: can1357
+status: active
+homepage: https://github.com/can1357/oh-my-pi
+repository: https://github.com/can1357/oh-my-pi
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+related_harnesses:
+  - pi
+supports_conventions:
+  - agents-md
+  - agent-skills
+  - mcp-workspace-json
+
+installations:
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@oh-my-pi/pi-coding-agent"
+    process_names: [omp, node, bun]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: can1357/tap/omp
+    process_names: [omp]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    url: https://omp.sh/install
+    paths:
+      - ~/.local/bin/omp
+    process_names: [omp]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    url: https://omp.sh/install.ps1
+    paths:
+      - "%LOCALAPPDATA%\\omp\\omp.exe"
+    process_names: [omp.exe]
+    confidence: verified_vendor_docs
+
+artifacts:
+  - type: config
+    scope: user
+    format: yaml
+    paths:
+      unix:
+        - ~/.omp/agent/config.yml
+        - ~/.omp/agent/models.yml
+        - ~/.omp/agent/settings.json
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\config.yml"
+        - "%USERPROFILE%\\.omp\\agent\\models.yml"
+        - "%USERPROFILE%\\.omp\\agent\\settings.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: yaml
+    paths:
+      all:
+        - <workspace>/.omp/config.yml
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.omp/agent/mcp.json
+        - ~/.omp/mcp.json
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\mcp.json"
+        - "%USERPROFILE%\\.omp\\mcp.json"
+    confidence: verified_vendor_docs
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.omp/mcp.json
+        - <workspace>/.mcp.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.omp/agent/skills
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.omp/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.omp/agent/extensions
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\extensions"
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.omp/extensions
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.omp/agent/hooks
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\hooks"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.omp/agent/AGENTS.md
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\AGENTS.md"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/AGENTS.md
+        - <workspace>/.omp/AGENTS.md
+        - <workspace>/CLAUDE.md
+    confidence: verified_vendor_docs
+
+  - type: credentials
+    scope: user
+    format: sqlite
+    paths:
+      unix:
+        - ~/.omp/agent/agent.db
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\agent.db"
+    confidence: verified_vendor_docs
+    notes: Primary SQLite database (auth_credentials table) storing API keys and OAuth tokens.
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.omp/agent/auth.json
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\auth.json"
+    confidence: verified_vendor_docs
+    notes: Legacy/Pi-compatible credential JSON file.
+
+  - type: transcripts_state
+    scope: user
+    format: jsonl
+    paths:
+      unix:
+        - ~/.omp/agent/sessions
+      windows:
+        - "%USERPROFILE%\\.omp\\agent\\sessions"
+    confidence: verified_vendor_docs
+
+modes:
+  - id: byok_anthropic
+    description: Direct Anthropic API access via API key or OAuth in auth.json.
+    endpoints:
+      - api.anthropic.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openai
+    description: Direct OpenAI API access via API key or OAuth.
+    endpoints:
+      - api.openai.com
+    confidence: verified_vendor_docs
+
+  - id: byok_google
+    description: Direct Google Gemini API access via API key.
+    endpoints:
+      - generativelanguage.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openrouter
+    description: Aggregated model access via OpenRouter.
+    endpoints:
+      - openrouter.ai
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: Amazon Bedrock backend using AWS credentials.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_vertex
+    description: Google Cloud Vertex AI backend using GCP credentials.
+    endpoints:
+      - aiplatform.googleapis.com
+      - us-east5-aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_azure
+    description: Azure OpenAI / Microsoft Foundry backend using Azure API key or AZURE_OPENAI_BASE_URL.
+    endpoints:
+      - openai.azure.com
+      - services.ai.azure.com
+    confidence: verified_vendor_docs
+
+  - id: byok_github_copilot
+    description: GitHub Copilot model access via OAuth login.
+    endpoints:
+      - api.githubcopilot.com
+      - api.github.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - anthropic
+  - openai
+  - google
+  - openrouter
+  - aws
+  - gcp
+  - azure
+  - github
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://github.com/can1357/oh-my-pi
+  - https://www.npmjs.com/package/@oh-my-pi/pi-coding-agent
+  - https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md
+  - https://github.com/can1357/oh-my-pi/blob/main/docs/models.md
+last_verified: "2026-12-08"
+notes: |
+  Terminal-first AI coding agent (omp) forked from pi-coding-agent with built-in LSP,
+  DAP debugger, subagents, MCP support, and cross-session memory.

@@ -1,0 +1,289 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: cline
+name: Cline
+vendor: cline
+status: active
+homepage: https://cline.bot
+repository: https://github.com/cline/cline
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+  - desktop_app
+  - ide_extension
+related_harnesses:
+  - roo-code
+  - kilo-code
+supports_conventions:
+  - agent-skills
+  - agents-md
+
+installations:
+  - surface: ide_extension
+    method: vscode_extension
+    os: [macos, linux, windows]
+    package_id: saoudrizwan.claude-dev
+    confidence: verified_vendor_docs
+    notes: Official VS Code Marketplace extension (also compatible with Cursor, Windsurf, VSCodium).
+
+  - surface: ide_extension
+    method: jetbrains_plugin
+    os: [macos, linux, windows]
+    package_id: "28247"
+    confidence: verified_vendor_docs
+    notes: Official JetBrains Marketplace plugin (28247-cline) for IntelliJ IDEA, PyCharm, WebStorm, GoLand, etc.
+
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: cline
+    process_names: [cline, node]
+    confidence: verified_vendor_docs
+    notes: Official Cline CLI installed via `npm install -g cline`.
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: cline
+    process_names: [cline, node]
+    confidence: verified_vendor_docs
+    notes: Homebrew formula (`brew install cline`); marked deprecated in homebrew-core in favor of npm.
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    paths:
+      - /Applications/Cline.app
+    bundle_id: bot.cline.app
+    url: https://cline.bot/desktop
+    process_names: [Cline]
+    confidence: verified_vendor_docs
+    notes: Native Cline Desktop app for macOS (.dmg); beta and nightly channels use bundle IDs bot.cline.app.beta and bot.cline.app.nightly.
+
+  - surface: desktop_app
+    method: homebrew
+    os: [macos]
+    package_id: cline-app
+    paths:
+      - /Applications/Cline.app
+    bundle_id: bot.cline.app
+    process_names: [Cline]
+    confidence: verified_vendor_docs
+    notes: Homebrew Cask for Cline Desktop (`brew install --cask cline-app`).
+
+  - surface: desktop_app
+    method: msi_exe
+    os: [windows]
+    url: https://cline.bot/desktop
+    process_names: [Cline.exe]
+    confidence: verified_vendor_docs
+    notes: Native Cline Desktop Windows installer (.exe, beta).
+
+  - surface: desktop_app
+    method: apt_rpm
+    os: [linux]
+    url: https://cline.bot/desktop
+    process_names: [cline]
+    confidence: verified_vendor_docs
+    notes: Native Cline Desktop .deb and .rpm packages for Linux.
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.cline/data/settings/global-settings.json
+      windows:
+        - "%USERPROFILE%\\.cline\\data\\settings\\global-settings.json"
+    confidence: verified_vendor_docs
+    notes: Global Cline CLI and cross-client settings.
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      macos:
+        - ~/.cline/data/settings/cline_mcp_settings.json
+        - ~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json
+      linux:
+        - ~/.cline/data/settings/cline_mcp_settings.json
+        - ~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json
+      windows:
+        - "%USERPROFILE%\\.cline\\data\\settings\\cline_mcp_settings.json"
+        - "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json"
+    confidence: verified_vendor_docs
+    notes: MCP server definitions (CLI/shared path overridable via CLINE_MCP_SETTINGS_PATH; VS Code uses globalStorage).
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.cline/skills
+      windows:
+        - "%USERPROFILE%\\.cline\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.cline/skills
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.cline/rules
+        - ~/Documents/Cline/Rules
+        - ~/.agents/AGENTS.md
+      windows:
+        - "%USERPROFILE%\\.cline\\rules"
+        - "%USERPROFILE%\\Documents\\Cline\\Rules"
+        - "%USERPROFILE%\\.agents\\AGENTS.md"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/.clinerules
+        - <workspace>/.cline/rules
+    confidence: verified_vendor_docs
+    notes: Can be a single .clinerules file or a .clinerules/ or .cline/rules/ directory.
+
+  - type: hooks
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.cline/hooks
+        - ~/Documents/Cline/Rules/Hooks
+      windows:
+        - "%USERPROFILE%\\.cline\\hooks"
+        - "%USERPROFILE%\\Documents\\Cline\\Rules\\Hooks"
+    confidence: verified_vendor_docs
+    notes: Executable PreToolUse, PostToolUse, UserPromptSubmit, and TaskStart hook scripts.
+
+  - type: hooks
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.clinerules/hooks
+        - <workspace>/.cline/hooks
+    confidence: verified_vendor_docs
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.cline/data/settings/providers.json
+      windows:
+        - "%USERPROFILE%\\.cline\\data\\settings\\providers.json"
+    confidence: verified_vendor_docs
+    notes: CLI provider API keys and auth tokens; VS Code extension stores API keys in VS Code SecretStorage.
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      macos:
+        - ~/.cline/data
+        - ~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/tasks
+      linux:
+        - ~/.cline/data
+        - ~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/tasks
+      windows:
+        - "%USERPROFILE%\\.cline\\data"
+        - "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\tasks"
+    confidence: verified_vendor_docs
+    notes: Task conversation histories, checkpoints, and agent state.
+
+modes:
+  - id: default
+    description: First-party Cline API, account router, and telemetry/feature-flag endpoint (api.cline.bot / app.cline.bot / data.cline.bot).
+    endpoints:
+      - api.cline.bot
+      - app.cline.bot
+      - data.cline.bot
+    confidence: verified_vendor_docs
+
+  - id: byok_anthropic
+    description: Direct Anthropic API using user-supplied ANTHROPIC_API_KEY.
+    endpoints:
+      - api.anthropic.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openai
+    description: Direct OpenAI API using user-supplied OPENAI_API_KEY.
+    endpoints:
+      - api.openai.com
+    confidence: verified_vendor_docs
+
+  - id: byok_google
+    description: Direct Google Gemini API using user-supplied Gemini API key.
+    endpoints:
+      - generativelanguage.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openrouter
+    description: OpenRouter multi-model aggregator using user-supplied OpenRouter API key.
+    endpoints:
+      - openrouter.ai
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: AWS Bedrock backend using configured AWS credentials and region.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_vertex
+    description: Google Vertex AI backend using GCP credentials and configured region.
+    endpoints:
+      - us-east5-aiplatform.googleapis.com
+      - europe-west1-aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_azure
+    description: Azure OpenAI / Microsoft Foundry backend using Azure API key or Azure Identity authentication.
+    endpoints:
+      - openai.azure.com
+      - services.ai.azure.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - cline
+  - anthropic
+  - openai
+  - google
+  - openrouter
+  - aws
+  - gcp
+  - azure
+
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://cline.bot
+  - https://cline.bot/desktop
+  - https://docs.cline.bot
+  - https://github.com/cline/cline
+  - https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev
+  - https://open-vsx.org/extension/saoudrizwan/claude-dev
+  - https://plugins.jetbrains.com/plugin/28247-cline
+  - https://formulae.brew.sh/cask/cline-app
+  - https://formulae.brew.sh/formula/cline
+last_verified: "2026-12-08"
+notes: |
+  Open-source autonomous coding agent across VS Code (and Open VSX editors), JetBrains IDEs, Cline Desktop, and CLI.
+  Supports Plan/Act modes, MCP servers, workflow hooks, .clinerules, AGENTS.md, Agent Skills, remote enterprise configuration via app.cline.bot, and BYOK or first-party Cline API routing.

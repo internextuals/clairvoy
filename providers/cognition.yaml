@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: cognition
+name: Cognition
+categories:
+  - agent_platform
+  - coding_assistant
+headquarters: US
+homepage: https://cognition.ai
+docs_root: https://docs.devin.ai
+notes: Maker of Devin (cloud autonomous software engineering agent, Devin CLI, and Devin Desktop).

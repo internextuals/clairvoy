@@ -1,0 +1,89 @@
+[
+  {
+    "id": "agent-skills",
+    "name": "Agent Skills (SKILL.md)",
+    "description": "Open cross-harness directory convention for reusable SKILL.md instruction packages and scripts.",
+    "homepage": "https://agentskills.io",
+    "artifacts": [
+      {
+        "type": "skills",
+        "scope": "user",
+        "format": "directory",
+        "paths": {
+          "unix": [
+            "~/.agents/skills"
+          ],
+          "windows": [
+            "%USERPROFILE%\\.agents\\skills"
+          ]
+        },
+        "confidence": "verified_vendor_docs",
+        "notes": "User-global shared skills directory scanned by compatible coding harnesses and the skills CLI."
+      },
+      {
+        "type": "skills",
+        "scope": "workspace",
+        "format": "directory",
+        "paths": {
+          "all": [
+            "<workspace>/.agents/skills"
+          ]
+        },
+        "confidence": "verified_vendor_docs",
+        "notes": "Repository-local shared skills directory."
+      }
+    ],
+    "sources": [
+      "https://agentskills.io",
+      "https://github.com/vercel-labs/skills"
+    ]
+  },
+  {
+    "id": "agents-md",
+    "name": "AGENTS.md",
+    "description": "Shared repository-level markdown instruction file read by AI coding harnesses.",
+    "homepage": "https://agents.md",
+    "artifacts": [
+      {
+        "type": "rules_instructions",
+        "scope": "workspace",
+        "format": "markdown",
+        "paths": {
+          "all": [
+            "<workspace>/AGENTS.md",
+            "<workspace>/AGENTS.override.md"
+          ]
+        },
+        "confidence": "verified_vendor_docs",
+        "notes": "Root and override agent instruction files in project repositories."
+      }
+    ],
+    "sources": [
+      "https://agents.md"
+    ]
+  },
+  {
+    "id": "mcp-workspace-json",
+    "name": "Workspace .mcp.json",
+    "description": "Shared workspace-root MCP server configuration file supported across multiple coding harnesses.",
+    "homepage": "https://modelcontextprotocol.io",
+    "artifacts": [
+      {
+        "type": "mcp_config",
+        "scope": "workspace",
+        "format": "json",
+        "paths": {
+          "all": [
+            "<workspace>/.mcp.json"
+          ]
+        },
+        "confidence": "verified_vendor_docs",
+        "notes": "Team-shared project MCP server definitions checked into repositories."
+      }
+    ],
+    "sources": [
+      "https://modelcontextprotocol.io",
+      "https://docs.claude.com/en/docs/claude-code/mcp"
+    ]
+  }
+]

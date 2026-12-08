@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: nous-research
+name: Nous Research
+categories:
+  - frontier_lab_api
+  - agent_platform
+headquarters: US
+homepage: https://nousresearch.com
+docs_root: https://hermes-agent.nousresearch.com/docs
+notes: Developer of Hermes models, Nous Portal, and the open-source hermes-agent harness.

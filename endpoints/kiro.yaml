@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: app.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Main Kiro sign-in portal and web application.
+
+- host_pattern: assets.app.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: cdn_assets
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Kiro application static assets and UI components.
+
+- host_pattern: runtime.us-east-1.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Kiro runtime inference service endpoint for us-east-1.
+
+- host_pattern: management.us-east-1.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: console
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Kiro management and access control endpoint for us-east-1.
+
+- host_pattern: telemetry.us-east-1.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: telemetry
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Kiro telemetry endpoint for us-east-1.
+
+- host_pattern: prod.us-east-1.auth.desktop.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: auth
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Desktop token exchange and authentication flow.
+
+- host_pattern: prod.download.desktop.kiro.dev
+  match_type: exact
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: cdn_assets
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Kiro IDE and CLI automatic update downloads.
+
+- host_pattern: kiro.dev
+  match_type: suffix
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: Covers regional runtime.<region>.kiro.dev, management.<region>.kiro.dev, telemetry.<region>.kiro.dev, and cli.kiro.dev.
+
+- host_pattern: kiro.aws.dev
+  match_type: suffix
+  provider: kiro
+  provider_category: coding_assistant
+  endpoint_purpose: telemetry
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://kiro.dev/docs/privacy-and-security/firewalls/
+  notes: AWS Kiro telemetry endpoint suffix.

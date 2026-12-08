@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: cursor
+name: Cursor
+categories:
+  - coding_assistant
+headquarters: US
+homepage: https://cursor.com
+docs_root: https://cursor.com/docs
+notes: Anysphere's AI-first code editor (IDE) and terminal coding agent (Cursor CLI).

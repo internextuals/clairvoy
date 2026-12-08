@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: sourcegraph
+name: Sourcegraph
+categories:
+  - coding_assistant
+headquarters: US
+homepage: https://sourcegraph.com
+docs_root: https://ampcode.com/manual
+notes: Developer of the Amp coding agent (ampcode.com) and Sourcegraph code search/intelligence platform.

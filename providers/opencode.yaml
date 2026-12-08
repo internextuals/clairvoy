@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schemas/provider.schema.json
+id: opencode
+name: OpenCode
+categories:
+  - coding_assistant
+headquarters: US
+homepage: https://opencode.ai
+docs_root: https://opencode.ai/docs
+notes: Anomaly's OpenCode project, operating the OpenCode Zen curated model gateway and console.

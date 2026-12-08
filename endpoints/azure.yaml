@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: services.ai.azure.com
+  match_type: suffix
+  provider: azure
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://learn.microsoft.com/en-us/azure/ai-foundry/
+    - https://code.claude.com/docs/en/network-config
+  notes: Microsoft Foundry (Azure AI Foundry) model inference endpoints.
+
+- host_pattern: openai.azure.com
+  match_type: suffix
+  provider: azure
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  last_verified: "2026-12-08"
+  sources:
+    - https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview
+  notes: Azure OpenAI Service resource inference endpoints.

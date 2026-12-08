@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: bedrock-runtime.us-east-1.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime inference endpoint for us-east-1.
+
+- host_pattern: bedrock-runtime.us-west-2.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime inference endpoint for us-west-2.

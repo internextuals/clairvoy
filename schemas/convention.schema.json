@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clairvoy.dev/schemas/convention.json",
+  "title": "Convention",
+  "description": "A shared cross-harness artifact convention (e.g., ~/.agents/skills, AGENTS.md, .mcp.json).",
+  "type": "object",
+  "required": ["id", "name", "description", "artifacts", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable slug; matches the filename."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "homepage": { "type": "string", "format": "uri" },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://clairvoy.dev/schemas/harness.json#/$defs/artifact"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "format": "uri" }
+    },
+    "notes": { "type": "string" }
+  }
+}

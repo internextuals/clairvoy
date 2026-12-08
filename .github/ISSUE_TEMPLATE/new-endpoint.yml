@@ -1,0 +1,121 @@
+name: New endpoint
+description: Suggest an AI service endpoint to add to the catalog.
+title: "[endpoint] <host>"
+labels: ["new-endpoint"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! A maintainer will turn this into a PR.
+        Fields marked **required** must be filled.
+
+  - type: input
+    id: host_pattern
+    attributes:
+      label: Host pattern (required)
+      description: The hostname (or pattern) you'd see in DNS or proxy logs.
+      placeholder: api.example-ai.com
+    validations:
+      required: true
+
+  - type: dropdown
+    id: match_type
+    attributes:
+      label: Match type (required)
+      description: |
+        - `exact` — matches only this host
+        - `suffix` — matches the host **and** all subdomains
+        - `regex` — for last-resort patterns
+      options:
+        - exact
+        - suffix
+        - regex
+    validations:
+      required: true
+
+  - type: input
+    id: provider
+    attributes:
+      label: Provider (required)
+      description: Slug of the operator (lowercase, hyphenated). Should match a file in `providers/`, or note that the provider is new.
+      placeholder: example-ai
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider_category
+    attributes:
+      label: Provider category (required)
+      description: See the table in [CONTRIBUTING.md](../CONTRIBUTING.md#provider_category).
+      options:
+        - frontier_lab_api
+        - frontier_lab_ui
+        - hyperscaler_ai
+        - aggregator
+        - coding_assistant
+        - meeting_assistant
+        - embedded_saas_ai
+        - self_hosted
+        - model_hub
+        - image_video_gen
+        - agent_platform
+    validations:
+      required: true
+
+  - type: dropdown
+    id: endpoint_purpose
+    attributes:
+      label: Endpoint purpose (required)
+      description: What this endpoint does. See the table in [CONTRIBUTING.md](../CONTRIBUTING.md#endpoint_purpose).
+      options:
+        - inference
+        - web_ui
+        - console
+        - auth
+        - cdn_assets
+        - model_download
+        - file_upload
+        - telemetry
+    validations:
+      required: true
+
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence (required)
+      description: How sure are you?
+      options:
+        - verified_vendor_docs
+        - verified_observed
+        - community_reported
+        - inferred
+    validations:
+      required: true
+
+  - type: dropdown
+    id: shared_infrastructure
+    attributes:
+      label: Shared infrastructure? (required)
+      description: Set `true` if this host also serves non-AI workloads (e.g., generic CDN or shared cloud domain).
+      options:
+        - "false"
+        - "true"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources (required)
+      description: One URL per line. Vendor docs strongly preferred.
+      placeholder: |
+        https://docs.example-ai.com/api
+        https://example-ai.com/blog/launch
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything else useful — observed traffic context, related endpoints, deprecation status, etc.

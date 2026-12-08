@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schemas/convention.schema.json
+id: agent-skills
+name: Agent Skills (SKILL.md)
+description: Open cross-harness directory convention for reusable SKILL.md instruction packages and scripts.
+homepage: https://agentskills.io
+artifacts:
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.agents/skills
+      windows:
+        - "%USERPROFILE%\\.agents\\skills"
+    confidence: verified_vendor_docs
+    notes: User-global shared skills directory scanned by compatible coding harnesses and the skills CLI.
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.agents/skills
+    confidence: verified_vendor_docs
+    notes: Repository-local shared skills directory.
+sources:
+  - https://agentskills.io
+  - https://github.com/vercel-labs/skills

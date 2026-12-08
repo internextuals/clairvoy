@@ -1,0 +1,1621 @@
+[
+  {
+    "host_pattern": "api.anthropic.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "anthropic",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.claude.com/en/api/overview",
+      "https://docs.claude.com/en/api/getting-started"
+    ],
+    "notes": "Primary Messages API host for direct Anthropic API access."
+  },
+  {
+    "host_pattern": "claude.ai",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "anthropic",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://claude.ai",
+      "https://support.anthropic.com/en/articles/8114523-how-can-i-access-claude"
+    ],
+    "notes": "Consumer web UI. Suffix match also covers regional and asset subdomains."
+  },
+  {
+    "host_pattern": "claude.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "anthropic",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://code.claude.com/docs/en/network-config"
+    ],
+    "notes": "Anthropic Claude product, documentation, and sign-in redirect domain."
+  },
+  {
+    "host_pattern": "console.anthropic.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "anthropic",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://console.anthropic.com",
+      "https://docs.claude.com/en/api/getting-started"
+    ],
+    "notes": "Developer console for API key management, billing, and workbench."
+  },
+  {
+    "host_pattern": "platform.claude.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "anthropic",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://code.claude.com/docs/en/network-config"
+    ],
+    "notes": "Anthropic Console OAuth token exchange, refresh, and revocation endpoint."
+  },
+  {
+    "host_pattern": "sso.claude.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "anthropic",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://code.claude.com/docs/en/network-config"
+    ],
+    "notes": "Enterprise SSO sign-in endpoint for Claude.ai and Claude Code."
+  },
+  {
+    "host_pattern": "bedrock-runtime.us-east-1.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime inference endpoint for us-east-1."
+  },
+  {
+    "host_pattern": "bedrock-runtime.us-west-2.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime inference endpoint for us-west-2."
+  },
+  {
+    "host_pattern": "openai.azure.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "azure",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview"
+    ],
+    "notes": "Azure OpenAI Service resource inference endpoints."
+  },
+  {
+    "host_pattern": "services.ai.azure.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "azure",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+      "https://code.claude.com/docs/en/network-config"
+    ],
+    "notes": "Microsoft Foundry (Azure AI Foundry) model inference endpoints."
+  },
+  {
+    "host_pattern": "api.cline.bot",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cline",
+    "provider_category": "aggregator",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.cline.bot",
+      "https://cline.bot"
+    ],
+    "notes": "Cline first-party OpenAI-compatible API endpoint routing requests across frontier models."
+  },
+  {
+    "host_pattern": "app.cline.bot",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cline",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cline.bot",
+      "https://docs.cline.bot"
+    ],
+    "notes": "Cline web dashboard and account/billing portal."
+  },
+  {
+    "host_pattern": "cline.bot",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cline",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cline.bot"
+    ],
+    "notes": "Cline primary product and documentation domain."
+  },
+  {
+    "host_pattern": "data.cline.bot",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cline",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "telemetry",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://docs.cline.bot",
+      "https://github.com/cline/cline"
+    ],
+    "notes": "Cline telemetry and feature-flag endpoint (PostHog proxy)."
+  },
+  {
+    "host_pattern": "api.devin.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cognition",
+    "provider_category": "agent_platform",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.devin.ai"
+    ],
+    "notes": "Devin REST API for programmatic sessions, CLI backend, and organization workflows."
+  },
+  {
+    "host_pattern": "app.devin.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cognition",
+    "provider_category": "agent_platform",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.devin.ai"
+    ],
+    "notes": "Devin Cloud web dashboard and interactive session workspace."
+  },
+  {
+    "host_pattern": "cli.devin.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cognition",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.devin.ai"
+    ],
+    "notes": "Devin CLI installer script and binary distribution."
+  },
+  {
+    "host_pattern": "static.devin.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cognition",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.devin.ai"
+    ],
+    "notes": "Static assets and Windows CLI installer distribution."
+  },
+  {
+    "host_pattern": "api.cursor.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Primary Cursor API and authentication host."
+  },
+  {
+    "host_pattern": "api2.cursor.sh",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Primary Cursor API for chat, agent requests, auth, and data synchronization."
+  },
+  {
+    "host_pattern": "api3.cursor.sh",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Cursor Tab inline completion requests (requires HTTP/2)."
+  },
+  {
+    "host_pattern": "api4.cursor.sh",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Regional Cursor Tab generation endpoint (requires HTTP/2)."
+  },
+  {
+    "host_pattern": "api5.cursor.sh",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Core and agentic API infrastructure endpoint."
+  },
+  {
+    "host_pattern": "cursor-cdn.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Static assets and CDN distribution for Cursor."
+  },
+  {
+    "host_pattern": "cursor.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com"
+    ],
+    "notes": "Cursor web portal, cloud agents dashboard, and account settings."
+  },
+  {
+    "host_pattern": "cursor.sh",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Covers regional *.gcpp.cursor.sh, adminportal42.cursor.sh, and Cursor API subdomains."
+  },
+  {
+    "host_pattern": "cursorapi.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Covers marketplace.cursorapi.com for extension downloads and related API assets."
+  },
+  {
+    "host_pattern": "cursorvm.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Cursor Cloud Agents VM endpoints (*.cursorvm.com)."
+  },
+  {
+    "host_pattern": "downloads.cursor.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "IDE and CLI update downloads."
+  },
+  {
+    "host_pattern": "repo42.cursor.sh",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "cursor",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "file_upload",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cursor.com/docs/reference/network"
+    ],
+    "notes": "Codebase indexing and semantic search endpoint (requires HTTP/2)."
+  },
+  {
+    "host_pattern": "aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+    ],
+    "notes": "Global Vertex AI API endpoint."
+  },
+  {
+    "host_pattern": "europe-west1-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+    ],
+    "notes": "Regional Vertex AI endpoint for europe-west1."
+  },
+  {
+    "host_pattern": "us-central1-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+    ],
+    "notes": "Regional Vertex AI endpoint for us-central1."
+  },
+  {
+    "host_pattern": "us-east5-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+    ],
+    "notes": "Regional Vertex AI endpoint for us-east5 (commonly used for Anthropic Claude on Vertex)."
+  },
+  {
+    "host_pattern": "api.github.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "github",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": true,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+    ],
+    "notes": "GitHub REST API used for Copilot token exchange, user verification, and org membership."
+  },
+  {
+    "host_pattern": "api.githubcopilot.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "github",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+    ],
+    "notes": "Primary GitHub Copilot inference, chat, and Copilot CLI API endpoint."
+  },
+  {
+    "host_pattern": "copilot-proxy.githubusercontent.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "github",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+    ],
+    "notes": "GitHub Copilot inline completion proxy endpoint."
+  },
+  {
+    "host_pattern": "github.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "github",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": true,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+    ],
+    "notes": "GitHub OAuth login and web UI surfaces for Copilot."
+  },
+  {
+    "host_pattern": "githubcopilot.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "github",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+    ],
+    "notes": "Covers *.individual.githubcopilot.com, *.business.githubcopilot.com, and *.enterprise.githubcopilot.com."
+  },
+  {
+    "host_pattern": "aistudio.google.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://aistudio.google.com",
+      "https://ai.google.dev/aistudio"
+    ],
+    "notes": "Google AI Studio - the developer console for Gemini API keys, prompts, and tuning."
+  },
+  {
+    "host_pattern": "antigravity.google",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://antigravity.google",
+      "https://antigravity.google/download"
+    ],
+    "notes": "Google Antigravity homepage, documentation, and installer/update downloads."
+  },
+  {
+    "host_pattern": "cloudcode-pa.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://github.com/google-gemini/gemini-cli",
+      "https://geminicli.com/docs/"
+    ],
+    "notes": "Cloud Code Private API endpoint used by Gemini CLI and Gemini Code Assist OAuth sessions."
+  },
+  {
+    "host_pattern": "daily-cloudcode-pa.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://antigravity.google/docs/getting-started"
+    ],
+    "notes": "Daily/staging Cloud Code Private API endpoint used by Antigravity."
+  },
+  {
+    "host_pattern": "gemini.google.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://gemini.google.com",
+      "https://support.google.com/gemini"
+    ],
+    "notes": "Consumer Gemini web UI."
+  },
+  {
+    "host_pattern": "generativelanguage.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://ai.google.dev/api/rest",
+      "https://ai.google.dev/gemini-api/docs/quickstart"
+    ],
+    "notes": "Gemini API inference host (the AI Studio / developer-tier API, distinct from Vertex AI)."
+  },
+  {
+    "host_pattern": "mcp.googleapis.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "agent_platform",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://antigravity.google/docs/mcp"
+    ],
+    "notes": "Google managed remote MCP server domain suffix (e.g. drivemcp.googleapis.com, tasksmcp.googleapis.com)."
+  },
+  {
+    "host_pattern": "workspacemcp.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "agent_platform",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://antigravity.google/docs/mcp"
+    ],
+    "notes": "Google Workspace managed remote MCP server endpoint."
+  },
+  {
+    "host_pattern": "ai-gateway.kilo.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kilo",
+    "provider_category": "aggregator",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://kilo.ai/docs"
+    ],
+    "notes": "Kilo AI Gateway OpenAI-compatible inference endpoint."
+  },
+  {
+    "host_pattern": "api.kilo.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kilo",
+    "provider_category": "aggregator",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kilo.ai/docs",
+      "https://kilo.ai"
+    ],
+    "notes": "Kilo Gateway API endpoint for authentication, cloud agent tasks, and multi-model inference routing."
+  },
+  {
+    "host_pattern": "app.kilo.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kilo",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kilo.ai",
+      "https://kilo.ai/docs"
+    ],
+    "notes": "Kilo web dashboard, account management, and cloud agent portal."
+  },
+  {
+    "host_pattern": "kilo.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kilo",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kilo.ai"
+    ],
+    "notes": "Kilo primary product and documentation domain."
+  },
+  {
+    "host_pattern": "app.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Main Kiro sign-in portal and web application."
+  },
+  {
+    "host_pattern": "assets.app.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Kiro application static assets and UI components."
+  },
+  {
+    "host_pattern": "kiro.aws.dev",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "telemetry",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "AWS Kiro telemetry endpoint suffix."
+  },
+  {
+    "host_pattern": "kiro.dev",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Covers regional runtime.<region>.kiro.dev, management.<region>.kiro.dev, telemetry.<region>.kiro.dev, and cli.kiro.dev."
+  },
+  {
+    "host_pattern": "management.us-east-1.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Kiro management and access control endpoint for us-east-1."
+  },
+  {
+    "host_pattern": "prod.download.desktop.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Kiro IDE and CLI automatic update downloads."
+  },
+  {
+    "host_pattern": "prod.us-east-1.auth.desktop.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Desktop token exchange and authentication flow."
+  },
+  {
+    "host_pattern": "runtime.us-east-1.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Kiro runtime inference service endpoint for us-east-1."
+  },
+  {
+    "host_pattern": "telemetry.us-east-1.kiro.dev",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "kiro",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "telemetry",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://kiro.dev/docs/privacy-and-security/firewalls/"
+    ],
+    "notes": "Kiro telemetry endpoint for us-east-1."
+  },
+  {
+    "host_pattern": "inference-api.nousresearch.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "nous-research",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing/",
+      "https://github.com/NousResearch/hermes-agent"
+    ],
+    "notes": "Nous Research Portal OpenAI-compatible inference API endpoint used by hermes-agent (`hermes setup --portal`)."
+  },
+  {
+    "host_pattern": "portal.nousresearch.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "nous-research",
+    "provider_category": "agent_platform",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://portal.nousresearch.com",
+      "https://github.com/NousResearch/hermes-agent"
+    ],
+    "notes": "Nous Research Portal OAuth login, subscription management, and Tool Gateway hub for hermes-agent."
+  },
+  {
+    "host_pattern": "api.openai.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://platform.openai.com/docs/api-reference/introduction"
+    ],
+    "notes": "Primary REST API for chat completions, responses, embeddings, etc."
+  },
+  {
+    "host_pattern": "auth.openai.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+    ],
+    "notes": "OpenAI authentication endpoints (including auth.openai.com subdomains)."
+  },
+  {
+    "host_pattern": "auth0.openai.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+    ],
+    "notes": "OpenAI Auth0 login endpoint."
+  },
+  {
+    "host_pattern": "chat.openai.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://help.openai.com/en/articles/9624314-chat-openai-com-is-now-chatgpt-com"
+    ],
+    "notes": "Legacy ChatGPT host; still resolves and 301-redirects to chatgpt.com."
+  },
+  {
+    "host_pattern": "chatgpt.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://chatgpt.com",
+      "https://help.openai.com/en/articles/6783457-what-is-chatgpt"
+    ],
+    "notes": "Consumer ChatGPT UI. Suffix covers ab.chatgpt.com and other subdomains."
+  },
+  {
+    "host_pattern": "desktop.chat.openai.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+    ],
+    "notes": "ChatGPT desktop app web UI / session endpoint."
+  },
+  {
+    "host_pattern": "oaistatic.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_observed",
+    "sources": [
+      "https://chatgpt.com"
+    ],
+    "notes": "CDN host for ChatGPT static assets (JS, CSS, fonts). Observed via DevTools\nNetwork tab on chatgpt.com. Suffix match covers cdn.oaistatic.com and\npersistent.oaistatic.com.\n"
+  },
+  {
+    "host_pattern": "oaistatsig.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "telemetry",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+    ],
+    "notes": "OpenAI feature flagging and client telemetry domain."
+  },
+  {
+    "host_pattern": "oaiusercontent.com",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_ui",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_observed",
+    "sources": [
+      "https://chatgpt.com"
+    ],
+    "notes": "CDN host for user-uploaded content and DALL-E generations. Observed in\nChatGPT image attachment and generation flows.\n"
+  },
+  {
+    "host_pattern": "platform.openai.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openai",
+    "provider_category": "frontier_lab_api",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://platform.openai.com"
+    ],
+    "notes": "Developer console for API key management, usage, and docs."
+  },
+  {
+    "host_pattern": "opencode.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "opencode",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://opencode.ai/docs/zen",
+      "https://opencode.ai/docs"
+    ],
+    "notes": "Hosts OpenCode Zen pay-as-you-go model gateway (https://opencode.ai/zen/v1), OpenCode Console, and documentation."
+  },
+  {
+    "host_pattern": "eu.openrouter.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openrouter",
+    "provider_category": "aggregator",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://openrouter.ai/docs/guides/privacy/in-region-routing"
+    ],
+    "notes": "EU in-region inference endpoint (https://eu.openrouter.ai/api/v1) restricting routing to European provider endpoints."
+  },
+  {
+    "host_pattern": "openrouter.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openrouter",
+    "provider_category": "aggregator",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://openrouter.ai/docs/api/reference/overview",
+      "https://openrouter.ai/docs/quickstart"
+    ],
+    "notes": "Primary OpenRouter API host (https://openrouter.ai/api/v1 and Anthropic-compatible /api) as well as web UI and key console."
+  },
+  {
+    "host_pattern": "trust.openrouter.ai",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "openrouter",
+    "provider_category": "aggregator",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://openrouter.ai/docs/trust-center",
+      "https://trust.openrouter.ai"
+    ],
+    "notes": "OpenRouter public Trust Center portal."
+  },
+  {
+    "host_pattern": "ampcode.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://ampcode.com",
+      "https://ampcode.com/manual"
+    ],
+    "notes": "Amp web console, thread sync, and documentation portal."
+  },
+  {
+    "host_pattern": "api.ampcode.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://ampcode.com/manual"
+    ],
+    "notes": "Backend API for Amp authentication, thread synchronization, and agent model routing."
+  },
+  {
+    "host_pattern": "auth.ampcode.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "auth",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://ampcode.com/security"
+    ],
+    "notes": "Amp authentication endpoint."
+  },
+  {
+    "host_pattern": "onamp.dev",
+    "match_type": "suffix",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://ampcode.com/security"
+    ],
+    "notes": "Amp portal domain suffix (*.onamp.dev) for orb threads."
+  },
+  {
+    "host_pattern": "sourcegraph.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "web_ui",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "sources": [
+      "https://sourcegraph.com"
+    ],
+    "notes": "Sourcegraph primary web and code intelligence domain."
+  },
+  {
+    "host_pattern": "static.ampcode.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "cdn_assets",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://ampcode.com/security"
+    ],
+    "notes": "Amp binary installers, Linux apt/rpm repos, and update archives."
+  },
+  {
+    "host_pattern": "tunnel.ampcode.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "sourcegraph",
+    "provider_category": "coding_assistant",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_vendor_docs",
+    "last_verified": "2026-12-08",
+    "sources": [
+      "https://ampcode.com/security"
+    ],
+    "notes": "Amp tunnel/portal endpoint for local threads."
+  }
+]

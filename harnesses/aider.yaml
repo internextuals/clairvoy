@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: aider
+name: Aider
+vendor: aider-ai
+status: active
+homepage: https://aider.chat
+repository: https://github.com/Aider-AI/aider
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+  - web
+supports_conventions:
+  - agents-md
+
+listening_ports:
+  - port: 8501
+    protocol: tcp
+    bind_scope: loopback
+    description: Streamlit web UI port when launched with aider --gui or aider --browser.
+
+installations:
+  - surface: cli
+    method: native_installer
+    os: [macos, linux]
+    paths:
+      - ~/.local/bin/aider
+    url: https://aider.chat/install.sh
+    process_names: [aider, python, python3]
+    confidence: verified_vendor_docs
+    notes: Official one-liner install script uses uv under the hood to install aider-chat into an isolated Python 3.12 environment.
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    paths:
+      - "%USERPROFILE%\\.local\\bin\\aider.exe"
+    url: https://aider.chat/install.ps1
+    process_names: [aider.exe, python.exe]
+    confidence: verified_vendor_docs
+    notes: Official PowerShell install script uses uv under the hood to install aider-chat into an isolated Python 3.12 environment.
+
+  - surface: cli
+    method: pip_uv
+    os: [macos, linux, windows]
+    package_id: aider-chat
+    process_names: [aider, python, python3]
+    confidence: verified_vendor_docs
+    notes: Covers uv tool install, pipx install, pip install, and aider-install.
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: aider
+    process_names: [aider]
+    confidence: verified_vendor_docs
+    notes: Official docs caution that system package managers like Homebrew may lag or have dependency mismatches compared to uv.
+
+artifacts:
+  - type: config
+    scope: user
+    format: yaml
+    paths:
+      unix:
+        - ~/.aider.conf.yml
+        - ~/.aider.model.settings.yml
+        - ~/.aider.model.metadata.json
+      windows:
+        - "%USERPROFILE%\\.aider.conf.yml"
+        - "%USERPROFILE%\\.aider.model.settings.yml"
+        - "%USERPROFILE%\\.aider.model.metadata.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: yaml
+    paths:
+      all:
+        - <workspace>/.aider.conf.yml
+        - <workspace>/.aider.model.settings.yml
+        - <workspace>/.aider.model.metadata.json
+        - <workspace>/.aiderignore
+    confidence: verified_vendor_docs
+
+  - type: credentials
+    scope: user
+    format: dotenv
+    paths:
+      unix:
+        - ~/.aider/oauth-keys.env
+      windows:
+        - "%USERPROFILE%\\.aider\\oauth-keys.env"
+    confidence: verified_vendor_docs
+    notes: Stores OAuth/OpenRouter keys obtained via Aider's OAuth flow; API keys may also be supplied via generic ~/.env or <workspace>/.env.
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/CONVENTIONS.md
+    confidence: verified_vendor_docs
+    notes: "Loaded as read-only context via --read CONVENTIONS.md or read: in .aider.conf.yml (also supports AGENTS.md when configured via read:)."
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.aider/caches
+      windows:
+        - "%USERPROFILE%\\.aider\\caches"
+    confidence: verified_vendor_docs
+    notes: Stores local model metadata, LiteLLM pricing caches, and version-check state.
+
+  - type: transcripts_state
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/.aider.chat.history.md
+        - <workspace>/.aider.input.history
+        - <workspace>/.aider.llm.history
+        - <workspace>/.aider.tags.cache.v4
+    confidence: verified_vendor_docs
+    notes: Chat transcript, prompt input history, optional raw LLM exchange log (.aider.llm.history), and repo-map tag cache directory.
+
+modes:
+  - id: byok_anthropic
+    description: Direct Anthropic API access via ANTHROPIC_API_KEY.
+    endpoints:
+      - api.anthropic.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openai
+    description: Direct OpenAI API access via OPENAI_API_KEY.
+    endpoints:
+      - api.openai.com
+    confidence: verified_vendor_docs
+
+  - id: byok_google
+    description: Direct Google Gemini API access via GEMINI_API_KEY.
+    endpoints:
+      - generativelanguage.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: byok_openrouter
+    description: Aggregated model access via OPENROUTER_API_KEY.
+    endpoints:
+      - openrouter.ai
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_bedrock
+    description: Amazon Bedrock backend using AWS CLI credentials.
+    endpoints:
+      - bedrock-runtime.us-east-1.amazonaws.com
+      - bedrock-runtime.us-west-2.amazonaws.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_vertex
+    description: Google Cloud Vertex AI backend using gcloud / GOOGLE_APPLICATION_CREDENTIALS.
+    endpoints:
+      - aiplatform.googleapis.com
+      - us-east5-aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_azure
+    description: Azure OpenAI backend via AZURE_API_KEY, AZURE_API_VERSION, and AZURE_API_BASE.
+    endpoints:
+      - openai.azure.com
+    confidence: verified_vendor_docs
+
+  - id: byok_github
+    description: GitHub Copilot endpoint via OPENAI_API_BASE=https://api.githubcopilot.com and Copilot OAuth token.
+    endpoints:
+      - api.githubcopilot.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - anthropic
+  - openai
+  - google
+  - openrouter
+  - aws
+  - gcp
+  - azure
+  - github
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+sources:
+  - https://aider.chat/docs/install.html
+  - https://aider.chat/docs/config/aider_conf.html
+  - https://aider.chat/docs/config/options.html
+  - https://aider.chat/docs/usage/conventions.html
+  - https://aider.chat/docs/usage/browser.html
+  - https://aider.chat/docs/llms.html
+  - https://aider.chat/docs/llms/azure.html
+  - https://aider.chat/docs/llms/github.html
+  - https://github.com/Aider-AI/aider
+last_verified: "2026-12-08"
+notes: |
+  Git-native AI pair-programming CLI (and optional Streamlit --gui/--browser) supporting
+  BYOK cloud providers via LiteLLM, OpenRouter, Bedrock, Vertex AI, Azure OpenAI, GitHub Copilot,
+  and local Ollama/OpenAI-compatible servers. Optional anonymous telemetry uses PostHog (disable via --analytics-disable).
+  Also reads API keys from generic ~/.env and <workspace>/.env files when present.

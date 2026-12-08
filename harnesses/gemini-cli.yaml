@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: gemini-cli
+name: Gemini CLI
+vendor: google
+status: deprecated
+status_notes: >-
+  Deprecated by Google in May 2026 (consumer OAuth cutoff June 18, 2026) and
+  relaunched/succeeded by the Go-based Antigravity CLI (agy). Legacy
+  @google/gemini-cli npm and Homebrew installs still persist on developer
+  machines and remain functional with paid GEMINI_API_KEY, Vertex AI, or
+  Gemini Code Assist Enterprise credentials.
+homepage: https://geminicli.com
+repository: https://github.com/google-gemini/gemini-cli
+open_source: true
+categories:
+  - coding_assistant
+surfaces:
+  - cli
+related_harnesses:
+  - antigravity
+supports_conventions:
+  - agent-skills
+  - agents-md
+
+installations:
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@google/gemini-cli"
+    process_names: [gemini, node]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: homebrew
+    os: [macos, linux]
+    package_id: gemini-cli
+    process_names: [gemini]
+    confidence: verified_vendor_docs
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/settings.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\settings.json"
+    confidence: verified_vendor_docs
+
+  - type: config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.gemini/settings.json
+    confidence: verified_vendor_docs
+
+  - type: managed_policy
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /Library/Application Support/GeminiCli/settings.json
+        - /Library/Application Support/GeminiCli/system-defaults.json
+      linux:
+        - /etc/gemini-cli/settings.json
+        - /etc/gemini-cli/system-defaults.json
+      windows:
+        - "%PROGRAMDATA%\\gemini-cli\\settings.json"
+        - "%PROGRAMDATA%\\gemini-cli\\system-defaults.json"
+    confidence: verified_vendor_docs
+    notes: >-
+      System-wide override (settings.json) and baseline (system-defaults.json)
+      policies; overridable via GEMINI_CLI_SYSTEM_SETTINGS_PATH and
+      GEMINI_CLI_SYSTEM_DEFAULTS_PATH.
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/settings.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\settings.json"
+    confidence: verified_vendor_docs
+    notes: Configured under the `mcpServers` key in settings.json.
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.gemini/settings.json
+    confidence: verified_vendor_docs
+    notes: Configured under the `mcpServers` key in workspace settings.json.
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.gemini/skills
+        - ~/.agents/skills
+      windows:
+        - "%USERPROFILE%\\.gemini\\skills"
+        - "%USERPROFILE%\\.agents\\skills"
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.gemini/skills
+        - <workspace>/.agents/skills
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.gemini/extensions
+      windows:
+        - "%USERPROFILE%\\.gemini\\extensions"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.gemini/GEMINI.md
+      windows:
+        - "%USERPROFILE%\\.gemini\\GEMINI.md"
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/GEMINI.md
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/settings.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\settings.json"
+    confidence: verified_vendor_docs
+    notes: Lifecycle hooks configured under the `hooks` key in settings.json.
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.gemini/settings.json
+    confidence: verified_vendor_docs
+    notes: Project-scoped lifecycle hooks configured under the `hooks` key in workspace settings.json.
+
+  - type: credentials
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/oauth_creds.json
+        - ~/.gemini/google_accounts.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\oauth_creds.json"
+        - "%USERPROFILE%\\.gemini\\google_accounts.json"
+    confidence: verified_vendor_docs
+    notes: OAuth tokens (oauth_creds.json) and Google account index metadata (google_accounts.json).
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.gemini/tmp
+        - ~/.gemini/history
+      windows:
+        - "%USERPROFILE%\\.gemini\\tmp"
+        - "%USERPROFILE%\\.gemini\\history"
+    confidence: verified_vendor_docs
+    notes: Per-project chat/checkpoint state (tmp/<project_hash>/) and shadow git snapshots (history/<project_hash>/).
+
+modes:
+  - id: default
+    description: Default Gemini CLI via Google account OAuth (Cloud Code Assist) or AI Studio GEMINI_API_KEY.
+    endpoints:
+      - generativelanguage.googleapis.com
+      - cloudcode-pa.googleapis.com
+    confidence: verified_vendor_docs
+
+  - id: platform_managed_vertex
+    description: Google Cloud Vertex AI backend (GOOGLE_GENAI_USE_VERTEXAI=true).
+    endpoints:
+      - aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+supports_custom_openai_base_url: false
+
+sources:
+  - https://github.com/google-gemini/gemini-cli
+  - https://geminicli.com
+  - https://geminicli.com/docs/
+  - https://ai.google.dev/gemini-cli
+last_verified: "2026-12-08"
+notes: Google's open-source terminal AI coding agent.

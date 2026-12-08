@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=../schemas/harness.schema.json
+id: antigravity
+name: Google Antigravity
+vendor: google
+status: active
+homepage: https://antigravity.google
+open_source: false
+categories:
+  - coding_assistant
+  - agent_platform
+surfaces:
+  - desktop_app
+  - ide
+  - cli
+related_harnesses:
+  - gemini-cli
+supports_conventions:
+  - agent-skills
+  - agents-md
+
+installations:
+  - surface: ide
+    method: dmg_pkg
+    os: [macos]
+    bundle_id: com.google.antigravity
+    url: https://antigravity.google/download
+    paths:
+      - /Applications/Antigravity.app
+      - ~/Applications/Antigravity.app
+    process_names: [Antigravity]
+    confidence: verified_observed
+    notes: Antigravity IDE and Antigravity 2.0 desktop application on macOS.
+
+  - surface: desktop_app
+    method: homebrew
+    os: [macos]
+    package_id: antigravity
+    process_names: [Antigravity]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: msi_exe
+    os: [windows]
+    url: https://antigravity.google/download
+    paths:
+      - "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe"
+    process_names: [Antigravity.exe]
+    confidence: verified_vendor_docs
+
+  - surface: desktop_app
+    method: winget
+    os: [windows]
+    package_id: Google.Antigravity
+    process_names: [Antigravity.exe]
+    confidence: verified_vendor_docs
+
+  - surface: ide
+    method: apt_rpm
+    os: [linux]
+    url: https://antigravity.google/download
+    paths:
+      - /usr/bin/antigravity
+      - ~/.local/share/antigravity
+    process_names: [antigravity]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [macos]
+    url: https://antigravity.google/cli/install.sh
+    paths:
+      - /Applications/Antigravity.app/Contents/Resources/app/bin/agy
+      - ~/.local/bin/agy
+      - /usr/local/bin/agy
+    process_names: [agy]
+    confidence: verified_observed
+    notes: Go-based Antigravity CLI (`agy`), the official May–June 2026 successor to Gemini CLI.
+
+  - surface: cli
+    method: homebrew
+    os: [macos]
+    package_id: antigravity-cli
+    process_names: [agy]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [linux]
+    url: https://antigravity.google/cli/install.sh
+    paths:
+      - ~/.local/bin/agy
+      - /usr/local/bin/agy
+    process_names: [agy]
+    confidence: verified_vendor_docs
+
+  - surface: cli
+    method: native_installer
+    os: [windows]
+    url: https://antigravity.google/cli/install.ps1
+    paths:
+      - "%LOCALAPPDATA%\\Programs\\Antigravity\\bin\\agy.exe"
+      - "%USERPROFILE%\\.local\\bin\\agy.exe"
+    process_names: [agy.exe]
+    confidence: verified_vendor_docs
+
+artifacts:
+  - type: config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/antigravity-cli/settings.json
+        - ~/.gemini/config/config.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json"
+        - "%USERPROFILE%\\.gemini\\config\\config.json"
+    confidence: verified_vendor_docs
+
+  - type: managed_policy
+    scope: system
+    format: json
+    paths:
+      macos:
+        - /Library/Application Support/Antigravity/admin_settings.json
+      linux:
+        - /etc/antigravity/admin_settings.json
+      windows:
+        - "%PROGRAMDATA%\\Antigravity\\admin_settings.json"
+    confidence: verified_vendor_docs
+    notes: Enterprise MDM-enforced settings (enterprise gateway URL, model allowlists, and compliance policies).
+
+  - type: mcp_config
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/config/mcp_config.json
+        - ~/.gemini/antigravity/mcp_config.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\config\\mcp_config.json"
+        - "%USERPROFILE%\\.gemini\\antigravity\\mcp_config.json"
+    confidence: verified_observed
+
+  - type: mcp_config
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.agents/mcp_config.json
+    confidence: verified_vendor_docs
+
+  - type: skills
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.gemini/config/skills
+        - ~/.gemini/antigravity/skills
+      windows:
+        - "%USERPROFILE%\\.gemini\\config\\skills"
+        - "%USERPROFILE%\\.gemini\\antigravity\\skills"
+    confidence: verified_observed
+
+  - type: skills
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.agents/skills
+        - <workspace>/.agent/skills
+        - <workspace>/.agents/skills.json
+    confidence: verified_vendor_docs
+
+  - type: plugins_extensions
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.gemini/config/plugins
+      windows:
+        - "%USERPROFILE%\\.gemini\\config\\plugins"
+    confidence: verified_observed
+
+  - type: plugins_extensions
+    scope: workspace
+    format: directory
+    paths:
+      all:
+        - <workspace>/.agents/plugins
+        - <workspace>/.agents/plugins.json
+    confidence: verified_vendor_docs
+
+  - type: rules_instructions
+    scope: user
+    format: markdown
+    paths:
+      unix:
+        - ~/.gemini/config/GEMINI.md
+        - ~/.gemini/GEMINI.md
+      windows:
+        - "%USERPROFILE%\\.gemini\\config\\GEMINI.md"
+        - "%USERPROFILE%\\.gemini\\GEMINI.md"
+    confidence: verified_observed
+
+  - type: rules_instructions
+    scope: workspace
+    format: markdown
+    paths:
+      all:
+        - <workspace>/GEMINI.md
+        - <workspace>/.agents/rules
+        - <workspace>/.agent/rules
+        - <workspace>/.agents/rules.json
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: user
+    format: json
+    paths:
+      unix:
+        - ~/.gemini/config/hooks.json
+      windows:
+        - "%USERPROFILE%\\.gemini\\config\\hooks.json"
+    confidence: verified_vendor_docs
+
+  - type: hooks
+    scope: workspace
+    format: json
+    paths:
+      all:
+        - <workspace>/.agents/hooks.json
+    confidence: verified_vendor_docs
+
+  - type: transcripts_state
+    scope: user
+    format: directory
+    paths:
+      unix:
+        - ~/.gemini/antigravity/brain
+        - ~/.gemini/antigravity-cli
+        - ~/.gemini/antigravity-ide
+      windows:
+        - "%USERPROFILE%\\.gemini\\antigravity\\brain"
+        - "%USERPROFILE%\\.gemini\\antigravity-cli"
+        - "%USERPROFILE%\\.gemini\\antigravity-ide"
+    confidence: verified_observed
+
+modes:
+  - id: default
+    description: Google Antigravity default Gemini API / Cloud Code Assist backend and Workspace MCP endpoints.
+    endpoints:
+      - generativelanguage.googleapis.com
+      - cloudcode-pa.googleapis.com
+      - daily-cloudcode-pa.googleapis.com
+      - antigravity.google
+      - mcp.googleapis.com
+      - workspacemcp.googleapis.com
+    confidence: verified_vendor_docs
+    notes: Uses cloudcode-pa.googleapis.com (and daily-cloudcode-pa.googleapis.com in daily/staging builds) for Cloud Code Assist, generativelanguage.googleapis.com for Gemini API, antigravity.google for updates/installers, and mcp/workspacemcp.googleapis.com for Google Workspace MCP.
+
+  - id: platform_managed_vertex
+    description: Google Cloud Vertex AI enterprise backend.
+    endpoints:
+      - aiplatform.googleapis.com
+    confidence: verified_vendor_docs
+
+byok_providers:
+  - google
+supports_local_endpoints: true
+supports_custom_openai_base_url: true
+
+sources:
+  - https://antigravity.google
+  - https://antigravity.google/download
+  - https://antigravity.google/docs/getting-started
+  - https://antigravity.google/docs/cli
+  - https://antigravity.google/docs/settings
+  - https://antigravity.google/docs/mcp
+  - https://antigravity.google/docs/hooks
+  - https://antigravity.google/docs/plugins
+  - https://antigravity.google/docs/rules
+  - https://antigravity.google/docs/skills
+last_verified: "2026-12-08"
+notes: |
+  Google's agentic development platform across Antigravity 2.0 desktop app,
+  Antigravity IDE, and the Go-based Antigravity CLI (`agy`), which replaced
+  the legacy Node.js Gemini CLI in May–June 2026.

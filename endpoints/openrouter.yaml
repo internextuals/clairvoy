@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schemas/endpoint.schema.json
+- host_pattern: openrouter.ai
+  match_type: exact
+  provider: openrouter
+  provider_category: aggregator
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://openrouter.ai/docs/api/reference/overview
+    - https://openrouter.ai/docs/quickstart
+  notes: Primary OpenRouter API host (https://openrouter.ai/api/v1 and Anthropic-compatible /api) as well as web UI and key console.
+
+- host_pattern: eu.openrouter.ai
+  match_type: exact
+  provider: openrouter
+  provider_category: aggregator
+  endpoint_purpose: inference
+  confidence: verified_vendor_docs
+  sources:
+    - https://openrouter.ai/docs/guides/privacy/in-region-routing
+  notes: EU in-region inference endpoint (https://eu.openrouter.ai/api/v1) restricting routing to European provider endpoints.
+
+- host_pattern: trust.openrouter.ai
+  match_type: exact
+  provider: openrouter
+  provider_category: aggregator
+  endpoint_purpose: web_ui
+  confidence: verified_vendor_docs
+  sources:
+    - https://openrouter.ai/docs/trust-center
+    - https://trust.openrouter.ai
+  notes: OpenRouter public Trust Center portal.
