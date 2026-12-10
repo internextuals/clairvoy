@@ -12,10 +12,9 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://docs.claude.com/en/api/overview",
-      "https://docs.claude.com/en/api/getting-started"
+      "https://platform.claude.com/docs/en/api/overview"
     ],
     "notes": "Primary Messages API host for direct Anthropic API access."
   },
@@ -32,10 +31,10 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://claude.ai",
-      "https://support.anthropic.com/en/articles/8114523-how-can-i-access-claude"
+      "https://support.claude.com"
     ],
     "notes": "Consumer web UI. Suffix match also covers regional and asset subdomains."
   },
@@ -52,8 +51,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://code.claude.com/docs/en/network-config"
     ],
@@ -72,12 +70,12 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://console.anthropic.com",
-      "https://docs.claude.com/en/api/getting-started"
+      "https://platform.claude.com/docs/en/api/overview"
     ],
-    "notes": "Developer console for API key management, billing, and workbench."
+    "notes": "Legacy developer console hostname for API key management and billing (redirects to platform.claude.com)."
   },
   {
     "host_pattern": "platform.claude.com",
@@ -92,8 +90,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://code.claude.com/docs/en/network-config"
     ],
@@ -112,8 +109,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://code.claude.com/docs/en/network-config"
     ],
@@ -132,7 +128,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
     ],
@@ -151,7 +147,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
     ],
@@ -170,8 +166,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview"
     ],
@@ -190,8 +185,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://learn.microsoft.com/en-us/azure/ai-foundry/",
       "https://code.claude.com/docs/en/network-config"
@@ -211,7 +205,7 @@
     "provider_category": "aggregator",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.cline.bot",
       "https://cline.bot"
@@ -231,7 +225,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cline.bot",
       "https://docs.cline.bot"
@@ -251,7 +245,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cline.bot"
     ],
@@ -270,8 +264,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "telemetry",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://docs.cline.bot",
       "https://github.com/cline/cline"
@@ -291,7 +284,7 @@
     "provider_category": "agent_platform",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.devin.ai"
     ],
@@ -310,7 +303,7 @@
     "provider_category": "agent_platform",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.devin.ai"
     ],
@@ -329,7 +322,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.devin.ai"
     ],
@@ -348,7 +341,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://docs.devin.ai"
     ],
@@ -367,7 +360,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -386,7 +379,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -405,7 +398,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -424,7 +417,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -432,7 +425,7 @@
   },
   {
     "host_pattern": "api5.cursor.sh",
-    "match_type": "exact",
+    "match_type": "suffix",
     "protocols": [
       "https"
     ],
@@ -443,11 +436,11 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
-    "notes": "Core and agentic API infrastructure endpoint."
+    "notes": "Core and agentic API infrastructure domain suffix (including agent.api5.cursor.sh)."
   },
   {
     "host_pattern": "cursor-cdn.com",
@@ -462,7 +455,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -481,7 +474,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com"
     ],
@@ -500,7 +493,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -519,7 +512,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -538,7 +531,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -557,7 +550,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -576,7 +569,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "file_upload",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cursor.com/docs/reference/network"
     ],
@@ -595,7 +588,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cloud.google.com/vertex-ai/docs/reference/rest"
     ],
@@ -614,7 +607,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cloud.google.com/vertex-ai/docs/reference/rest"
     ],
@@ -633,7 +626,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cloud.google.com/vertex-ai/docs/reference/rest"
     ],
@@ -652,7 +645,7 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://cloud.google.com/vertex-ai/docs/reference/rest"
     ],
@@ -671,9 +664,9 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "auth",
     "shared_infrastructure": true,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+      "https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot"
     ],
     "notes": "GitHub REST API used for Copilot token exchange, user verification, and org membership."
   },
@@ -690,9 +683,9 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+      "https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot"
     ],
     "notes": "Primary GitHub Copilot inference, chat, and Copilot CLI API endpoint."
   },
@@ -709,9 +702,9 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+      "https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot"
     ],
     "notes": "GitHub Copilot inline completion proxy endpoint."
   },
@@ -728,9 +721,9 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "auth",
     "shared_infrastructure": true,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+      "https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot"
     ],
     "notes": "GitHub OAuth login and web UI surfaces for Copilot."
   },
@@ -747,11 +740,30 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot"
+      "https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot"
     ],
     "notes": "Covers *.individual.githubcopilot.com, *.business.githubcopilot.com, and *.enterprise.githubcopilot.com."
+  },
+  {
+    "host_pattern": "^[a-z0-9-]+mcp\\.googleapis\\.com$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "google",
+    "provider_category": "agent_platform",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "unverified",
+    "sources": [
+      "https://antigravity.google/docs/mcp"
+    ],
+    "notes": "Google managed remote MCP server hostname pattern (e.g. drivemcp.googleapis.com, gmailmcp.googleapis.com, tasksmcp.googleapis.com)."
   },
   {
     "host_pattern": "aistudio.google.com",
@@ -766,7 +778,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://aistudio.google.com",
       "https://ai.google.dev/aistudio"
@@ -786,8 +798,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://antigravity.google",
       "https://antigravity.google/download"
@@ -807,8 +818,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://github.com/google-gemini/gemini-cli",
       "https://geminicli.com/docs/"
@@ -828,12 +838,12 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
-      "https://antigravity.google/docs/getting-started"
+      "https://antigravity.google",
+      "https://github.com/google-gemini/gemini-cli"
     ],
-    "notes": "Daily/staging Cloud Code Private API endpoint used by Antigravity."
+    "notes": "Internal daily/staging Cloud Code Private API endpoint observed in staging builds."
   },
   {
     "host_pattern": "gemini.google.com",
@@ -848,7 +858,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://gemini.google.com",
       "https://support.google.com/gemini"
@@ -868,32 +878,12 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://ai.google.dev/api/rest",
       "https://ai.google.dev/gemini-api/docs/quickstart"
     ],
     "notes": "Gemini API inference host (the AI Studio / developer-tier API, distinct from Vertex AI)."
-  },
-  {
-    "host_pattern": "mcp.googleapis.com",
-    "match_type": "suffix",
-    "protocols": [
-      "https"
-    ],
-    "ports": [
-      443
-    ],
-    "provider": "google",
-    "provider_category": "agent_platform",
-    "endpoint_purpose": "inference",
-    "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
-    "sources": [
-      "https://antigravity.google/docs/mcp"
-    ],
-    "notes": "Google managed remote MCP server domain suffix (e.g. drivemcp.googleapis.com, tasksmcp.googleapis.com)."
   },
   {
     "host_pattern": "workspacemcp.googleapis.com",
@@ -908,8 +898,7 @@
     "provider_category": "agent_platform",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://antigravity.google/docs/mcp"
     ],
@@ -928,8 +917,7 @@
     "provider_category": "aggregator",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://kilo.ai/docs"
     ],
@@ -948,7 +936,7 @@
     "provider_category": "aggregator",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kilo.ai/docs",
       "https://kilo.ai"
@@ -968,7 +956,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kilo.ai",
       "https://kilo.ai/docs"
@@ -988,7 +976,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kilo.ai"
     ],
@@ -1007,7 +995,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1026,7 +1014,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1045,8 +1033,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "telemetry",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1065,7 +1052,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1084,7 +1071,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1103,7 +1090,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1122,7 +1109,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1141,7 +1128,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1160,7 +1147,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "telemetry",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://kiro.dev/docs/privacy-and-security/firewalls/"
     ],
@@ -1179,9 +1166,13 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
+    "auth_dependencies": [
+      "portal.nousresearch.com"
+    ],
     "sources": [
-      "https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing/",
+      "https://hermes-agent.nousresearch.com/docs",
+      "https://portal.nousresearch.com",
       "https://github.com/NousResearch/hermes-agent"
     ],
     "notes": "Nous Research Portal OpenAI-compatible inference API endpoint used by hermes-agent (`hermes setup --portal`)."
@@ -1199,7 +1190,7 @@
     "provider_category": "agent_platform",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://portal.nousresearch.com",
       "https://github.com/NousResearch/hermes-agent"
@@ -1219,7 +1210,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://platform.openai.com/docs/api-reference/introduction"
     ],
@@ -1238,8 +1229,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
     ],
@@ -1258,8 +1248,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
     ],
@@ -1278,7 +1267,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://help.openai.com/en/articles/9624314-chat-openai-com-is-now-chatgpt-com"
     ],
@@ -1297,7 +1286,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://chatgpt.com",
       "https://help.openai.com/en/articles/6783457-what-is-chatgpt"
@@ -1317,8 +1306,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
     ],
@@ -1337,7 +1325,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_observed",
+    "confidence": "unverified",
     "sources": [
       "https://chatgpt.com"
     ],
@@ -1356,8 +1344,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "telemetry",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps"
     ],
@@ -1376,7 +1363,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_observed",
+    "confidence": "unverified",
     "sources": [
       "https://chatgpt.com"
     ],
@@ -1395,7 +1382,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://platform.openai.com"
     ],
@@ -1414,7 +1401,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://opencode.ai/docs/zen",
       "https://opencode.ai/docs"
@@ -1434,7 +1421,7 @@
     "provider_category": "aggregator",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://openrouter.ai/docs/guides/privacy/in-region-routing"
     ],
@@ -1453,7 +1440,7 @@
     "provider_category": "aggregator",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://openrouter.ai/docs/api/reference/overview",
       "https://openrouter.ai/docs/quickstart"
@@ -1461,7 +1448,7 @@
     "notes": "Primary OpenRouter API host (https://openrouter.ai/api/v1 and Anthropic-compatible /api) as well as web UI and key console."
   },
   {
-    "host_pattern": "trust.openrouter.ai",
+    "host_pattern": "us.openrouter.ai",
     "match_type": "exact",
     "protocols": [
       "https"
@@ -1471,14 +1458,13 @@
     ],
     "provider": "openrouter",
     "provider_category": "aggregator",
-    "endpoint_purpose": "web_ui",
+    "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
-      "https://openrouter.ai/docs/trust-center",
-      "https://trust.openrouter.ai"
+      "https://openrouter.ai/docs/guides/privacy/in-region-routing"
     ],
-    "notes": "OpenRouter public Trust Center portal."
+    "notes": "US in-region inference endpoint (https://us.openrouter.ai/api/v1) restricting routing to US provider endpoints."
   },
   {
     "host_pattern": "ampcode.com",
@@ -1491,14 +1477,14 @@
     ],
     "provider": "sourcegraph",
     "provider_category": "coding_assistant",
-    "endpoint_purpose": "web_ui",
+    "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://ampcode.com",
-      "https://ampcode.com/manual"
+      "https://ampcode.com/security"
     ],
-    "notes": "Amp web console, thread sync, and documentation portal."
+    "notes": "Core Amp service host for LLM inference proxying, WebSocket thread sync, External API (/api/v2), and web console."
   },
   {
     "host_pattern": "api.ampcode.com",
@@ -1513,7 +1499,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://ampcode.com/manual"
     ],
@@ -1532,8 +1518,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://ampcode.com/security"
     ],
@@ -1552,8 +1537,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://ampcode.com/security"
     ],
@@ -1572,7 +1556,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
+    "confidence": "unverified",
     "sources": [
       "https://sourcegraph.com"
     ],
@@ -1591,8 +1575,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "cdn_assets",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://ampcode.com/security"
     ],
@@ -1611,8 +1594,7 @@
     "provider_category": "coding_assistant",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "verified_vendor_docs",
-    "last_verified": "2026-12-08",
+    "confidence": "unverified",
     "sources": [
       "https://ampcode.com/security"
     ],

@@ -17,7 +17,7 @@
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-global shared skills directory scanned by compatible coding harnesses and the skills CLI."
       },
       {
@@ -29,7 +29,7 @@
             "<workspace>/.agents/skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Repository-local shared skills directory."
       }
     ],
@@ -50,12 +50,11 @@
         "format": "markdown",
         "paths": {
           "all": [
-            "<workspace>/AGENTS.md",
-            "<workspace>/AGENTS.override.md"
+            "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
-        "notes": "Root and override agent instruction files in project repositories."
+        "confidence": "unverified",
+        "notes": "Root agent instruction file in project repositories."
       }
     ],
     "sources": [
@@ -77,7 +76,7 @@
             "<workspace>/.mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Team-shared project MCP server definitions checked into repositories."
       }
     ],

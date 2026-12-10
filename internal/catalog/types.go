@@ -29,7 +29,7 @@ type Endpoint struct {
 	ProviderCategory     string   `yaml:"provider_category" json:"provider_category"`
 	EndpointPurpose      string   `yaml:"endpoint_purpose" json:"endpoint_purpose"`
 	SharedInfrastructure bool     `yaml:"shared_infrastructure,omitempty" json:"shared_infrastructure"`
-	Confidence           string   `yaml:"confidence" json:"confidence"`
+	Confidence           string   `yaml:"confidence,omitempty" json:"confidence"`
 	AuthDependencies     []string `yaml:"auth_dependencies,omitempty" json:"auth_dependencies,omitempty"`
 	FirstAdded           string   `yaml:"first_added,omitempty" json:"first_added,omitempty"`
 	LastVerified         string   `yaml:"last_verified,omitempty" json:"last_verified,omitempty"`
@@ -68,7 +68,7 @@ type Harness struct {
 	StatusNotes              string          `yaml:"status_notes,omitempty" json:"status_notes,omitempty"`
 	Homepage                 string          `yaml:"homepage" json:"homepage"`
 	Repository               string          `yaml:"repository,omitempty" json:"repository,omitempty"`
-	OpenSource               bool            `yaml:"open_source" json:"open_source"`
+	OpenSource               *bool           `yaml:"open_source,omitempty" json:"open_source,omitempty"`
 	Categories               []string        `yaml:"categories" json:"categories"`
 	Surfaces                 []string        `yaml:"surfaces" json:"surfaces"`
 	RelatedHarnesses         []string        `yaml:"related_harnesses,omitempty" json:"related_harnesses,omitempty"`

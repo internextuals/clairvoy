@@ -3,19 +3,19 @@
   match_type: exact
   provider: sourcegraph
   provider_category: coding_assistant
-  endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  endpoint_purpose: inference
+  confidence: unverified
   sources:
     - https://ampcode.com
-    - https://ampcode.com/manual
-  notes: Amp web console, thread sync, and documentation portal.
+    - https://ampcode.com/security
+  notes: Core Amp service host for LLM inference proxying, WebSocket thread sync, External API (/api/v2), and web console.
 
 - host_pattern: api.ampcode.com
   match_type: exact
   provider: sourcegraph
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://ampcode.com/manual
   notes: Backend API for Amp authentication, thread synchronization, and agent model routing.
@@ -25,7 +25,7 @@
   provider: sourcegraph
   provider_category: coding_assistant
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://sourcegraph.com
   notes: Sourcegraph primary web and code intelligence domain.
@@ -35,8 +35,7 @@
   provider: sourcegraph
   provider_category: coding_assistant
   endpoint_purpose: auth
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://ampcode.com/security
   notes: Amp authentication endpoint.
@@ -46,8 +45,7 @@
   provider: sourcegraph
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://ampcode.com/security
   notes: Amp binary installers, Linux apt/rpm repos, and update archives.
@@ -57,8 +55,7 @@
   provider: sourcegraph
   provider_category: coding_assistant
   endpoint_purpose: console
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://ampcode.com/security
   notes: Amp tunnel/portal endpoint for local threads.
@@ -68,8 +65,7 @@
   provider: sourcegraph
   provider_category: coding_assistant
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://ampcode.com/security
   notes: Amp portal domain suffix (*.onamp.dev) for orb threads.

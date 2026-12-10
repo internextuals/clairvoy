@@ -70,6 +70,7 @@ func Compile(cat *catalog.Catalog) (map[string][]byte, Summary, error) {
 
 	endpoints := slices.Clone(cat.Endpoints)
 	for i := range endpoints {
+		endpoints[i].Confidence = normalizeConfidence(endpoints[i].Confidence)
 		if enr, ok := cat.Enrichment.Endpoints[endpoints[i].HostPattern]; ok {
 			endpoints[i].CIDRRanges = enr.CIDRRanges
 			endpoints[i].TLSSANPatterns = enr.TLSSANPatterns
@@ -235,20 +236,19 @@ func invertEndpoints(harnesses []catalog.Harness, endpoints []catalog.Endpoint) 
 	}
 	var refs []rawRef
 	seen := make(map[string]bool)
+	seenHarnessHost := make(map[string]bool)
 
 	for _, h := range harnesses {
 		for _, m := range h.Modes {
 			rel := modeRelationship(m.ID)
-			conf := m.Confidence
-			if conf == "" {
-				conf = "verified_vendor_docs"
-			}
+			conf := normalizeConfidence(m.Confidence)
 			for _, host := range m.Endpoints {
 				key := host + "\x00" + h.ID + "\x00" + m.ID
 				if seen[key] {
 					continue
 				}
 				seen[key] = true
+				seenHarnessHost[host+"\x00"+h.ID] = true
 				refs = append(refs, rawRef{
 					host:         host,
 					harnessID:    h.ID,
@@ -262,18 +262,24 @@ func invertEndpoints(harnesses []catalog.Harness, endpoints []catalog.Endpoint) 
 		for _, pID := range h.BYOKProviders {
 			modeID := "byok_" + pID
 			for _, ep := range byProviderInference[pID] {
+				// Skip generic BYOK expansion when the harness already declared an
+				// explicit mode (e.g., default, platform_managed_*, or byok_*) for this host.
+				if seenHarnessHost[ep.HostPattern+"\x00"+h.ID] {
+					continue
+				}
 				key := ep.HostPattern + "\x00" + h.ID + "\x00" + modeID
 				if seen[key] {
 					continue
 				}
 				seen[key] = true
+				seenHarnessHost[ep.HostPattern+"\x00"+h.ID] = true
 				refs = append(refs, rawRef{
 					host:         ep.HostPattern,
 					harnessID:    h.ID,
 					vendor:       h.Vendor,
 					modeID:       modeID,
 					relationship: "byok",
-					confidence:   "verified_vendor_docs",
+					confidence:   "unverified",
 				})
 			}
 		}
@@ -287,7 +293,15 @@ func invertEndpoints(harnesses []catalog.Harness, endpoints []catalog.Endpoint) 
 	out := make(map[string][]EndpointHarnessRef, len(grouped))
 	for host, group := range grouped {
 		ep := epMap[host]
-		tier := computeAttributionTier(ep, group)
+		vendors := make(map[string]bool, len(group))
+		hasNonBYOK := false
+		for _, r := range group {
+			vendors[r.vendor] = true
+			if r.relationship != "byok" {
+				hasNonBYOK = true
+			}
+		}
+		tier := computeAttributionTier(ep, len(vendors), hasNonBYOK)
 		rows := make([]EndpointHarnessRef, 0, len(group))
 		for _, r := range group {
 			rows = append(rows, EndpointHarnessRef{
@@ -310,15 +324,30 @@ func invertEndpoints(harnesses []catalog.Harness, endpoints []catalog.Endpoint) 
 	return out
 }
 
-func computeAttributionTier(ep catalog.Endpoint, group interface{}) string {
+func computeAttributionTier(ep catalog.Endpoint, distinctVendors int, hasNonBYOK bool) string {
 	if ep.SharedInfrastructure || ep.EndpointPurpose == "cdn_assets" {
 		return "shared_cdn"
 	}
-	if ep.ProviderCategory == "frontier_lab_api" || ep.ProviderCategory == "hyperscaler_ai" || ep.ProviderCategory == "aggregator" {
+	if ep.ProviderCategory == "frontier_lab_api" || ep.ProviderCategory == "hyperscaler_ai" {
 		return "shared_api"
 	}
-	// If all non-BYOK refs share one vendor, the endpoint is high-signal for that vendor's toolset.
-	return "high"
+	// An endpoint is high-signal in network logs only when all referencing
+	// harnesses belong to a single vendor and at least one is non-BYOK
+	// (preventing multi-vendor gateways like OpenRouter or OAuth-reused APIs
+	// from over-attributing traffic to a single tool).
+	if distinctVendors == 1 && hasNonBYOK {
+		return "high"
+	}
+	return "shared_api"
+}
+
+// normalizeConfidence defaults omitted confidence to "unverified" so compiled
+// outputs never emit blank verification cells or inflate unverified drafts.
+func normalizeConfidence(c string) string {
+	if c == "" {
+		return "unverified"
+	}
+	return c
 }
 
 func modeRelationship(modeID string) string {
@@ -418,7 +447,7 @@ func compileHostTables(harnesses []catalog.Harness, conventions map[string]catal
 						PackageID:    inst.PackageID,
 						URL:          inst.URL,
 						ProcessNames: procJoined,
-						Confidence:   inst.Confidence,
+						Confidence:   normalizeConfidence(inst.Confidence),
 					})
 					continue
 				}
@@ -442,7 +471,7 @@ func compileHostTables(harnesses []catalog.Harness, conventions map[string]catal
 						PackageID:    inst.PackageID,
 						URL:          inst.URL,
 						ProcessNames: procJoined,
-						Confidence:   inst.Confidence,
+						Confidence:   normalizeConfidence(inst.Confidence),
 					})
 				}
 			}
@@ -472,7 +501,7 @@ func compileHostTables(harnesses []catalog.Harness, conventions map[string]catal
 					Format:           art.Format,
 					OS:               entry.os,
 					Path:             entry.path,
-					Confidence:       art.Confidence,
+					Confidence:       normalizeConfidence(art.Confidence),
 					SourceConvention: convID,
 				})
 			}
@@ -670,13 +699,19 @@ func buildDomainsList(endpoints []catalog.Endpoint, strict bool) []byte {
 		if strict && ep.SharedInfrastructure {
 			continue
 		}
-		host := ep.HostPattern
-		if ep.MatchType == "suffix" {
-			host = "*." + host
+		addHost := func(h string) {
+			if !seen[h] {
+				seen[h] = true
+				lines = append(lines, h)
+			}
 		}
-		if !seen[host] {
-			seen[host] = true
-			lines = append(lines, host)
+		if ep.MatchType == "suffix" {
+			// Suffix matches both the apex domain and all subdomains; standard proxy
+			// wildcard lists require both entries because *.example.com skips example.com.
+			addHost(ep.HostPattern)
+			addHost("*." + ep.HostPattern)
+		} else {
+			addHost(ep.HostPattern)
 		}
 	}
 	sort.Strings(lines)
@@ -708,11 +743,15 @@ func buildOsqueryPack(harnesses []catalog.Harness, instRows []installationRow, a
 			portSet[lp.Port] = true
 		}
 	}
-	var ports []string
+	var portNums []int
 	for p := range portSet {
-		ports = append(ports, strconv.Itoa(p))
+		portNums = append(portNums, p)
 	}
-	sort.Strings(ports)
+	sort.Ints(portNums)
+	ports := make([]string, len(portNums))
+	for i, p := range portNums {
+		ports[i] = strconv.Itoa(p)
+	}
 
 	queries := make(map[string]map[string]any)
 	if len(bundles) > 0 {
@@ -740,7 +779,7 @@ func buildOsqueryPack(harnesses []catalog.Harness, instRows []installationRow, a
 			"query":       fmt.Sprintf("SELECT path, filename, size, mtime FROM file WHERE %s;", strings.Join(artPreds, " OR ")),
 			"interval":    3600,
 			"platform":    "all",
-			"description": "Detect user/system MCP configs, skills, managed policies, and credential files (skips <workspace>/, keychain:, wincred:, registry:).",
+			"description": "Detect user/system MCP configs, skills, plugins, hooks, managed policies, and credential files (skips <workspace>/, keychain:, wincred:, registry:).",
 		}
 	}
 	if len(ports) > 0 {
@@ -748,14 +787,14 @@ func buildOsqueryPack(harnesses []catalog.Harness, instRows []installationRow, a
 			"query":       fmt.Sprintf("SELECT lp.pid, p.name, lp.port, lp.address FROM listening_ports lp JOIN processes p USING (pid) WHERE lp.port IN (%s);", strings.Join(ports, ", ")),
 			"interval":    900,
 			"platform":    "all",
-			"description": "Detect local AI runtimes listening on known ports (e.g., Ollama, LM Studio).",
+			"description": "Detect local AI agent servers and gateways listening on known ports.",
 		}
 	} else {
 		queries["clairvoy_ai_listening_ports"] = map[string]any{
 			"query":       "SELECT lp.pid, p.name, lp.port, lp.address FROM listening_ports lp JOIN processes p USING (pid) WHERE lp.port IN (11434, 1234);",
 			"interval":    900,
 			"platform":    "all",
-			"description": "Default local AI runtime port check (11434 Ollama, 1234 LM Studio) until local runtime tools are added.",
+			"description": "Default local AI runtime port check (11434 Ollama, 1234 LM Studio) until local runtime harnesses are added.",
 		}
 	}
 
@@ -779,7 +818,8 @@ func instRowsToPaths(rows []installationRow) []osPath {
 func artRowsToPaths(rows []artifactRow) []osPath {
 	out := make([]osPath, 0, len(rows))
 	for _, r := range rows {
-		if r.ArtifactType == "mcp_config" || r.ArtifactType == "skills" || r.ArtifactType == "managed_policy" || r.ArtifactType == "credentials" {
+		switch r.ArtifactType {
+		case "mcp_config", "skills", "plugins_extensions", "hooks", "managed_policy", "credentials":
 			out = append(out, osPath{os: r.OS, path: r.Path})
 		}
 	}
@@ -811,6 +851,8 @@ func collectOsqueryFilePredicates(items []osPath) []string {
 			pattern = `C:\Users\%\AppData\Roaming\` + strings.TrimPrefix(p, `%APPDATA%\`)
 		case strings.HasPrefix(p, `%PROGRAMFILES%\`):
 			pattern = `C:\Program Files\` + strings.TrimPrefix(p, `%PROGRAMFILES%\`)
+		case strings.HasPrefix(p, `%PROGRAMFILES(X86)%\`):
+			pattern = `C:\Program Files (x86)\` + strings.TrimPrefix(p, `%PROGRAMFILES(X86)%\`)
 		case strings.HasPrefix(p, `%PROGRAMDATA%\`):
 			pattern = `C:\ProgramData\` + strings.TrimPrefix(p, `%PROGRAMDATA%\`)
 		default:

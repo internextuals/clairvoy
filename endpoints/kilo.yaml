@@ -4,7 +4,7 @@
   provider: kilo
   provider_category: aggregator
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kilo.ai/docs
     - https://kilo.ai
@@ -15,7 +15,7 @@
   provider: kilo
   provider_category: coding_assistant
   endpoint_purpose: console
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kilo.ai
     - https://kilo.ai/docs
@@ -26,7 +26,7 @@
   provider: kilo
   provider_category: coding_assistant
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kilo.ai
   notes: Kilo primary product and documentation domain.
@@ -36,8 +36,7 @@
   provider: kilo
   provider_category: aggregator
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://kilo.ai/docs
   notes: Kilo AI Gateway OpenAI-compatible inference endpoint.

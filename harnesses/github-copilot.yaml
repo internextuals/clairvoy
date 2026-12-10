@@ -22,35 +22,35 @@ installations:
     method: vscode_extension
     os: [macos, linux, windows]
     package_id: GitHub.copilot-chat
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Unified Copilot Chat, inline completions, and Agent Mode extension for VS Code (replaces legacy GitHub.copilot).
 
   - surface: ide_extension
     method: vscode_extension
     os: [macos, linux, windows]
     package_id: GitHub.copilot
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Legacy inline completions extension for VS Code; deprecated and merged into GitHub.copilot-chat.
 
   - surface: ide_extension
     method: jetbrains_plugin
     os: [macos, linux, windows]
     package_id: com.github.copilot
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: npm
     os: [macos, linux, windows]
     package_id: "@github/copilot"
     process_names: [copilot, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: homebrew
     os: [macos, linux]
     package_id: copilot-cli
     process_names: [copilot]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Homebrew Cask (`brew install --cask copilot-cli`).
 
   - surface: cli
@@ -58,21 +58,21 @@ installations:
     os: [windows]
     package_id: GitHub.Copilot
     process_names: [copilot.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: native_installer
     os: [macos, linux]
     url: https://gh.io/copilot-install
     process_names: [copilot]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official install script (`curl -fsSL https://gh.io/copilot-install | bash`).
 
   - surface: web
     method: web_saas
     os: [web]
     url: https://github.com/copilot
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: GitHub Copilot web chat and coding agent interface on GitHub.com.
 
 artifacts:
@@ -81,11 +81,13 @@ artifacts:
     format: json
     paths:
       unix:
+        - ~/.copilot/settings.json
         - ~/.copilot/config.json
       windows:
+        - "%USERPROFILE%\\.copilot\\settings.json"
         - "%USERPROFILE%\\.copilot\\config.json"
-    confidence: verified_vendor_docs
-    notes: Stores Copilot CLI settings, trustedFolders, and fallback auth state (override root via COPILOT_HOME).
+    confidence: unverified
+    notes: User-editable Copilot CLI settings (settings.json) and CLI-managed state/trustedFolders/fallback auth (config.json; override root via COPILOT_HOME).
 
   - type: managed_policy
     scope: system
@@ -98,7 +100,7 @@ artifacts:
       windows:
         - "%PROGRAMFILES%\\GitHubCopilot\\managed-settings.json"
         - "registry:HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\GitHubCopilot"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Enterprise MDM and file-based managed settings (macOS also supports forced preferences under domain com.github.copilot).
 
   - type: mcp_config
@@ -109,7 +111,7 @@ artifacts:
         - ~/.copilot/mcp-config.json
       windows:
         - "%USERPROFILE%\\.copilot\\mcp-config.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: mcp_config
     scope: workspace
@@ -119,7 +121,7 @@ artifacts:
         - <workspace>/.mcp.json
         - <workspace>/.github/mcp.json
         - <workspace>/.vscode/mcp.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace MCP server definitions for Copilot CLI (.mcp.json, .github/mcp.json) and VS Code (.vscode/mcp.json).
 
   - type: skills
@@ -130,7 +132,7 @@ artifacts:
         - ~/.copilot/skills
       windows:
         - "%USERPROFILE%\\.copilot\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: workspace
@@ -138,7 +140,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.github/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: user
@@ -148,7 +150,7 @@ artifacts:
         - ~/.copilot/installed-plugins
       windows:
         - "%USERPROFILE%\\.copilot\\installed-plugins"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Installed Copilot CLI plugins grouped by marketplace (<marketplace>/<plugin-name>).
 
   - type: rules_instructions
@@ -159,7 +161,7 @@ artifacts:
         - ~/.copilot/copilot-instructions.md
       windows:
         - "%USERPROFILE%\\.copilot\\copilot-instructions.md"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: workspace
@@ -170,7 +172,7 @@ artifacts:
         - <workspace>/.github/instructions
         - <workspace>/.github/agents
         - <workspace>/AGENTS.md
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: user
@@ -180,7 +182,7 @@ artifacts:
         - ~/.copilot/hooks
       windows:
         - "%USERPROFILE%\\.copilot\\hooks"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-level hook JSON configurations for Copilot CLI lifecycle events.
 
   - type: hooks
@@ -189,7 +191,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.github/hooks
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Repository-level hook JSON configurations (.github/hooks/*.json).
 
   - type: credentials
@@ -200,7 +202,7 @@ artifacts:
         - "keychain:copilot-cli"
       windows:
         - "wincred:copilot-cli"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: OAuth tokens stored in OS credential store under service copilot-cli (Linux uses Secret Service API; headless environments fall back to ~/.copilot/config.json).
 
   - type: transcripts_state
@@ -213,7 +215,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.copilot\\session-state"
         - "%USERPROFILE%\\.copilot\\ide"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Per-session CLI state/history (session-state/) and IDE discovery files (ide/).
 
   - type: transcripts_state
@@ -224,7 +226,7 @@ artifacts:
         - ~/.copilot/session-store.db
       windows:
         - "%USERPROFILE%\\.copilot\\session-store.db"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Local SQLite database supporting cross-session history queries and /chronicle.
 
 modes:
@@ -236,35 +238,35 @@ modes:
       - copilot-proxy.githubusercontent.com
       - api.github.com
       - github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openai
     description: Bring Your Own Key for OpenAI models in Copilot Chat.
     endpoints:
       - api.openai.com
       - api.github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_anthropic
     description: Bring Your Own Key for Anthropic models in Copilot Chat.
     endpoints:
       - api.anthropic.com
       - api.github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_google
     description: Bring Your Own Key for Google Gemini models in Copilot Chat.
     endpoints:
       - generativelanguage.googleapis.com
       - api.github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openrouter
     description: Bring Your Own Key for OpenRouter models in Copilot Chat.
     endpoints:
       - openrouter.ai
       - api.github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_azure
     description: Bring Your Own Key for Azure OpenAI / Microsoft Foundry models in Copilot Chat.
@@ -272,7 +274,7 @@ modes:
       - openai.azure.com
       - services.ai.azure.com
       - api.github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_bedrock
     description: Bring Your Own Key for Amazon Bedrock models in Copilot Chat.
@@ -280,7 +282,7 @@ modes:
       - bedrock-runtime.us-east-1.amazonaws.com
       - bedrock-runtime.us-west-2.amazonaws.com
       - api.github.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - openai
@@ -299,7 +301,6 @@ sources:
   - https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot
   - https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli
   - https://docs.github.com/en/copilot/get-started-with-copilot/getting-started-with-copilot-in-your-environment
-last_verified: "2026-12-08"
 notes: |
   GitHub Copilot across IDE extensions (VS Code, JetBrains, Visual Studio, Xcode, Eclipse, Vim/Neovim),
   GitHub Copilot CLI (`@github/copilot`), and GitHub.com web. Supports BYOK API keys (OpenAI, Anthropic,

@@ -14,7 +14,6 @@ surfaces:
   - desktop_app
   - daemon_service
 supports_conventions:
-  - agent-skills
   - agents-md
 
 listening_ports:
@@ -35,7 +34,7 @@ installations:
       - ~/.local/bin/hermes
       - ~/.hermes/hermes-agent
     process_names: [hermes, python3]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official installer (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`) bootstrapping uv and the hermes CLI/gateway.
 
   - surface: cli
@@ -44,7 +43,7 @@ installations:
     paths:
       - "%LOCALAPPDATA%\\hermes\\hermes-agent"
     process_names: [hermes.exe, python.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official PowerShell installer (`iex (irm https://hermes-agent.nousresearch.com/install.ps1)`). Default HermesHome is `%LOCALAPPDATA%\hermes` and InstallDir is `%LOCALAPPDATA%\hermes\hermes-agent`.
 
   - surface: cli
@@ -53,7 +52,7 @@ installations:
     paths:
       - ~/.hermes/hermes-agent
     process_names: [hermes, python3]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Source checkout managed with uv/pip; Windows users can also run via WSL2 Ubuntu.
 
   - surface: desktop_app
@@ -63,7 +62,7 @@ installations:
       - /Applications/Hermes Agent.app
     bundle_id: com.nousresearch.hermes
     process_names: [Hermes]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Hermes Desktop macOS DMG/ZIP for Apple Silicon (arm64); `hermes desktop` also launches the GUI from CLI.
 
   - surface: desktop_app
@@ -71,7 +70,7 @@ installations:
     os: [windows]
     url: https://hermes-agent.nousresearch.com/docs
     process_names: [Hermes.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Hermes Desktop distributed via the Microsoft Store and signed `.appinstaller` MSIX bundle.
 
   - surface: desktop_app
@@ -79,13 +78,12 @@ installations:
     os: [linux]
     url: https://hermes-agent.nousresearch.com/docs
     process_names: [hermes]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Hermes Desktop distributed as `HermesBundled-*.AppImage` for x86_64 and arm64.
 
 artifacts:
   - type: config
     scope: user
-    format: yaml
     paths:
       unix:
         - ~/.hermes/config.yaml
@@ -95,7 +93,7 @@ artifacts:
         - "%LOCALAPPDATA%\\hermes\\.env"
         - "%USERPROFILE%\\.hermes\\config.yaml"
         - "%USERPROFILE%\\.hermes\\.env"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Primary non-secret configuration (model, terminal backend, toolsets, MCP servers) and environment overrides.
 
   - type: mcp_config
@@ -107,7 +105,7 @@ artifacts:
       windows:
         - "%LOCALAPPDATA%\\hermes\\config.yaml"
         - "%USERPROFILE%\\.hermes\\config.yaml"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: MCP stdio and remote HTTP/SSE servers are configured under `mcp_servers` in config.yaml.
 
   - type: skills
@@ -119,7 +117,7 @@ artifacts:
       windows:
         - "%LOCALAPPDATA%\\hermes\\skills"
         - "%USERPROFILE%\\.hermes\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Procedural memory SKILL.md packs (built-in, community hub, and agent-authored skills).
 
   - type: plugins_extensions
@@ -131,7 +129,7 @@ artifacts:
       windows:
         - "%LOCALAPPDATA%\\hermes\\plugins"
         - "%USERPROFILE%\\.hermes\\plugins"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User plugins (`plugin.yaml` + `__init__.py`) and catalog-installed extensions (`hermes plugins install`).
 
   - type: hooks
@@ -146,7 +144,7 @@ artifacts:
         - "%LOCALAPPDATA%\\hermes\\agent-hooks"
         - "%USERPROFILE%\\.hermes\\hooks"
         - "%USERPROFILE%\\.hermes\\agent-hooks"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Gateway event hooks (`HOOK.yaml` + `handler.py` in `hooks/`) and shell hook scripts (`agent-hooks/`, configured under `hooks:` in config.yaml).
 
   - type: rules_instructions
@@ -164,7 +162,7 @@ artifacts:
         - "%USERPROFILE%\\.hermes\\SOUL.md"
         - "%USERPROFILE%\\.hermes\\memories\\USER.md"
         - "%USERPROFILE%\\.hermes\\memories\\MEMORY.md"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Agent profile identity/personality (SOUL.md) and persistent operator/agent memory files (USER.md, MEMORY.md).
 
   - type: rules_instructions
@@ -175,12 +173,11 @@ artifacts:
         - <workspace>/AGENTS.md
         - <workspace>/CLAUDE.md
         - <workspace>/.hermes.md
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace-level project rules and agent instructions.
 
   - type: credentials
     scope: user
-    format: json
     paths:
       unix:
         - ~/.hermes/auth.json
@@ -190,7 +187,7 @@ artifacts:
         - "%LOCALAPPDATA%\\hermes\\.env"
         - "%USERPROFILE%\\.hermes\\auth.json"
         - "%USERPROFILE%\\.hermes\\.env"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Nous Portal OAuth refresh tokens (auth.json) and BYOK provider API keys (.env).
 
   - type: transcripts_state
@@ -202,7 +199,7 @@ artifacts:
       windows:
         - "%LOCALAPPDATA%\\hermes\\state.db"
         - "%USERPROFILE%\\.hermes\\state.db"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: SQLite session database with FTS5 search, token tracking, and full message/tool-call history.
 
 modes:
@@ -211,14 +208,14 @@ modes:
     endpoints:
       - inference-api.nousresearch.com
       - portal.nousresearch.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Mints short-lived JWTs via portal.nousresearch.com for inference-api.nousresearch.com/v1.
 
   - id: byok
     description: OpenRouter multi-provider routing (`OPENROUTER_API_KEY` + `provider_routing` in config.yaml).
     endpoints:
       - openrouter.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Supports OpenRouter provider sorting/allowlists/denylists alongside direct BYOK keys.
 
 byok_providers:
@@ -237,7 +234,6 @@ sources:
   - https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing/
   - https://github.com/NousResearch/hermes-agent
   - https://github.com/NousResearch/hermes-agent/tree/main/apps/desktop
-last_verified: "2026-12-08"
 notes: |
   Nous Research's self-improving autonomous agent across CLI/TUI, Hermes Desktop, and always-on messaging gateway (Telegram, Discord, Slack).
   Supports Nous Portal OAuth, OpenRouter, direct BYOK providers, and custom OpenAI-compatible local/remote endpoints.

@@ -26,7 +26,7 @@ installations:
     method: vscode_extension
     os: [macos, linux, windows]
     package_id: RooVeterinaryInc.roo-cline
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Legacy VS Code Marketplace and Open VSX extension (sunset May 15, 2026; unpatched local installs may persist in VS Code, Cursor, Windsurf, and VSCodium).
 
 artifacts:
@@ -40,7 +40,7 @@ artifacts:
         - ~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/custom_modes.yaml
       windows:
         - "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\custom_modes.yaml"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global custom modes configuration in VS Code globalStorage.
 
   - type: config
@@ -49,7 +49,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.roomodes
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace-local custom modes configuration (YAML or JSON).
 
   - type: config
@@ -58,7 +58,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.rooignore
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace file-access restriction rules for the Roo Code agent.
 
   - type: mcp_config
@@ -74,7 +74,7 @@ artifacts:
       windows:
         - "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\mcp_settings.json"
         - "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\cline_mcp_settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global MCP server configuration (migrated from legacy cline_mcp_settings.json to mcp_settings.json).
 
   - type: mcp_config
@@ -83,7 +83,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.roo/mcp.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: user
@@ -93,7 +93,7 @@ artifacts:
         - ~/.roo/skills
       windows:
         - "%USERPROFILE%\\.roo\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: workspace
@@ -101,7 +101,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.roo/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: user
@@ -111,7 +111,7 @@ artifacts:
         - ~/.roo/rules
       windows:
         - "%USERPROFILE%\\.roo\\rules"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global custom instruction files (and mode-specific ~/.roo/rules-<modeSlug>/ directories).
 
   - type: rules_instructions
@@ -120,7 +120,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.roo/rules
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace-level custom instruction files (and mode-specific .roo/rules-<modeSlug>/ directories).
 
   - type: rules_instructions
@@ -129,7 +129,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.roorules
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Legacy single-file workspace custom instructions fallback.
 
   - type: transcripts_state
@@ -142,7 +142,7 @@ artifacts:
         - ~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/tasks
       windows:
         - "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\tasks"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Persisted task conversation histories and checkpoints in VS Code globalStorage.
 
 modes:
@@ -150,46 +150,46 @@ modes:
     description: Direct Anthropic API using user-supplied API key (still functional in unpatched local installs).
     endpoints:
       - api.anthropic.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openai
     description: Direct OpenAI API using user-supplied API key.
     endpoints:
       - api.openai.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_google
     description: Direct Google Gemini API using user-supplied API key.
     endpoints:
       - generativelanguage.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openrouter
     description: Multi-model routing via OpenRouter using user-supplied API key.
     endpoints:
       - openrouter.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_bedrock
     description: AWS Bedrock backend using configured AWS credentials.
     endpoints:
       - bedrock-runtime.us-east-1.amazonaws.com
       - bedrock-runtime.us-west-2.amazonaws.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_azure
     description: Azure OpenAI / Azure AI Foundry backend using Azure credentials.
     endpoints:
       - openai.azure.com
       - services.ai.azure.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_vertex
     description: Google Vertex AI backend using GCP credentials.
     endpoints:
       - us-east5-aiplatform.googleapis.com
       - europe-west1-aiplatform.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - anthropic
@@ -208,7 +208,6 @@ sources:
   - https://github.com/RooCodeInc/Roo-Code
   - https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline
   - https://open-vsx.org/extension/RooVeterinaryInc/roo-cline
-last_verified: "2026-12-08"
 notes: |
   Forked from Cline as Roo-Cline and rebranded to Roo Code. Officially sunset on May 15, 2026.
   Retained in clairvoy for detecting unpatched legacy rooveterinaryinc.roo-cline installs and .roo/ artifacts.

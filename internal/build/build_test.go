@@ -21,7 +21,7 @@ func TestCompileBYOKExpansionAndStrictDomains(t *testing.T) {
 				Provider:         "anthropic",
 				ProviderCategory: "frontier_lab_api",
 				EndpointPurpose:  "inference",
-				Confidence:       "verified_vendor_docs",
+				Confidence:       "verified_docs",
 				Protocols:        []string{"https"},
 				Ports:            []int{443},
 			},
@@ -77,12 +77,15 @@ func TestCompileBYOKExpansionAndStrictDomains(t *testing.T) {
 		t.Fatal(err)
 	}
 	refs := epMap["api.anthropic.com"]
-	if len(refs) != 1 || refs[0].ModeID != "byok_anthropic" || refs[0].AttributionTier != "shared_api" {
+	if len(refs) != 1 || refs[0].ModeID != "byok_anthropic" || refs[0].AttributionTier != "shared_api" || refs[0].Confidence != "unverified" {
 		t.Fatalf("unexpected BYOK endpoint inversion: %+v", refs)
 	}
 
 	allDomains := string(files["lists/domains.txt"])
 	strictDomains := string(files["lists/domains-strict.txt"])
+	if !strings.Contains(allDomains, "\ncdn.example.com\n") && !strings.HasPrefix(allDomains, "cdn.example.com\n") {
+		t.Fatalf("expected bare apex cdn.example.com in domains.txt for suffix match, got %q", allDomains)
+	}
 	if !strings.Contains(allDomains, "*.cdn.example.com") {
 		t.Fatalf("expected *.cdn.example.com in domains.txt, got %q", allDomains)
 	}
@@ -90,8 +93,11 @@ func TestCompileBYOKExpansionAndStrictDomains(t *testing.T) {
 		t.Fatalf("did not expect shared_infrastructure host in domains-strict.txt, got %q", strictDomains)
 	}
 
-	if !strings.Contains(string(files["tables/harness_artifacts.csv"]), "/.agents/skills") {
-		t.Fatal("expected expanded convention path ~/.agents/skills in harness_artifacts.csv")
+	if !strings.Contains(string(files["tables/harness_artifacts.csv"]), "/.agents/skills,unverified,agent-skills") {
+		t.Fatalf("expected expanded convention path ~/.agents/skills with default unverified confidence in harness_artifacts.csv, got:\n%s", string(files["tables/harness_artifacts.csv"]))
+	}
+	if !strings.Contains(string(files["tables/harness_installations.csv"]), "@mariozechner/pi-coding-agent,,,unverified") {
+		t.Fatalf("expected omitted installation confidence to default to unverified in harness_installations.csv, got:\n%s", string(files["tables/harness_installations.csv"]))
 	}
 
 	// Deterministic check
@@ -155,5 +161,123 @@ func TestCompileDeduplicatesOverlappingConventionArtifacts(t *testing.T) {
 	}
 	if got := len(pathMap["<workspace>/AGENTS.md"]); got != 1 {
 		t.Fatalf("expected 1 path-to-harnesses ref for <workspace>/AGENTS.md, got %d", got)
+	}
+}
+
+func TestAttributionTierAndDuplicateBYOKSuppression(t *testing.T) {
+	cat := &catalog.Catalog{
+		Providers: []catalog.Provider{
+			{ID: "cline", Name: "Cline", Categories: []string{"coding_assistant", "aggregator"}, Homepage: "https://cline.bot"},
+			{ID: "github", Name: "GitHub", Categories: []string{"coding_assistant"}, Homepage: "https://github.com"},
+		},
+		Endpoints: []catalog.Endpoint{
+			{
+				HostPattern:      "api.cline.bot",
+				MatchType:        "exact",
+				Provider:         "cline",
+				ProviderCategory: "aggregator",
+				EndpointPurpose:  "inference",
+				Confidence:       "unverified",
+			},
+			{
+				HostPattern:      "api.githubcopilot.com",
+				MatchType:        "exact",
+				Provider:         "github",
+				ProviderCategory: "coding_assistant",
+				EndpointPurpose:  "inference",
+				Confidence:       "unverified",
+			},
+		},
+		Harnesses: []catalog.Harness{
+			{
+				ID:            "cline",
+				Vendor:        "cline",
+				Status:        "active",
+				BYOKProviders: []string{"cline"},
+				Modes: []catalog.Mode{
+					{ID: "default", Description: "First-party router", Endpoints: []string{"api.cline.bot"}},
+				},
+			},
+			{
+				ID:     "github-copilot",
+				Vendor: "github",
+				Status: "active",
+				Modes: []catalog.Mode{
+					{ID: "default", Description: "Managed Copilot", Endpoints: []string{"api.githubcopilot.com"}},
+				},
+			},
+			{
+				ID:            "goose",
+				Vendor:        "aaif-goose",
+				Status:        "active",
+				BYOKProviders: []string{"github"},
+			},
+		},
+	}
+
+	files, _, err := Compile(cat)
+	if err != nil {
+		t.Fatalf("Compile failed: %v", err)
+	}
+
+	var epMap map[string][]EndpointHarnessRef
+	if err := json.Unmarshal(files["json/endpoint-to-harnesses.json"], &epMap); err != nil {
+		t.Fatal(err)
+	}
+
+	clineRefs := epMap["api.cline.bot"]
+	if len(clineRefs) != 1 || clineRefs[0].ModeID != "default" || clineRefs[0].AttributionTier != "high" {
+		t.Fatalf("expected single high-tier first-party ref for api.cline.bot, got %+v", clineRefs)
+	}
+
+	copilotRefs := epMap["api.githubcopilot.com"]
+	if len(copilotRefs) != 2 || copilotRefs[0].AttributionTier != "shared_api" {
+		t.Fatalf("expected multi-vendor endpoint api.githubcopilot.com to be shared_api, got %+v", copilotRefs)
+	}
+}
+
+func TestOsqueryProgramFilesX86AndNumericPortSort(t *testing.T) {
+	cat := &catalog.Catalog{
+		Harnesses: []catalog.Harness{
+			{
+				ID:     "sample",
+				Vendor: "sample",
+				Status: "active",
+				ListeningPorts: []catalog.ListeningPort{
+					{Port: 18789, Protocol: "tcp", Description: "Gateway"},
+					{Port: 3284, Protocol: "tcp", Description: "Server"},
+				},
+				Installations: []catalog.Installation{
+					{
+						Surface: "desktop_app",
+						Method:  "msi_exe",
+						OS:      []string{"windows"},
+						Paths:   []string{`%PROGRAMFILES(X86)%\Sample\Sample.exe`},
+					},
+				},
+				Artifacts: []catalog.Artifact{
+					{
+						Type:  "hooks",
+						Scope: "user",
+						Paths: catalog.PathMap{Unix: []string{"~/.sample/hooks.json"}},
+					},
+				},
+			},
+		},
+	}
+
+	files, _, err := Compile(cat)
+	if err != nil {
+		t.Fatalf("Compile failed: %v", err)
+	}
+	pack := string(files["osquery/clairvoy-ai.pack.json"])
+	if !strings.Contains(pack, `path = 'C:\\Program Files (x86)\\Sample\\Sample.exe'`) {
+		t.Fatalf("expected exact Program Files (x86) predicate without LIKE wildcards, got:\n%s", pack)
+	}
+	if !strings.Contains(pack, "WHERE lp.port IN (3284, 18789);") {
+		t.Fatalf("expected numeric port sort (3284, 18789), got:\n%s", pack)
+	}
+	if !strings.Contains(pack, "/Users/%/.sample/hooks.json") {
+		t.Fatalf("expected hooks artifact to be included in osquery pack, got:\n%s", pack)
 	}
 }

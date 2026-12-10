@@ -1,146 +1,211 @@
 {
-  "ai-gateway.kilo.ai": [
+  "^[a-z0-9-]+mcp\\.googleapis\\.com$": [
     {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_kilo",
+      "harness_id": "aider",
+      "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
+    {
+      "harness_id": "antigravity",
+      "mode_id": "default",
+      "relationship": "first_party",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "cline",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "cursor",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "github-copilot",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "goose",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "hermes",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "kilo-code",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "nanoclaw",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "oh-my-pi",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "openclaw",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "opencode",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "pi",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "roo-code",
+      "mode_id": "byok_google",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    }
+  ],
+  "ai-gateway.kilo.ai": [
     {
       "harness_id": "kilo-code",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_kilo",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "aiplatform.googleapis.com": [
     {
       "harness_id": "aider",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "aider",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "antigravity",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "gemini-cli",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "ampcode.com": [
@@ -149,7 +214,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "antigravity.google": [
@@ -158,7 +223,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.ampcode.com": [
@@ -167,7 +232,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.anthropic.com": [
@@ -176,135 +241,121 @@
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-code",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-desktop",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "mode_id": "byok_anthropic",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.cline.bot": [
     {
       "harness_id": "cline",
-      "mode_id": "byok_cline",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "high",
+      "confidence": "unverified"
     }
   ],
   "api.cursor.com": [
@@ -313,7 +364,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.devin.ai": [
@@ -322,7 +373,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.github.com": [
@@ -331,56 +382,56 @@
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_github_copilot",
       "relationship": "byok",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.githubcopilot.com": [
@@ -388,80 +439,66 @@
       "harness_id": "aider",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_github",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_github_copilot",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "api.kilo.ai": [
     {
       "harness_id": "kilo-code",
-      "mode_id": "byok_kilo",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_kilo",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api.openai.com": [
@@ -470,112 +507,98 @@
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "codex",
-      "mode_id": "byok_openai",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "codex",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "mode_id": "byok_openai",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api2.cursor.sh": [
@@ -584,42 +607,42 @@
       "mode_id": "byok_anthropic",
       "relationship": "byok",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_openai",
       "relationship": "byok",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api3.cursor.sh": [
@@ -628,7 +651,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api4.cursor.sh": [
@@ -637,7 +660,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "api5.cursor.sh": [
@@ -646,7 +669,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "app.cline.bot": [
@@ -655,7 +678,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "app.devin.ai": [
@@ -664,7 +687,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "app.kilo.ai": [
@@ -673,7 +696,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "app.kiro.dev": [
@@ -682,7 +705,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "assets.app.kiro.dev": [
@@ -691,7 +714,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "auth.ampcode.com": [
@@ -700,7 +723,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "auth.openai.com": [
@@ -708,15 +731,29 @@
       "harness_id": "chatgpt",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "codex",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "oh-my-pi",
+      "mode_id": "byok_openai",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "pi",
+      "mode_id": "byok_openai",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "auth0.openai.com": [
@@ -725,333 +762,207 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "bedrock-runtime.us-east-1.amazonaws.com": [
     {
       "harness_id": "aider",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "aider",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-code",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cursor",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "github-copilot",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "bedrock-runtime.us-west-2.amazonaws.com": [
     {
       "harness_id": "aider",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "aider",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-code",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cursor",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "github-copilot",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_aws",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_aws",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "platform_managed_bedrock",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "chat.openai.com": [
@@ -1060,7 +971,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "chatgpt.com": [
@@ -1068,15 +979,29 @@
       "harness_id": "chatgpt",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "codex",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "oh-my-pi",
+      "mode_id": "byok_openai",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "pi",
+      "mode_id": "byok_openai",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "claude.ai": [
@@ -1085,14 +1010,14 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-desktop",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "claude.com": [
@@ -1101,7 +1026,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "cloudcode-pa.googleapis.com": [
@@ -1109,113 +1034,106 @@
       "harness_id": "aider",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "antigravity",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "antigravity",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "gemini-cli",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "console.anthropic.com": [
@@ -1224,7 +1142,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "copilot-proxy.githubusercontent.com": [
@@ -1232,50 +1150,50 @@
       "harness_id": "aider",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "cursor-cdn.com": [
@@ -1284,7 +1202,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "cursor.com": [
@@ -1293,7 +1211,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "cursor.sh": [
@@ -1302,7 +1220,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "cursorapi.com": [
@@ -1311,7 +1229,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "cursorvm.com": [
@@ -1320,7 +1238,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "daily-cloudcode-pa.googleapis.com": [
@@ -1328,106 +1246,99 @@
       "harness_id": "aider",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "antigravity",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "antigravity",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "data.cline.bot": [
@@ -1436,7 +1347,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "desktop.chat.openai.com": [
@@ -1445,7 +1356,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "downloads.cursor.com": [
@@ -1454,7 +1365,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "eu.openrouter.ai": [
@@ -1463,84 +1374,84 @@
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "europe-west1-aiplatform.googleapis.com": [
@@ -1549,105 +1460,84 @@
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-code",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "generativelanguage.googleapis.com": [
@@ -1656,119 +1546,105 @@
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "antigravity",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "antigravity",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "gemini-cli",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "github.com": [
@@ -1777,7 +1653,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "githubcopilot.com": [
@@ -1785,50 +1661,50 @@
       "harness_id": "aider",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_github",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "inference-api.nousresearch.com": [
@@ -1837,7 +1713,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "kiro.aws.dev": [
@@ -1846,7 +1722,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "kiro.dev": [
@@ -1855,7 +1731,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "management.us-east-1.kiro.dev": [
@@ -1864,114 +1740,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    }
-  ],
-  "mcp.googleapis.com": [
-    {
-      "harness_id": "aider",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "antigravity",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "antigravity",
-      "mode_id": "default",
-      "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cursor",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "github-copilot",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "goose",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "hermes",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "openclaw",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "oaistatic.com": [
@@ -1980,7 +1749,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "oaistatsig.com": [
@@ -1989,14 +1758,14 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "codex",
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "oaiusercontent.com": [
@@ -2005,7 +1774,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "onamp.dev": [
@@ -2014,142 +1783,86 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "openai.azure.com": [
     {
       "harness_id": "aider",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "aider",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "github-copilot",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "opencode.ai": [
@@ -2157,15 +1870,15 @@
       "harness_id": "openclaw",
       "mode_id": "byok_opencode",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "openrouter.ai": [
@@ -2174,98 +1887,84 @@
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "hermes",
-      "mode_id": "byok_openrouter",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "mode_id": "byok_openrouter",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_openrouter",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "platform.claude.com": [
@@ -2274,7 +1973,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "portal.nousresearch.com": [
@@ -2283,7 +1982,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "prod.download.desktop.kiro.dev": [
@@ -2292,7 +1991,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "prod.us-east-1.auth.desktop.kiro.dev": [
@@ -2301,7 +2000,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "repo42.cursor.sh": [
@@ -2310,7 +2009,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "runtime.us-east-1.kiro.dev": [
@@ -2319,7 +2018,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "services.ai.azure.com": [
@@ -2328,133 +2027,84 @@
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-code",
       "mode_id": "platform_managed_foundry",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "github-copilot",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_azure",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_azure",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "platform_managed_azure",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "sso.claude.com": [
@@ -2463,7 +2113,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "static.ampcode.com": [
@@ -2472,7 +2122,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "shared_cdn",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "telemetry.us-east-1.kiro.dev": [
@@ -2481,7 +2131,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "tunnel.ampcode.com": [
@@ -2490,7 +2140,7 @@
       "mode_id": "default",
       "relationship": "first_party",
       "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "us-central1-aiplatform.googleapis.com": [
@@ -2499,212 +2149,249 @@
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     }
   ],
   "us-east5-aiplatform.googleapis.com": [
     {
       "harness_id": "aider",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "aider",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "claude-code",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "cline",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "kilo-code",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_gcp",
       "relationship": "byok",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "opencode",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "pi",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "roo-code",
-      "mode_id": "byok_gcp",
-      "relationship": "byok",
-      "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "platform_managed_vertex",
       "relationship": "platform_managed",
       "attribution_tier": "shared_api",
-      "confidence": "verified_vendor_docs"
+      "confidence": "unverified"
+    }
+  ],
+  "us.openrouter.ai": [
+    {
+      "harness_id": "aider",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "cline",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "github-copilot",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "goose",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "hermes",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "kilo-code",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "nanoclaw",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "oh-my-pi",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "openclaw",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "opencode",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "pi",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
+    },
+    {
+      "harness_id": "roo-code",
+      "mode_id": "byok_openrouter",
+      "relationship": "byok",
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ],
   "workspacemcp.googleapis.com": [
@@ -2712,106 +2399,99 @@
       "harness_id": "aider",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
-    },
-    {
-      "harness_id": "antigravity",
-      "mode_id": "byok_google",
-      "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "antigravity",
       "mode_id": "default",
       "relationship": "first_party",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "cline",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "cursor",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "github-copilot",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "goose",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "hermes",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "kilo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "nanoclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "oh-my-pi",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "openclaw",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "opencode",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "pi",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     },
     {
       "harness_id": "roo-code",
       "mode_id": "byok_google",
       "relationship": "byok",
-      "attribution_tier": "high",
-      "confidence": "verified_vendor_docs"
+      "attribution_tier": "shared_api",
+      "confidence": "unverified"
     }
   ]
 }

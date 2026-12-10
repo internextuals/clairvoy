@@ -14,17 +14,6 @@
       "cli",
       "web"
     ],
-    "supports_conventions": [
-      "agents-md"
-    ],
-    "listening_ports": [
-      {
-        "port": 8501,
-        "protocol": "tcp",
-        "bind_scope": "loopback",
-        "description": "Streamlit web UI port when launched with aider --gui or aider --browser."
-      }
-    ],
     "installations": [
       {
         "surface": "cli",
@@ -42,7 +31,7 @@
           "python",
           "python3"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official one-liner install script uses uv under the hood to install aider-chat into an isolated Python 3.12 environment."
       },
       {
@@ -59,7 +48,7 @@
           "aider.exe",
           "python.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official PowerShell install script uses uv under the hood to install aider-chat into an isolated Python 3.12 environment."
       },
       {
@@ -76,7 +65,7 @@
           "python",
           "python3"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Covers uv tool install, pipx install, pip install, and aider-install."
       },
       {
@@ -90,7 +79,7 @@
         "process_names": [
           "aider"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official docs caution that system package managers like Homebrew may lag or have dependency mismatches compared to uv."
       }
     ],
@@ -111,7 +100,7 @@
             "%USERPROFILE%\\.aider.model.metadata.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -125,7 +114,7 @@
             "<workspace>/.aiderignore"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "credentials",
@@ -139,7 +128,7 @@
             "%USERPROFILE%\\.aider\\oauth-keys.env"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Stores OAuth/OpenRouter keys obtained via Aider's OAuth flow; API keys may also be supplied via generic ~/.env or <workspace>/.env."
       },
       {
@@ -151,7 +140,7 @@
             "<workspace>/CONVENTIONS.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Loaded as read-only context via --read CONVENTIONS.md or read: in .aider.conf.yml (also supports AGENTS.md when configured via read:)."
       },
       {
@@ -166,23 +155,34 @@
             "%USERPROFILE%\\.aider\\caches"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Stores local model metadata, LiteLLM pricing caches, and version-check state."
       },
       {
         "type": "transcripts_state",
         "scope": "workspace",
-        "format": "markdown",
         "paths": {
           "all": [
             "<workspace>/.aider.chat.history.md",
             "<workspace>/.aider.input.history",
-            "<workspace>/.aider.llm.history",
-            "<workspace>/.aider.tags.cache.v4"
+            "<workspace>/.aider.llm.history"
           ]
         },
-        "confidence": "verified_vendor_docs",
-        "notes": "Chat transcript, prompt input history, optional raw LLM exchange log (.aider.llm.history), and repo-map tag cache directory."
+        "confidence": "unverified",
+        "notes": "Chat transcript (.md), prompt input history, and optional opt-in raw LLM exchange log (.aider.llm.history)."
+      },
+      {
+        "type": "transcripts_state",
+        "scope": "workspace",
+        "format": "directory",
+        "paths": {
+          "all": [
+            "<workspace>/.aider.tags.cache.v4",
+            "<workspace>/.aider.tags.cache.v3"
+          ]
+        },
+        "confidence": "unverified",
+        "notes": "SQLite-backed diskcache directories for repo-map tag caches."
       }
     ],
     "modes": [
@@ -192,7 +192,7 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -200,7 +200,7 @@
         "endpoints": [
           "api.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -208,7 +208,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -216,7 +216,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -225,7 +225,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -234,7 +234,7 @@
           "aiplatform.googleapis.com",
           "us-east5-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -242,7 +242,7 @@
         "endpoints": [
           "openai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_github",
@@ -250,7 +250,7 @@
         "endpoints": [
           "api.githubcopilot.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -276,8 +276,7 @@
       "https://aider.chat/docs/llms/github.html",
       "https://github.com/Aider-AI/aider"
     ],
-    "last_verified": "2026-12-08",
-    "notes": "Git-native AI pair-programming CLI (and optional Streamlit --gui/--browser) supporting\nBYOK cloud providers via LiteLLM, OpenRouter, Bedrock, Vertex AI, Azure OpenAI, GitHub Copilot,\nand local Ollama/OpenAI-compatible servers. Optional anonymous telemetry uses PostHog (disable via --analytics-disable).\nAlso reads API keys from generic ~/.env and <workspace>/.env files when present.\n"
+    "notes": "Git-native AI pair-programming CLI (and optional Streamlit --gui/--browser web UI on loopback port 8501) supporting\nBYOK cloud providers via LiteLLM, OpenRouter, Bedrock, Vertex AI, Azure OpenAI, GitHub Copilot,\nand local Ollama/OpenAI-compatible servers. Optional anonymous telemetry uses PostHog (disable via --analytics-disable).\nAlso reads API keys from generic ~/.env and <workspace>/.env files when present.\n"
   },
   {
     "id": "amp",
@@ -313,7 +312,7 @@
           "amp",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Current npm package (`npm install -g @ampcode/cli`; formerly `@sourcegraph/amp`)."
       },
       {
@@ -327,7 +326,7 @@
         "process_names": [
           "amp"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Shell installer script (`curl -fsSL https://ampcode.com/install.sh | bash`)."
       },
       {
@@ -340,7 +339,7 @@
         "process_names": [
           "amp"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew tap formula (`brew install ampcode/tap/ampcode`; beta cask `ampcode/tap/amp@beta`)."
       },
       {
@@ -353,7 +352,7 @@
         "process_names": [
           "Amp"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Native macOS desktop application installer."
       },
       {
@@ -363,7 +362,7 @@
           "windows"
         ],
         "url": "https://ampcode.com/install",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Native Windows desktop executable installer (x64 and ARM64)."
       },
       {
@@ -377,7 +376,7 @@
         "process_names": [
           "amp-desktop"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official Linux desktop package (`apt`/`dnf` via static.ampcode.com; AUR `amp-desktop-bin` on Arch)."
       },
       {
@@ -389,7 +388,7 @@
           "windows"
         ],
         "package_id": "sourcegraph.amp",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official Sourcegraph Amp extension on the VS Code Marketplace."
       },
       {
@@ -399,7 +398,7 @@
           "web"
         ],
         "url": "https://ampcode.com",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Amp web console for threads, workspaces, and model routing."
       }
     ],
@@ -418,7 +417,7 @@
             "%USERPROFILE%\\.config\\amp\\settings.jsonc"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global Amp CLI and extension settings (overridable via `--settings-file` or `AMP_SETTINGS_FILE`)."
       },
       {
@@ -431,7 +430,7 @@
             "<workspace>/.amp/settings.jsonc"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-level settings searched upward to repository root; security-sensitive keys (`amp.url`, `amp.proxy`, `amp.mcpPermissions`, `amp.mcpTrustedServers`, `amp.dangerouslyAllowAll`) are ignored in workspace scope."
       },
       {
@@ -449,7 +448,7 @@
             "%PROGRAMDATA%\\ampcode\\managed-settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise MDM-enforced settings and policy controls (`amp.mcpServers`, `amp.mcpPermissions`, `amp.permissions`)."
       },
       {
@@ -464,7 +463,7 @@
             "%USERPROFILE%\\.config\\amp\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP servers configured under the `amp.mcpServers` key in settings.json."
       },
       {
@@ -476,7 +475,7 @@
             "<workspace>/.amp/settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace MCP servers under `amp.mcpServers` (skills can also bundle per-skill `mcp.json` files)."
       },
       {
@@ -499,7 +498,7 @@
             "%USERPROFILE%\\.claude\\plugins\\cache"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-scoped Agent Skills directories in precedence order, including Claude Code compatibility paths (disableable via `amp.skills.disableClaudeCodeSkills` and `amp.skills.disableGlobalAgentsSkills`)."
       },
       {
@@ -513,7 +512,7 @@
             "<workspace>/.claude/skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace-scoped Agent Skills directories searched in project and parent directories."
       },
       {
@@ -528,7 +527,7 @@
             "%USERPROFILE%\\.config\\amp\\plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-scoped TypeScript/JavaScript plugins (`@ampcode/plugin`) registering custom tools, commands, and hooks."
       },
       {
@@ -540,7 +539,7 @@
             "<workspace>/.amp/plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-scoped plugins directory (`.ts`/`.js` files or `<plugin-name>/index.ts`; highest plugin precedence)."
       },
       {
@@ -555,7 +554,7 @@
             "%USERPROFILE%\\.config\\AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -569,7 +568,7 @@
             "<workspace>/.claude/rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Primary `AGENTS.md` standard with automatic fallback to `AGENT.md`, `CLAUDE.md`, and `.claude/rules/` when `AGENTS.md` is absent."
       },
       {
@@ -581,10 +580,10 @@
             "~/.local/share/amp/secrets.json"
           ],
           "windows": [
-            "%LOCALAPPDATA%\\amp\\secrets.json"
+            "%USERPROFILE%\\.local\\share\\amp\\secrets.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Local authentication token storage (`amp login`; CI/headless also supports `AMP_API_KEY`)."
       }
     ],
@@ -600,7 +599,7 @@
           "tunnel.ampcode.com",
           "onamp.dev"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "supports_custom_openai_base_url": true,
@@ -612,7 +611,6 @@
       "https://www.npmjs.com/package/@ampcode/cli",
       "https://marketplace.visualstudio.com/items?itemName=sourcegraph.amp"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Sourcegraph's agentic coding harness across CLI, desktop app, VS Code extension, and web thread console.\nSyncs threads to ampcode.com; supports AGENTS.md (with CLAUDE.md fallback), Agent Skills, @ampcode/plugin extensions, and server-side Custom URL model routing.\n"
   },
   {
@@ -629,6 +627,7 @@
     "surfaces": [
       "desktop_app",
       "ide",
+      "ide_extension",
       "cli"
     ],
     "related_harnesses": [
@@ -654,7 +653,7 @@
         "process_names": [
           "Antigravity"
         ],
-        "confidence": "verified_observed",
+        "confidence": "unverified",
         "notes": "Antigravity IDE and Antigravity 2.0 desktop application on macOS."
       },
       {
@@ -667,7 +666,7 @@
         "process_names": [
           "Antigravity"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -682,7 +681,7 @@
         "process_names": [
           "Antigravity.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -694,7 +693,7 @@
         "process_names": [
           "Antigravity.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -704,13 +703,25 @@
         ],
         "paths": [
           "/usr/bin/antigravity",
-          "~/.local/share/antigravity"
+          "/usr/share/antigravity"
         ],
         "url": "https://antigravity.google/download",
         "process_names": [
           "antigravity"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
+      },
+      {
+        "surface": "ide_extension",
+        "method": "vscode_extension",
+        "os": [
+          "macos",
+          "linux",
+          "windows"
+        ],
+        "package_id": "Google.google-antigravity",
+        "confidence": "unverified",
+        "notes": "Official Google Antigravity extension on the VS Code Marketplace."
       },
       {
         "surface": "cli",
@@ -727,7 +738,7 @@
         "process_names": [
           "agy"
         ],
-        "confidence": "verified_observed",
+        "confidence": "unverified",
         "notes": "Go-based Antigravity CLI (`agy`), the official May–June 2026 successor to Gemini CLI."
       },
       {
@@ -740,7 +751,7 @@
         "process_names": [
           "agy"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -756,7 +767,7 @@
         "process_names": [
           "agy"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -765,14 +776,14 @@
           "windows"
         ],
         "paths": [
-          "%LOCALAPPDATA%\\Programs\\Antigravity\\bin\\agy.exe",
-          "%USERPROFILE%\\.local\\bin\\agy.exe"
+          "%LOCALAPPDATA%\\agy\\bin\\agy.exe",
+          "%LOCALAPPDATA%\\Programs\\Antigravity\\bin\\agy.exe"
         ],
         "url": "https://antigravity.google/cli/install.ps1",
         "process_names": [
           "agy.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "artifacts": [
@@ -790,7 +801,7 @@
             "%USERPROFILE%\\.gemini\\config\\config.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "managed_policy",
@@ -807,7 +818,7 @@
             "%PROGRAMDATA%\\Antigravity\\admin_settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise MDM-enforced settings (enterprise gateway URL, model allowlists, and compliance policies)."
       },
       {
@@ -824,7 +835,7 @@
             "%USERPROFILE%\\.gemini\\antigravity\\mcp_config.json"
           ]
         },
-        "confidence": "verified_observed"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -832,10 +843,11 @@
         "format": "json",
         "paths": {
           "all": [
-            "<workspace>/.agents/mcp_config.json"
+            "<workspace>/.agents/plugins/*/mcp_config.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified",
+        "notes": "Workspace MCP servers packaged inside workspace plugins."
       },
       {
         "type": "skills",
@@ -851,12 +863,11 @@
             "%USERPROFILE%\\.gemini\\antigravity\\skills"
           ]
         },
-        "confidence": "verified_observed"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
         "scope": "workspace",
-        "format": "directory",
         "paths": {
           "all": [
             "<workspace>/.agents/skills",
@@ -864,7 +875,7 @@
             "<workspace>/.agents/skills.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -878,19 +889,18 @@
             "%USERPROFILE%\\.gemini\\config\\plugins"
           ]
         },
-        "confidence": "verified_observed"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
         "scope": "workspace",
-        "format": "directory",
         "paths": {
           "all": [
             "<workspace>/.agents/plugins",
             "<workspace>/.agents/plugins.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -906,12 +916,11 @@
             "%USERPROFILE%\\.gemini\\GEMINI.md"
           ]
         },
-        "confidence": "verified_observed"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
         "scope": "workspace",
-        "format": "markdown",
         "paths": {
           "all": [
             "<workspace>/GEMINI.md",
@@ -920,7 +929,7 @@
             "<workspace>/.agents/rules.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -934,7 +943,7 @@
             "%USERPROFILE%\\.gemini\\config\\hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -945,7 +954,20 @@
             "<workspace>/.agents/hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
+      },
+      {
+        "type": "credentials",
+        "scope": "user",
+        "format": "keychain",
+        "paths": {
+          "macos": [
+            "keychain:gemini",
+            "keychain:Antigravity Safe Storage"
+          ]
+        },
+        "confidence": "unverified",
+        "notes": "OAuth credentials stored in the OS credential keyring by agy and Antigravity Desktop/IDE."
       },
       {
         "type": "transcripts_state",
@@ -963,7 +985,7 @@
             "%USERPROFILE%\\.gemini\\antigravity-ide"
           ]
         },
-        "confidence": "verified_observed"
+        "confidence": "unverified"
       }
     ],
     "modes": [
@@ -975,10 +997,10 @@
           "cloudcode-pa.googleapis.com",
           "daily-cloudcode-pa.googleapis.com",
           "antigravity.google",
-          "mcp.googleapis.com",
+          "^[a-z0-9-]+mcp\\.googleapis\\.com$",
           "workspacemcp.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Uses cloudcode-pa.googleapis.com (and daily-cloudcode-pa.googleapis.com in daily/staging builds) for Cloud Code Assist, generativelanguage.googleapis.com for Gemini API, antigravity.google for updates/installers, and mcp/workspacemcp.googleapis.com for Google Workspace MCP."
       },
       {
@@ -987,7 +1009,7 @@
         "endpoints": [
           "aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -999,15 +1021,14 @@
       "https://antigravity.google",
       "https://antigravity.google/download",
       "https://antigravity.google/docs/getting-started",
-      "https://antigravity.google/docs/cli",
-      "https://antigravity.google/docs/settings",
+      "https://antigravity.google/docs/cli/reference",
+      "https://antigravity.google/docs/features",
       "https://antigravity.google/docs/mcp",
       "https://antigravity.google/docs/hooks",
       "https://antigravity.google/docs/plugins",
       "https://antigravity.google/docs/rules",
       "https://antigravity.google/docs/skills"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Google's agentic development platform across Antigravity 2.0 desktop app,\nAntigravity IDE, and the Go-based Antigravity CLI (`agy`), which replaced\nthe legacy Node.js Gemini CLI in May–June 2026.\n"
   },
   {
@@ -1035,7 +1056,7 @@
           "web"
         ],
         "url": "https://chatgpt.com",
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -1047,12 +1068,30 @@
           "/Applications/ChatGPT.app",
           "~/Applications/ChatGPT.app"
         ],
-        "bundle_id": "com.openai.chat",
+        "bundle_id": "com.openai.codex",
         "url": "https://chatgpt.com/download",
         "process_names": [
           "ChatGPT"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified",
+        "notes": "Unified ChatGPT/Work/Codex desktop app (uses CFBundleIdentifier com.openai.codex since July 2026)."
+      },
+      {
+        "surface": "desktop_app",
+        "method": "dmg_pkg",
+        "os": [
+          "macos"
+        ],
+        "paths": [
+          "/Applications/ChatGPT Classic.app",
+          "/Applications/ChatGPT.app"
+        ],
+        "bundle_id": "com.openai.chat",
+        "process_names": [
+          "ChatGPT"
+        ],
+        "confidence": "unverified",
+        "notes": "Legacy ChatGPT Classic macOS app (bundle ID com.openai.chat)."
       },
       {
         "surface": "desktop_app",
@@ -1063,10 +1102,11 @@
         "package_id": "9PLM9XGG6VKS",
         "url": "https://apps.microsoft.com/detail/9plm9xgg6vks",
         "process_names": [
-          "ChatGPT.exe"
+          "ChatGPT.exe",
+          "Codex.exe"
         ],
-        "confidence": "verified_vendor_docs",
-        "notes": "Microsoft Store package (OpenAI.ChatGPT-Desktop_*); also installable via winget install --id 9PLM9XGG6VKS -s msstore or Microsoft Intune."
+        "confidence": "unverified",
+        "notes": "Unified ChatGPT/Work/Codex Microsoft Store MSIX package (OpenAI.Codex_*); legacy ChatGPT Classic used Store ID 9NT1R1C2HH7J (OpenAI.ChatGPT-Desktop_*)."
       }
     ],
     "artifacts": [
@@ -1082,7 +1122,7 @@
             "registry:HKCU\\SOFTWARE\\Policies\\OpenAI\\Codex"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise MDM/GPO policies for the unified ChatGPT desktop app's built-in Chromium browser (preference domain com.openai.codex on macOS; SOFTWARE\\Policies\\OpenAI\\Codex registry path on Windows)."
       },
       {
@@ -1091,14 +1131,16 @@
         "format": "directory",
         "paths": {
           "macos": [
+            "~/Library/Application Support/com.openai.codex",
             "~/Library/Application Support/com.openai.chat"
           ],
           "windows": [
+            "%LOCALAPPDATA%\\Packages\\OpenAI.Codex_*",
             "%LOCALAPPDATA%\\Packages\\OpenAI.ChatGPT-Desktop_*"
           ]
         },
-        "confidence": "community_reported",
-        "notes": "Local app support, caches, and MSIX package state; core conversation history is cloud-synced."
+        "confidence": "unverified",
+        "notes": "Local app support, caches, and MSIX package state (unified OpenAI.Codex_* and legacy OpenAI.ChatGPT-Desktop_*); core conversation history is cloud-synced."
       }
     ],
     "modes": [
@@ -1115,7 +1157,7 @@
           "oaiusercontent.com",
           "oaistatsig.com"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Uses WebSockets over TCP/443 to chatgpt.com and UDP/3478 for ChatGPT Voice."
       }
     ],
@@ -1128,7 +1170,6 @@
       "https://help.openai.com/en/articles/9471840-data-retention-in-the-chatgpt-macos-app",
       "https://apps.microsoft.com/detail/9plm9xgg6vks"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Web and desktop ChatGPT surfaces share equivalent network endpoints. Unified desktop app combines Chat, Work, and Codex."
   },
   {
@@ -1144,7 +1185,6 @@
     ],
     "surfaces": [
       "cli",
-      "desktop_app",
       "ide_extension",
       "web"
     ],
@@ -1153,7 +1193,6 @@
     ],
     "supports_conventions": [
       "mcp-workspace-json",
-      "agent-skills",
       "agents-md"
     ],
     "installations": [
@@ -1172,7 +1211,7 @@
         "process_names": [
           "claude"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Recommended native binary installer on macOS and Linux."
       },
       {
@@ -1183,13 +1222,13 @@
         ],
         "paths": [
           "%USERPROFILE%\\.local\\bin\\claude.exe",
-          "%LOCALAPPDATA%\\Claude\\claude.exe"
+          "%USERPROFILE%\\.local\\share\\claude\\versions\\*"
         ],
         "url": "https://claude.ai/install.ps1",
         "process_names": [
           "claude.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Recommended native binary installer on Windows (PowerShell/CMD)."
       },
       {
@@ -1203,7 +1242,7 @@
         "process_names": [
           "claude"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -1215,7 +1254,7 @@
         "process_names": [
           "claude.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -1230,7 +1269,7 @@
           "claude",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Deprecated in favor of the native installer; still supported for Node.js 18+ environments."
       },
       {
@@ -1242,7 +1281,7 @@
           "windows"
         ],
         "package_id": "anthropic.claude-code",
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide_extension",
@@ -1253,7 +1292,7 @@
           "windows"
         ],
         "package_id": "com.anthropic.code.plugin",
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "web",
@@ -1262,7 +1301,7 @@
           "web"
         ],
         "url": "https://claude.ai/code",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Cloud-hosted Claude Code sessions on claude.ai/code."
       }
     ],
@@ -1281,7 +1320,7 @@
             "%USERPROFILE%\\.claude.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -1293,12 +1332,11 @@
             "<workspace>/.claude/settings.local.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "managed_policy",
         "scope": "system",
-        "format": "json",
         "paths": {
           "macos": [
             "/Library/Application Support/ClaudeCode/managed-settings.json",
@@ -1317,7 +1355,7 @@
             "registry:HKLM\\SOFTWARE\\Policies\\ClaudeCode"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise MDM-enforced settings, drop-in policy fragments (managed-settings.d/), Windows registry policies, and managed MCP allowlists/denylists."
       },
       {
@@ -1332,7 +1370,7 @@
             "%USERPROFILE%\\.claude.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -1348,7 +1386,7 @@
             "%USERPROFILE%\\.claude\\commands"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -1360,7 +1398,7 @@
             "<workspace>/.claude/commands"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -1376,7 +1414,7 @@
             "%USERPROFILE%\\.claude\\agents"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -1387,7 +1425,7 @@
             "<workspace>/.claude/agents"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -1403,7 +1441,7 @@
             "%USERPROFILE%\\.claude\\rules"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -1417,7 +1455,7 @@
             "<workspace>/.claude/rules"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -1431,7 +1469,7 @@
             "%USERPROFILE%\\.claude\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-level PreToolUse/PostToolUse/SessionStart hooks under the 'hooks' key in settings.json."
       },
       {
@@ -1444,7 +1482,7 @@
             "<workspace>/.claude/settings.local.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace PreToolUse/PostToolUse/SessionStart shell and HTTP hooks under the 'hooks' key in settings.json."
       },
       {
@@ -1463,7 +1501,7 @@
             "%USERPROFILE%\\.claude\\.credentials.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "macOS uses Keychain ('Claude Code-credentials') with fallback to ~/.claude/.credentials.json when keychain is locked."
       },
       {
@@ -1480,7 +1518,7 @@
             "%USERPROFILE%\\.claude\\history.jsonl"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "modes": [
@@ -1495,7 +1533,7 @@
           "platform.claude.com",
           "sso.claude.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -1504,7 +1542,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Region-specific. Real deployments hit whichever region the AWS profile is configured for."
       },
       {
@@ -1514,7 +1552,7 @@
           "us-east5-aiplatform.googleapis.com",
           "europe-west1-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Region-specific. Real deployments hit the configured Vertex region."
       },
       {
@@ -1523,7 +1561,7 @@
         "endpoints": [
           "services.ai.azure.com"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Resource-specific (<ANTHROPIC_FOUNDRY_RESOURCE>.services.ai.azure.com)."
       }
     ],
@@ -1539,7 +1577,6 @@
       "https://code.claude.com/docs/en/network-config",
       "https://github.com/anthropics/claude-code"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Anthropic's agentic coding harness across CLI, IDE extensions, and desktop (Code tab in Claude Desktop) / web surfaces.\nSupports direct Anthropic API, AWS Bedrock, Google Vertex AI, Microsoft Foundry, and custom/local Anthropic-compatible endpoints via ANTHROPIC_BASE_URL.\n"
   },
   {
@@ -1574,7 +1611,7 @@
           "Claude",
           "claude"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official .dmg (drag-and-drop) and enterprise .pkg (MDM) installers."
       },
       {
@@ -1591,7 +1628,7 @@
           "Claude",
           "claude"
         ],
-        "confidence": "community_reported",
+        "confidence": "unverified",
         "notes": "Homebrew cask (`brew install --cask claude`)."
       },
       {
@@ -1607,7 +1644,7 @@
           "claude.exe",
           "Claude.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Standard Windows .exe installer and enterprise MSIX package (Claude.msix)."
       },
       {
@@ -1621,7 +1658,7 @@
           "claude.exe",
           "Claude.exe"
         ],
-        "confidence": "community_reported",
+        "confidence": "unverified",
         "notes": "Windows Package Manager (`winget install Anthropic.Claude`)."
       },
       {
@@ -1638,7 +1675,7 @@
           "claude-desktop",
           "claude"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official Linux beta via Anthropic APT repository (downloads.claude.ai) and .deb packages for Ubuntu 22.04+ and Debian 12+ (x64/arm64)."
       }
     ],
@@ -1659,7 +1696,7 @@
             "%LOCALAPPDATA%\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\claude_desktop_config.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Standard user MCP server config; Windows Microsoft Store / MSIX installs read from the virtualized LocalCache path."
       },
       {
@@ -1674,7 +1711,7 @@
             "registry:HKCU\\SOFTWARE\\Policies\\Claude"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise MDM/GPO policies for auto-updates, desktop extensions allowlists, local dev MCP, and embedded Claude Code."
       },
       {
@@ -1695,7 +1732,7 @@
             "%APPDATA%\\Claude\\Claude Extensions Settings"
           ]
         },
-        "confidence": "community_reported",
+        "confidence": "unverified",
         "notes": "Local Desktop Extensions (.mcpb, formerly .dxt) installation and per-extension settings directories."
       },
       {
@@ -1714,7 +1751,7 @@
             "%APPDATA%\\Claude\\logs"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Application logs and local Electron state directories."
       }
     ],
@@ -1726,16 +1763,15 @@
           "claude.ai",
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "sources": [
       "https://claude.ai/download",
       "https://support.claude.com",
-      "https://support.anthropic.com/en/articles/10065433-installing-claude-for-desktop",
-      "https://modelcontextprotocol.io/quickstart/user"
+      "https://support.claude.com/en/articles/10065433-install-claude-desktop",
+      "https://modelcontextprotocol.io/docs/develop/connect-local-servers"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Native macOS, Windows, and Linux (beta) desktop app for Claude.ai with local MCP server support, .mcpb Desktop Extensions, and embedded Claude Code / Cowork workspaces."
   },
   {
@@ -1772,7 +1808,7 @@
           "windows"
         ],
         "package_id": "saoudrizwan.claude-dev",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official VS Code Marketplace extension (also compatible with Cursor, Windsurf, VSCodium)."
       },
       {
@@ -1783,9 +1819,9 @@
           "linux",
           "windows"
         ],
-        "package_id": "28247",
-        "confidence": "verified_vendor_docs",
-        "notes": "Official JetBrains Marketplace plugin (28247-cline) for IntelliJ IDEA, PyCharm, WebStorm, GoLand, etc."
+        "package_id": "bot.cline",
+        "confidence": "unverified",
+        "notes": "Official JetBrains Marketplace plugin (28247-cline, plugin ID bot.cline) for IntelliJ IDEA, PyCharm, WebStorm, GoLand, etc."
       },
       {
         "surface": "cli",
@@ -1800,7 +1836,7 @@
           "cline",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official Cline CLI installed via `npm install -g cline`."
       },
       {
@@ -1815,7 +1851,7 @@
           "cline",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew formula (`brew install cline`); marked deprecated in homebrew-core in favor of npm."
       },
       {
@@ -1832,7 +1868,7 @@
         "process_names": [
           "Cline"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Native Cline Desktop app for macOS (.dmg); beta and nightly channels use bundle IDs bot.cline.app.beta and bot.cline.app.nightly."
       },
       {
@@ -1849,7 +1885,7 @@
         "process_names": [
           "Cline"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew Cask for Cline Desktop (`brew install --cask cline-app`)."
       },
       {
@@ -1858,12 +1894,16 @@
         "os": [
           "windows"
         ],
+        "paths": [
+          "%LOCALAPPDATA%\\Cline\\cline-app.exe"
+        ],
         "url": "https://cline.bot/desktop",
         "process_names": [
-          "Cline.exe"
+          "cline-app.exe",
+          "code-sidecar.exe"
         ],
-        "confidence": "verified_vendor_docs",
-        "notes": "Native Cline Desktop Windows installer (.exe, beta)."
+        "confidence": "unverified",
+        "notes": "Native Tauri-based Cline Desktop Windows installer (.exe)."
       },
       {
         "surface": "desktop_app",
@@ -1873,9 +1913,9 @@
         ],
         "url": "https://cline.bot/desktop",
         "process_names": [
-          "cline"
+          "cline-app"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Native Cline Desktop .deb and .rpm packages for Linux."
       }
     ],
@@ -1892,7 +1932,7 @@
             "%USERPROFILE%\\.cline\\data\\settings\\global-settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global Cline CLI and cross-client settings."
       },
       {
@@ -1913,7 +1953,7 @@
             "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP server definitions (CLI/shared path overridable via CLINE_MCP_SETTINGS_PATH; VS Code uses globalStorage)."
       },
       {
@@ -1928,7 +1968,7 @@
             "%USERPROFILE%\\.cline\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -1939,12 +1979,11 @@
             "<workspace>/.cline/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
         "scope": "user",
-        "format": "directory",
         "paths": {
           "unix": [
             "~/.cline/rules",
@@ -1957,19 +1996,18 @@
             "%USERPROFILE%\\.agents\\AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
         "scope": "workspace",
-        "format": "markdown",
         "paths": {
           "all": [
             "<workspace>/.clinerules",
             "<workspace>/.cline/rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Can be a single .clinerules file or a .clinerules/ or .cline/rules/ directory."
       },
       {
@@ -1986,7 +2024,7 @@
             "%USERPROFILE%\\Documents\\Cline\\Rules\\Hooks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Executable PreToolUse, PostToolUse, UserPromptSubmit, and TaskStart hook scripts."
       },
       {
@@ -1999,7 +2037,7 @@
             "<workspace>/.cline/hooks"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "credentials",
@@ -2013,7 +2051,7 @@
             "%USERPROFILE%\\.cline\\data\\settings\\providers.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "CLI provider API keys and auth tokens; VS Code extension stores API keys in VS Code SecretStorage."
       },
       {
@@ -2034,7 +2072,7 @@
             "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\tasks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Task conversation histories, checkpoints, and agent state."
       }
     ],
@@ -2047,7 +2085,7 @@
           "app.cline.bot",
           "data.cline.bot"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_anthropic",
@@ -2055,7 +2093,7 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -2063,7 +2101,7 @@
         "endpoints": [
           "api.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -2071,7 +2109,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -2079,7 +2117,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -2088,7 +2126,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -2097,7 +2135,7 @@
           "us-east5-aiplatform.googleapis.com",
           "europe-west1-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -2106,7 +2144,7 @@
           "openai.azure.com",
           "services.ai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -2132,7 +2170,6 @@
       "https://formulae.brew.sh/cask/cline-app",
       "https://formulae.brew.sh/formula/cline"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Open-source autonomous coding agent across VS Code (and Open VSX editors), JetBrains IDEs, Cline Desktop, and CLI.\nSupports Plan/Act modes, MCP servers, workflow hooks, .clinerules, AGENTS.md, Agent Skills, remote enterprise configuration via app.cline.bot, and BYOK or first-party Cline API routing.\n"
   },
   {
@@ -2159,14 +2196,6 @@
       "agents-md",
       "agent-skills"
     ],
-    "listening_ports": [
-      {
-        "port": 1455,
-        "protocol": "tcp",
-        "bind_scope": "loopback",
-        "description": "Local OAuth authorization callback server used by codex login."
-      }
-    ],
     "installations": [
       {
         "surface": "cli",
@@ -2181,7 +2210,7 @@
           "codex",
           "node"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -2194,7 +2223,7 @@
         "process_names": [
           "codex"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Installed via brew install --cask codex."
       },
       {
@@ -2207,7 +2236,7 @@
         "process_names": [
           "codex.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -2220,7 +2249,7 @@
         "process_names": [
           "codex"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -2232,7 +2261,7 @@
         "process_names": [
           "codex.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -2241,14 +2270,18 @@
           "macos"
         ],
         "paths": [
+          "/Applications/ChatGPT.app",
+          "~/Applications/ChatGPT.app",
           "/Applications/Codex.app",
           "~/Applications/Codex.app"
         ],
         "bundle_id": "com.openai.codex",
         "process_names": [
+          "ChatGPT",
           "Codex"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified",
+        "notes": "Standalone Codex.app merged into the unified ChatGPT.app shell in July 2026 while keeping bundle ID com.openai.codex."
       },
       {
         "surface": "desktop_app",
@@ -2261,7 +2294,7 @@
           "Codex.exe",
           "ChatGPT.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Distributed via Microsoft Store for Windows."
       },
       {
@@ -2273,7 +2306,7 @@
           "windows"
         ],
         "package_id": "openai.chatgpt",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Codex extension for VS Code, Cursor, and Windsurf."
       },
       {
@@ -2283,7 +2316,7 @@
           "web"
         ],
         "url": "https://chatgpt.com/codex",
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "artifacts": [
@@ -2299,7 +2332,7 @@
             "%USERPROFILE%\\.codex\\config.toml"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -2310,7 +2343,7 @@
             "<workspace>/.codex/config.toml"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "managed_policy",
@@ -2329,7 +2362,7 @@
             "%PROGRAMDATA%\\OpenAI\\Codex\\requirements.toml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Admin-enforced requirements.toml constraints and legacy managed_config.toml defaults."
       },
       {
@@ -2344,7 +2377,7 @@
             "%USERPROFILE%\\.codex\\config.toml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP servers are configured under [mcp_servers.*] in config.toml."
       },
       {
@@ -2356,7 +2389,7 @@
             "<workspace>/.codex/config.toml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-scoped MCP server definitions in trusted repositories."
       },
       {
@@ -2371,7 +2404,7 @@
             "%USERPROFILE%\\.codex\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -2382,7 +2415,7 @@
             "<workspace>/.codex/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -2396,7 +2429,7 @@
             "%USERPROFILE%\\.codex\\plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Local plugin packages containing plugin.json, skills, MCP configs, and hooks."
       },
       {
@@ -2408,13 +2441,12 @@
             "<workspace>/.agents/plugins/marketplace.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Repository-level plugin marketplace catalog."
       },
       {
         "type": "rules_instructions",
         "scope": "user",
-        "format": "markdown",
         "paths": {
           "unix": [
             "~/.codex/AGENTS.md",
@@ -2427,20 +2459,20 @@
             "%USERPROFILE%\\.codex\\rules\\default.rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global AGENTS.md/AGENTS.override.md instructions and Starlark execpolicy rules under rules/."
       },
       {
         "type": "rules_instructions",
         "scope": "workspace",
-        "format": "directory",
         "paths": {
           "all": [
+            "<workspace>/AGENTS.override.md",
             "<workspace>/.codex/rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
-        "notes": "Project-local Starlark command execution policy files (*.rules) loaded in trusted workspaces."
+        "confidence": "unverified",
+        "notes": "Codex-specific AGENTS.override.md and project-local Starlark command execution policy files (*.rules) loaded in trusted workspaces."
       },
       {
         "type": "hooks",
@@ -2457,7 +2489,7 @@
             "%PROGRAMDATA%\\OpenAI\\Codex\\hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -2471,7 +2503,7 @@
             "%USERPROFILE%\\.codex\\hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -2482,7 +2514,7 @@
             "<workspace>/.codex/hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Lifecycle and tool hooks (SessionStart, PreToolUse, PostToolUse, etc.) in trusted workspaces."
       },
       {
@@ -2497,7 +2529,7 @@
             "%USERPROFILE%\\.codex\\auth.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Cached OAuth or API key credentials when cli_auth_credentials_store is file or auto fallback; keyring mode uses OS credential store."
       },
       {
@@ -2516,7 +2548,7 @@
             "%USERPROFILE%\\.codex\\memories"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Local session rollout JSONL files, command/prompt history, and distilled memories."
       }
     ],
@@ -2530,7 +2562,7 @@
           "auth.openai.com",
           "oaistatsig.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -2549,8 +2581,7 @@
       "https://developers.openai.com/codex/plugins",
       "https://github.com/openai/codex"
     ],
-    "last_verified": "2026-12-08",
-    "notes": "OpenAI Codex coding harness (CLI, desktop app, IDE extension, and web).\nSupports ChatGPT login, OPENAI_API_KEY, and custom OpenAI-compatible base URLs via [model_providers.*] in config.toml.\n"
+    "notes": "OpenAI Codex coding harness (CLI, unified desktop app, IDE extension, and web).\nSupports ChatGPT login (transient OAuth loopback callback on TCP port 1455), OPENAI_API_KEY, and custom OpenAI-compatible base URLs via [model_providers.*] in config.toml.\n"
   },
   {
     "id": "cursor",
@@ -2588,7 +2619,7 @@
           "Cursor Helper",
           "Cursor Helper (Plugin)"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "macOS desktop IDE packaged via ToDesktop."
       },
       {
@@ -2601,7 +2632,7 @@
         "process_names": [
           "Cursor"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew Cask (`brew install --cask cursor`)."
       },
       {
@@ -2617,7 +2648,7 @@
         "process_names": [
           "Cursor.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -2629,7 +2660,7 @@
         "process_names": [
           "Cursor.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -2644,7 +2675,7 @@
         "process_names": [
           "cursor"
         ],
-        "confidence": "community_reported"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -2659,7 +2690,7 @@
         "process_names": [
           "cursor"
         ],
-        "confidence": "community_reported"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -2676,7 +2707,7 @@
           "agent",
           "cursor-agent"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Cursor CLI (`curl https://cursor.com/install -fsS | bash`); WSL is also supported."
       },
       {
@@ -2692,7 +2723,7 @@
           "agent.exe",
           "cursor-agent.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Native Windows PowerShell installer (`irm 'https://cursor.com/install?win32=true' | iex`)."
       },
       {
@@ -2706,7 +2737,7 @@
           "agent",
           "cursor-agent"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew Cask (`brew install --cask cursor-cli`)."
       }
     ],
@@ -2726,7 +2757,7 @@
             "%APPDATA%\\Cursor\\User\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -2737,7 +2768,7 @@
             "~/.cursor/cli-config.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global Cursor CLI configuration (permissions, sandbox, editor preferences)."
       },
       {
@@ -2749,7 +2780,7 @@
             "<workspace>/.cursor/cli.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-level Cursor CLI configuration overrides."
       },
       {
@@ -2761,7 +2792,7 @@
             "~/.cursor/policy.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Linux managed policy JSON file (AllowedExtensions, AllowedTeamId, WorkspaceTrustEnabled); macOS uses .mobileconfig MDM profiles and Windows uses Group Policy/registry."
       },
       {
@@ -2776,7 +2807,7 @@
             "%USERPROFILE%\\.cursor\\mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -2787,7 +2818,7 @@
             "<workspace>/.cursor/mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -2803,7 +2834,7 @@
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -2815,7 +2846,7 @@
             "<workspace>/.agents/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -2831,7 +2862,7 @@
             "%USERPROFILE%\\.cursor\\agents"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Editor extensions and user-level custom subagent definitions."
       },
       {
@@ -2844,7 +2875,7 @@
             "<workspace>/.cursor/commands"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace custom subagent definitions and reusable slash commands."
       },
       {
@@ -2859,7 +2890,7 @@
             "<workspace>/CLAUDE.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -2873,7 +2904,7 @@
             "%USERPROFILE%\\.cursor\\hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -2884,7 +2915,7 @@
             "<workspace>/.cursor/hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -2901,7 +2932,7 @@
             "%PROGRAMDATA%\\Cursor\\hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise system-level agent hooks configuration."
       },
       {
@@ -2910,14 +2941,17 @@
         "format": "keychain",
         "paths": {
           "macos": [
-            "keychain:Cursor"
+            "keychain:Cursor Safe Storage",
+            "keychain:cursor-access-token",
+            "keychain:cursor-refresh-token",
+            "keychain:cursor-api-key"
           ],
           "windows": [
             "wincred:Cursor"
           ]
         },
-        "confidence": "inferred",
-        "notes": "Auth tokens and BYOK API keys stored in OS credential store or Electron safeStorage."
+        "confidence": "unverified",
+        "notes": "IDE Electron safeStorage (\"Cursor Safe Storage\") and Cursor CLI credentials (\"cursor-access-token\", \"cursor-refresh-token\", \"cursor-api-key\") in OS credential store."
       },
       {
         "type": "credentials",
@@ -2928,7 +2962,7 @@
             "~/.config/cursor/auth.json"
           ]
         },
-        "confidence": "community_reported",
+        "confidence": "unverified",
         "notes": "Cursor CLI authentication token store created by `agent login`."
       },
       {
@@ -2949,7 +2983,7 @@
             "%APPDATA%\\Cursor\\User\\workspaceStorage"
           ]
         },
-        "confidence": "verified_observed",
+        "confidence": "unverified",
         "notes": "SQLite state databases storing Composer chats, prompt history, and workspace state."
       }
     ],
@@ -2971,7 +3005,7 @@
           "downloads.cursor.com",
           "cursor.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -2980,7 +3014,7 @@
           "api.openai.com",
           "api2.cursor.sh"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_anthropic",
@@ -2989,7 +3023,7 @@
           "api.anthropic.com",
           "api2.cursor.sh"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -2998,7 +3032,7 @@
           "generativelanguage.googleapis.com",
           "api2.cursor.sh"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_azure",
@@ -3007,7 +3041,7 @@
           "openai.azure.com",
           "api2.cursor.sh"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -3017,7 +3051,7 @@
           "bedrock-runtime.us-west-2.amazonaws.com",
           "api2.cursor.sh"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -3035,7 +3069,6 @@
       "https://cursor.com/docs/reference/network",
       "https://cursor.com/docs/cli/overview"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Anysphere's AI-first code editor (VS Code fork) and terminal coding agent (`agent`).\nSupports BYOK API keys and OpenAI-compatible base URL overrides for Chat and Agent panels.\n"
   },
   {
@@ -3067,7 +3100,7 @@
           "web"
         ],
         "url": "https://app.devin.ai",
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -3083,7 +3116,7 @@
         "process_names": [
           "devin"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin CLI (`curl -fsSL https://cli.devin.ai/install.sh | bash`). Also installable from Devin Desktop command palette."
       },
       {
@@ -3100,7 +3133,7 @@
         "process_names": [
           "devin.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin CLI PowerShell installer (`irm https://static.devin.ai/cli/setup.ps1 | iex`)."
       },
       {
@@ -3113,7 +3146,7 @@
         "process_names": [
           "devin"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Installed via `brew install --cask devin-cli`."
       },
       {
@@ -3126,12 +3159,14 @@
           "/Applications/Devin.app",
           "~/Applications/Devin.app"
         ],
+        "bundle_id": "com.exafunction.windsurf",
         "url": "https://devin.ai/download",
         "process_names": [
-          "Devin"
+          "Devin",
+          "devin-desktop"
         ],
-        "confidence": "verified_vendor_docs",
-        "notes": "Devin Desktop (agent command center evolved from Windsurf)."
+        "confidence": "unverified",
+        "notes": "Devin Desktop (agent command center evolved from Windsurf, retaining bundle ID com.exafunction.windsurf)."
       },
       {
         "surface": "desktop_app",
@@ -3143,7 +3178,7 @@
         "process_names": [
           "Devin"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Installed via `brew install --cask devin-desktop` (or `devin-desktop@next`)."
       },
       {
@@ -3156,7 +3191,7 @@
         "process_names": [
           "Devin.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin Desktop Windows installer (x64 and arm64)."
       },
       {
@@ -3170,7 +3205,7 @@
         "process_names": [
           "devin-desktop"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin Desktop `.deb` and `.rpm` packages and `apt`/`yum` repositories."
       },
       {
@@ -3183,7 +3218,7 @@
         "process_names": [
           "devin-desktop"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin Desktop `.AppImage` and `.tar.gz` distributions for Linux."
       },
       {
@@ -3195,7 +3230,7 @@
           "windows"
         ],
         "package_id": "cognition.devin",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin Sessions VS Code extension powered by Agent Client Protocol (ACP); JetBrains IDEs also connect via ACP."
       }
     ],
@@ -3212,7 +3247,7 @@
             "%APPDATA%\\devin\\config.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -3224,7 +3259,7 @@
             "<workspace>/.devin/config.local.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -3238,7 +3273,7 @@
             "%PROGRAMDATA%\\Devin\\models.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Air-gapped / custom OpenAI-compatible model endpoint catalog (`models.json`, overridable via `DEVIN_MODELS_FILE`)."
       },
       {
@@ -3256,7 +3291,7 @@
             "%PROGRAMDATA%\\Devin\\system.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise system-level policy enforcement for Devin CLI and Desktop."
       },
       {
@@ -3271,7 +3306,7 @@
             "%APPDATA%\\devin\\mcp_config.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -3283,7 +3318,7 @@
             "<workspace>/.devin/mcp_config.local.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -3295,10 +3330,11 @@
             "~/.agents/skills"
           ],
           "windows": [
+            "%APPDATA%\\devin\\skills",
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -3310,7 +3346,7 @@
             "<workspace>/.agents/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -3321,7 +3357,7 @@
             "<workspace>/.devin-plugin/plugin.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Devin plugin manifest bundling skills, rules, hooks, custom subagents, and MCP servers."
       },
       {
@@ -3331,9 +3367,12 @@
         "paths": {
           "unix": [
             "~/.config/devin/AGENTS.md"
+          ],
+          "windows": [
+            "%APPDATA%\\devin\\AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -3344,7 +3383,7 @@
             "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -3355,7 +3394,7 @@
             "<workspace>/.devin/hooks.v1.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Lifecycle hooks (`PreToolUse`, `PostToolUse`, `PermissionRequest`, `UserPromptSubmit`); also detects `.claude/` hooks."
       },
       {
@@ -3370,7 +3409,7 @@
             "%APPDATA%\\devin\\credentials.toml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Persistent CLI API token (`cog_` prefix) created by `devin auth login`."
       },
       {
@@ -3385,7 +3424,7 @@
             "%APPDATA%\\devin\\cli"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Local CLI session state and history database (`sessions.db`)."
       }
     ],
@@ -3397,7 +3436,7 @@
           "app.devin.ai",
           "api.devin.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "supports_local_endpoints": true,
@@ -3408,7 +3447,6 @@
       "https://app.devin.ai",
       "https://cognition.ai"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Cognition's autonomous software engineering platform spanning Devin Cloud,\nDevin CLI (with /handoff to cloud), Devin Desktop (formerly Windsurf),\nand VS Code / ACP IDE integrations.\n"
   },
   {
@@ -3430,8 +3468,7 @@
       "antigravity"
     ],
     "supports_conventions": [
-      "agent-skills",
-      "agents-md"
+      "agent-skills"
     ],
     "installations": [
       {
@@ -3447,7 +3484,7 @@
           "gemini",
           "node"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -3460,7 +3497,7 @@
         "process_names": [
           "gemini"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "artifacts": [
@@ -3476,7 +3513,7 @@
             "%USERPROFILE%\\.gemini\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -3487,7 +3524,7 @@
             "<workspace>/.gemini/settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "managed_policy",
@@ -3507,7 +3544,7 @@
             "%PROGRAMDATA%\\gemini-cli\\system-defaults.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "System-wide override (settings.json) and baseline (system-defaults.json) policies; overridable via GEMINI_CLI_SYSTEM_SETTINGS_PATH and GEMINI_CLI_SYSTEM_DEFAULTS_PATH."
       },
       {
@@ -3522,7 +3559,7 @@
             "%USERPROFILE%\\.gemini\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Configured under the `mcpServers` key in settings.json."
       },
       {
@@ -3534,7 +3571,7 @@
             "<workspace>/.gemini/settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Configured under the `mcpServers` key in workspace settings.json."
       },
       {
@@ -3551,7 +3588,7 @@
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -3563,7 +3600,7 @@
             "<workspace>/.agents/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -3577,7 +3614,7 @@
             "%USERPROFILE%\\.gemini\\extensions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -3591,7 +3628,7 @@
             "%USERPROFILE%\\.gemini\\GEMINI.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -3602,7 +3639,7 @@
             "<workspace>/GEMINI.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -3616,7 +3653,7 @@
             "%USERPROFILE%\\.gemini\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Lifecycle hooks configured under the `hooks` key in settings.json."
       },
       {
@@ -3628,7 +3665,7 @@
             "<workspace>/.gemini/settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-scoped lifecycle hooks configured under the `hooks` key in workspace settings.json."
       },
       {
@@ -3645,7 +3682,7 @@
             "%USERPROFILE%\\.gemini\\google_accounts.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "OAuth tokens (oauth_creds.json) and Google account index metadata (google_accounts.json)."
       },
       {
@@ -3662,7 +3699,7 @@
             "%USERPROFILE%\\.gemini\\history"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Per-project chat/checkpoint state (tmp/<project_hash>/) and shadow git snapshots (history/<project_hash>/)."
       }
     ],
@@ -3674,7 +3711,7 @@
           "generativelanguage.googleapis.com",
           "cloudcode-pa.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -3682,16 +3719,15 @@
         "endpoints": [
           "aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "sources": [
       "https://github.com/google-gemini/gemini-cli",
       "https://geminicli.com",
       "https://geminicli.com/docs/",
-      "https://ai.google.dev/gemini-cli"
+      "https://developers.google.com/gemini-code-assist/docs/gemini-cli"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Google's open-source terminal AI coding agent."
   },
   {
@@ -3725,7 +3761,7 @@
           "windows"
         ],
         "package_id": "GitHub.copilot-chat",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Unified Copilot Chat, inline completions, and Agent Mode extension for VS Code (replaces legacy GitHub.copilot)."
       },
       {
@@ -3737,7 +3773,7 @@
           "windows"
         ],
         "package_id": "GitHub.copilot",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Legacy inline completions extension for VS Code; deprecated and merged into GitHub.copilot-chat."
       },
       {
@@ -3749,7 +3785,7 @@
           "windows"
         ],
         "package_id": "com.github.copilot",
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -3764,7 +3800,7 @@
           "copilot",
           "node"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -3777,7 +3813,7 @@
         "process_names": [
           "copilot"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew Cask (`brew install --cask copilot-cli`)."
       },
       {
@@ -3790,7 +3826,7 @@
         "process_names": [
           "copilot.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -3803,7 +3839,7 @@
         "process_names": [
           "copilot"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official install script (`curl -fsSL https://gh.io/copilot-install | bash`)."
       },
       {
@@ -3813,7 +3849,7 @@
           "web"
         ],
         "url": "https://github.com/copilot",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "GitHub Copilot web chat and coding agent interface on GitHub.com."
       }
     ],
@@ -3824,14 +3860,16 @@
         "format": "json",
         "paths": {
           "unix": [
+            "~/.copilot/settings.json",
             "~/.copilot/config.json"
           ],
           "windows": [
+            "%USERPROFILE%\\.copilot\\settings.json",
             "%USERPROFILE%\\.copilot\\config.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
-        "notes": "Stores Copilot CLI settings, trustedFolders, and fallback auth state (override root via COPILOT_HOME)."
+        "confidence": "unverified",
+        "notes": "User-editable Copilot CLI settings (settings.json) and CLI-managed state/trustedFolders/fallback auth (config.json; override root via COPILOT_HOME)."
       },
       {
         "type": "managed_policy",
@@ -3849,7 +3887,7 @@
             "registry:HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\GitHubCopilot"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise MDM and file-based managed settings (macOS also supports forced preferences under domain com.github.copilot)."
       },
       {
@@ -3864,7 +3902,7 @@
             "%USERPROFILE%\\.copilot\\mcp-config.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -3877,7 +3915,7 @@
             "<workspace>/.vscode/mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace MCP server definitions for Copilot CLI (.mcp.json, .github/mcp.json) and VS Code (.vscode/mcp.json)."
       },
       {
@@ -3892,7 +3930,7 @@
             "%USERPROFILE%\\.copilot\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -3903,7 +3941,7 @@
             "<workspace>/.github/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -3917,7 +3955,7 @@
             "%USERPROFILE%\\.copilot\\installed-plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Installed Copilot CLI plugins grouped by marketplace (<marketplace>/<plugin-name>)."
       },
       {
@@ -3932,7 +3970,7 @@
             "%USERPROFILE%\\.copilot\\copilot-instructions.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -3946,7 +3984,7 @@
             "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -3960,7 +3998,7 @@
             "%USERPROFILE%\\.copilot\\hooks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-level hook JSON configurations for Copilot CLI lifecycle events."
       },
       {
@@ -3972,7 +4010,7 @@
             "<workspace>/.github/hooks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Repository-level hook JSON configurations (.github/hooks/*.json)."
       },
       {
@@ -3987,7 +4025,7 @@
             "wincred:copilot-cli"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "OAuth tokens stored in OS credential store under service copilot-cli (Linux uses Secret Service API; headless environments fall back to ~/.copilot/config.json)."
       },
       {
@@ -4004,7 +4042,7 @@
             "%USERPROFILE%\\.copilot\\ide"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Per-session CLI state/history (session-state/) and IDE discovery files (ide/)."
       },
       {
@@ -4019,7 +4057,7 @@
             "%USERPROFILE%\\.copilot\\session-store.db"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Local SQLite database supporting cross-session history queries and /chronicle."
       }
     ],
@@ -4034,7 +4072,7 @@
           "api.github.com",
           "github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -4043,7 +4081,7 @@
           "api.openai.com",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_anthropic",
@@ -4052,7 +4090,7 @@
           "api.anthropic.com",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -4061,7 +4099,7 @@
           "generativelanguage.googleapis.com",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -4070,7 +4108,7 @@
           "openrouter.ai",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -4080,7 +4118,7 @@
           "services.ai.azure.com",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -4090,7 +4128,7 @@
           "bedrock-runtime.us-west-2.amazonaws.com",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -4112,7 +4150,6 @@
       "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli",
       "https://docs.github.com/en/copilot/get-started-with-copilot/getting-started-with-copilot-in-your-environment"
     ],
-    "last_verified": "2026-12-08",
     "notes": "GitHub Copilot across IDE extensions (VS Code, JetBrains, Visual Studio, Xcode, Eclipse, Vim/Neovim),\nGitHub Copilot CLI (`@github/copilot`), and GitHub.com web. Supports BYOK API keys (OpenAI, Anthropic,\nGoogle, Azure, AWS Bedrock, OpenRouter) and local models (Ollama, Foundry Local).\n"
   },
   {
@@ -4157,7 +4194,7 @@
           "goose",
           "goosed"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -4174,7 +4211,7 @@
           "goose",
           "goosed"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official install script (`curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash`)."
       },
       {
@@ -4191,7 +4228,7 @@
           "goose.exe",
           "goosed.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official PowerShell installer (`download_cli.ps1`) or extracted from GitHub Releases Windows MSVC archive."
       },
       {
@@ -4205,7 +4242,7 @@
           "goose.exe",
           "goosed.exe"
         ],
-        "confidence": "community_reported",
+        "confidence": "unverified",
         "notes": "Windows Package Manager CLI package (`winget install -e --id AgenticAIFoundation.gooseCLI`)."
       },
       {
@@ -4223,7 +4260,7 @@
           "Goose",
           "goosed"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Goose Desktop Electron app (`brew install --cask block-goose`)."
       },
       {
@@ -4240,7 +4277,7 @@
           "Goose",
           "goosed"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Direct macOS Desktop download from goose-docs.ai / GitHub Releases."
       },
       {
@@ -4249,13 +4286,17 @@
         "os": [
           "windows"
         ],
+        "paths": [
+          "%LOCALAPPDATA%\\Programs\\Goose\\goose.exe"
+        ],
         "url": "https://github.com/aaif-goose/goose/releases",
         "process_names": [
           "Goose.exe",
+          "goose.exe",
           "goosed.exe"
         ],
-        "confidence": "verified_vendor_docs",
-        "notes": "Official Windows Installer (.msi) or Portable ZIP from goose-docs.ai / GitHub Releases."
+        "confidence": "unverified",
+        "notes": "Official Windows Desktop .exe installer or Portable ZIP from goose-docs.ai / GitHub Releases."
       },
       {
         "surface": "desktop_app",
@@ -4268,7 +4309,7 @@
           "Goose",
           "goosed"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official .deb (Debian/Ubuntu) and .rpm (RHEL/Fedora) packages from goose-docs.ai / GitHub Releases (Flatpak and Snap also available)."
       }
     ],
@@ -4285,7 +4326,7 @@
             "%APPDATA%\\Block\\goose\\config\\config.yaml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global provider, model, and MCP extension configuration."
       },
       {
@@ -4300,7 +4341,7 @@
             "%APPDATA%\\Block\\goose\\config\\custom_providers"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Custom LLM provider JSON definitions (OpenAI-, Anthropic-, or Ollama-compatible endpoints)."
       },
       {
@@ -4315,7 +4356,7 @@
             "%APPDATA%\\Block\\goose\\config\\config.yaml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP extensions are defined under the `extensions` key in config.yaml."
       },
       {
@@ -4332,7 +4373,7 @@
             "%USERPROFILE%\\.claude\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global Agent Skills directories; ~/.agents/skills is primary and ~/.claude/skills is scanned for compatibility."
       },
       {
@@ -4346,7 +4387,7 @@
             "<workspace>/.claude/skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-level Agent Skills directories (.agents/skills recommended; .goose/skills and .claude/skills supported for compatibility)."
       },
       {
@@ -4361,7 +4402,7 @@
             "%USERPROFILE%\\.agents\\plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-scoped Open Plugins directories containing skills and lifecycle hooks."
       },
       {
@@ -4373,7 +4414,7 @@
             "<workspace>/.agents/plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-scoped Open Plugins directory."
       },
       {
@@ -4388,7 +4429,7 @@
             "%USERPROFILE%\\.agents\\plugins\\*\\hooks\\hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Open Plugins lifecycle hooks (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, SessionEnd)."
       },
       {
@@ -4400,7 +4441,7 @@
             "<workspace>/.agents/plugins/*/hooks/hooks.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-scoped Open Plugins lifecycle hooks."
       },
       {
@@ -4415,7 +4456,7 @@
             "%APPDATA%\\Block\\goose\\config\\.goosehints"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global user instructions loaded into Goose sessions."
       },
       {
@@ -4428,7 +4469,7 @@
             "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Project-level .goosehints and AGENTS.md instruction files (additional filenames configurable via CONTEXT_FILE_NAMES)."
       },
       {
@@ -4447,7 +4488,7 @@
             "%APPDATA%\\Block\\goose\\config\\secrets.yaml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Uses OS keyring by default; falls back to secrets.yaml when keyring is unavailable or GOOSE_DISABLE_KEYRING=1 is set."
       },
       {
@@ -4462,7 +4503,7 @@
             "%APPDATA%\\Block\\goose\\data\\sessions\\sessions.db"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "SQLite database storing conversation sessions, tool logs, and token usage (migrated from legacy .jsonl files in the same directory)."
       }
     ],
@@ -4484,7 +4525,6 @@
       "https://formulae.brew.sh/cask/block-goose",
       "https://formulae.brew.sh/formula/block-goose-cli"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Open-source extensible AI developer agent (CLI, Electron desktop app, and `goosed` / `goose serve` local server) originally created by Block and governed by the Agentic AI Foundation (AAIF).\nBYOK-first architecture supporting 85+ LLM providers, local runtimes, and custom OpenAI/Anthropic-compatible endpoints.\n"
   },
   {
@@ -4505,7 +4545,6 @@
       "daemon_service"
     ],
     "supports_conventions": [
-      "agent-skills",
       "agents-md"
     ],
     "listening_ports": [
@@ -4538,7 +4577,7 @@
           "hermes",
           "python3"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official installer (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`) bootstrapping uv and the hermes CLI/gateway."
       },
       {
@@ -4554,7 +4593,7 @@
           "hermes.exe",
           "python.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official PowerShell installer (`iex (irm https://hermes-agent.nousresearch.com/install.ps1)`). Default HermesHome is `%LOCALAPPDATA%\\hermes` and InstallDir is `%LOCALAPPDATA%\\hermes\\hermes-agent`."
       },
       {
@@ -4571,7 +4610,7 @@
           "hermes",
           "python3"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Source checkout managed with uv/pip; Windows users can also run via WSL2 Ubuntu."
       },
       {
@@ -4587,7 +4626,7 @@
         "process_names": [
           "Hermes"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Hermes Desktop macOS DMG/ZIP for Apple Silicon (arm64); `hermes desktop` also launches the GUI from CLI."
       },
       {
@@ -4600,7 +4639,7 @@
         "process_names": [
           "Hermes.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Hermes Desktop distributed via the Microsoft Store and signed `.appinstaller` MSIX bundle."
       },
       {
@@ -4613,7 +4652,7 @@
         "process_names": [
           "hermes"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Hermes Desktop distributed as `HermesBundled-*.AppImage` for x86_64 and arm64."
       }
     ],
@@ -4621,7 +4660,6 @@
       {
         "type": "config",
         "scope": "user",
-        "format": "yaml",
         "paths": {
           "unix": [
             "~/.hermes/config.yaml",
@@ -4634,7 +4672,7 @@
             "%USERPROFILE%\\.hermes\\.env"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Primary non-secret configuration (model, terminal backend, toolsets, MCP servers) and environment overrides."
       },
       {
@@ -4650,7 +4688,7 @@
             "%USERPROFILE%\\.hermes\\config.yaml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP stdio and remote HTTP/SSE servers are configured under `mcp_servers` in config.yaml."
       },
       {
@@ -4666,7 +4704,7 @@
             "%USERPROFILE%\\.hermes\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Procedural memory SKILL.md packs (built-in, community hub, and agent-authored skills)."
       },
       {
@@ -4682,7 +4720,7 @@
             "%USERPROFILE%\\.hermes\\plugins"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User plugins (`plugin.yaml` + `__init__.py`) and catalog-installed extensions (`hermes plugins install`)."
       },
       {
@@ -4701,7 +4739,7 @@
             "%USERPROFILE%\\.hermes\\agent-hooks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Gateway event hooks (`HOOK.yaml` + `handler.py` in `hooks/`) and shell hook scripts (`agent-hooks/`, configured under `hooks:` in config.yaml)."
       },
       {
@@ -4723,7 +4761,7 @@
             "%USERPROFILE%\\.hermes\\memories\\MEMORY.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Agent profile identity/personality (SOUL.md) and persistent operator/agent memory files (USER.md, MEMORY.md)."
       },
       {
@@ -4737,13 +4775,12 @@
             "<workspace>/.hermes.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace-level project rules and agent instructions."
       },
       {
         "type": "credentials",
         "scope": "user",
-        "format": "json",
         "paths": {
           "unix": [
             "~/.hermes/auth.json",
@@ -4756,7 +4793,7 @@
             "%USERPROFILE%\\.hermes\\.env"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Nous Portal OAuth refresh tokens (auth.json) and BYOK provider API keys (.env)."
       },
       {
@@ -4772,7 +4809,7 @@
             "%USERPROFILE%\\.hermes\\state.db"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "SQLite session database with FTS5 search, token tracking, and full message/tool-call history."
       }
     ],
@@ -4784,7 +4821,7 @@
           "inference-api.nousresearch.com",
           "portal.nousresearch.com"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Mints short-lived JWTs via portal.nousresearch.com for inference-api.nousresearch.com/v1."
       },
       {
@@ -4793,7 +4830,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Supports OpenRouter provider sorting/allowlists/denylists alongside direct BYOK keys."
       }
     ],
@@ -4814,7 +4851,6 @@
       "https://github.com/NousResearch/hermes-agent",
       "https://github.com/NousResearch/hermes-agent/tree/main/apps/desktop"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Nous Research's self-improving autonomous agent across CLI/TUI, Hermes Desktop, and always-on messaging gateway (Telegram, Discord, Slack).\nSupports Nous Portal OAuth, OpenRouter, direct BYOK providers, and custom OpenAI-compatible local/remote endpoints.\n"
   },
   {
@@ -4865,7 +4901,7 @@
           "kilo",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official Kilo CLI installed via `npm install -g @kilocode/cli` (also supports pnpm and bun)."
       },
       {
@@ -4879,7 +4915,7 @@
         "process_names": [
           "kilo"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Installed via `brew install Kilo-Org/tap/kilo`."
       },
       {
@@ -4893,7 +4929,7 @@
         "process_names": [
           "kilo"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Shell installer script (`curl -fsSL https://kilo.ai/cli/install | bash`)."
       },
       {
@@ -4905,7 +4941,7 @@
           "windows"
         ],
         "package_id": "kilocode.kilo-code",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Official VS Code Marketplace extension (also distributed via Open VSX for VSCodium/Windsurf)."
       },
       {
@@ -4917,7 +4953,7 @@
           "windows"
         ],
         "package_id": "ai.kilocode.jetbrains",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Native Swing UI JetBrains plugin for IntelliJ IDEA, WebStorm, PyCharm, etc."
       },
       {
@@ -4927,7 +4963,7 @@
           "macos"
         ],
         "url": "https://kilo.ai/",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kilo Desktop macOS installer (.dmg / .zip) from kilo.ai."
       },
       {
@@ -4937,7 +4973,7 @@
           "windows"
         ],
         "url": "https://kilo.ai/",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kilo Desktop Windows installer (.exe, x64 and ARM64) from kilo.ai."
       },
       {
@@ -4947,7 +4983,7 @@
           "linux"
         ],
         "url": "https://kilo.ai/",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kilo Desktop Linux packages (.deb and .rpm, x64 and ARM64) from kilo.ai."
       },
       {
@@ -4957,7 +4993,7 @@
           "web"
         ],
         "url": "https://app.kilo.ai",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kilo Cloud Agents browser-based execution environment connected to Git repositories."
       }
     ],
@@ -4976,7 +5012,7 @@
             "%USERPROFILE%\\.config\\kilo\\kilo.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Shared global JSONC/JSON configuration across Kilo CLI, Desktop, VS Code extension, and JetBrains plugin."
       },
       {
@@ -4991,7 +5027,7 @@
             "<workspace>/.kilo/kilo.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -5007,7 +5043,7 @@
             "%USERPROFILE%\\.config\\kilo\\kilo.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP server configurations are embedded under the `mcp` key in kilo.jsonc / kilo.json."
       },
       {
@@ -5022,7 +5058,7 @@
             "<workspace>/.kilo/kilo.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -5042,7 +5078,7 @@
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Agent Skills directories containing SKILL.md manifests (including shared ~/.agents/skills and legacy ~/.kilocode/skills)."
       },
       {
@@ -5055,7 +5091,7 @@
             "<workspace>/.kilocode/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -5069,7 +5105,7 @@
             "%USERPROFILE%\\.config\\kilo\\AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global AGENTS.md instructions applied across projects."
       },
       {
@@ -5083,7 +5119,7 @@
             "<workspace>/.kilocode/rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace AGENTS.md and .kilo/rules/ (plus legacy .kilocode/rules/) markdown rule files."
       },
       {
@@ -5098,7 +5134,7 @@
             "%USERPROFILE%\\.local\\share\\kilo\\auth.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Stores CLI and gateway authentication tokens and provider credentials written by `kilo auth login` or `/connect`."
       },
       {
@@ -5122,7 +5158,7 @@
             "%APPDATA%\\Code\\User\\globalStorage\\kilocode.kilo-code"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Local SQLite state (kilo.db) under ~/.local/share/kilo, config state under ~/.config/kilo, and VS Code extension globalStorage."
       }
     ],
@@ -5135,7 +5171,7 @@
           "ai-gateway.kilo.ai",
           "app.kilo.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_anthropic",
@@ -5143,7 +5179,7 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -5151,7 +5187,7 @@
         "endpoints": [
           "api.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -5159,7 +5195,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -5167,7 +5203,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -5176,7 +5212,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -5185,7 +5221,7 @@
           "us-east5-aiplatform.googleapis.com",
           "europe-west1-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -5194,7 +5230,7 @@
           "services.ai.azure.com",
           "openai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -5215,9 +5251,8 @@
       "https://github.com/Kilo-Org/kilocode",
       "https://github.com/Kilo-Org/kilo-desktop",
       "https://marketplace.visualstudio.com/items?itemName=kilocode.kilo-code",
-      "https://plugins.jetbrains.com/plugin/28895-kilo-code"
+      "https://plugins.jetbrains.com/plugin/28350-kilo-code"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Open-source AI coding agent across Kilo CLI, Kilo Desktop, VS Code, JetBrains IDEs, and Cloud Agents (app.kilo.ai).\nUses portable ~/.config/kilo/kilo.jsonc configuration, ~/.local/share/kilo/ state (kilo.db, auth.json),\nand routes through api.kilo.ai or BYOK/hyperscaler/local providers.\n"
   },
   {
@@ -5256,7 +5291,7 @@
           "Kiro",
           "Kiro Helper"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -5268,7 +5303,7 @@
         "process_names": [
           "Kiro"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew Cask (`brew install --cask kiro`)."
       },
       {
@@ -5284,7 +5319,7 @@
         "process_names": [
           "Kiro.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -5296,7 +5331,7 @@
         "process_names": [
           "Kiro.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "ide",
@@ -5311,7 +5346,7 @@
         "process_names": [
           "kiro"
         ],
-        "confidence": "community_reported"
+        "confidence": "unverified"
       },
       {
         "surface": "ide_extension",
@@ -5322,7 +5357,7 @@
           "windows"
         ],
         "package_id": "kiro.kiro-for-vscode",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kiro for VS Code extension (VS Code Marketplace and Open VSX Registry; requires VS Code 1.145+)."
       },
       {
@@ -5338,7 +5373,7 @@
         "process_names": [
           "kiro-cli"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kiro CLI (`curl -fsSL https://cli.kiro.dev/install | bash`)."
       },
       {
@@ -5351,7 +5386,7 @@
         "process_names": [
           "kiro-cli.exe"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kiro CLI for Windows 11 via PowerShell (`irm 'https://cli.kiro.dev/install.ps1' | iex`)."
       },
       {
@@ -5364,7 +5399,7 @@
         "process_names": [
           "kiro-cli"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Homebrew Cask (`brew install --cask kiro-cli`)."
       },
       {
@@ -5374,7 +5409,7 @@
           "web"
         ],
         "url": "https://app.kiro.dev",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kiro Web browser workspace for cloud sessions."
       }
     ],
@@ -5382,7 +5417,6 @@
       {
         "type": "config",
         "scope": "user",
-        "format": "json",
         "paths": {
           "macos": [
             "~/Library/Application Support/Kiro/User/settings.json",
@@ -5395,7 +5429,7 @@
             "%APPDATA%\\Kiro\\User\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -5409,7 +5443,7 @@
             "%USERPROFILE%\\.kiro\\settings\\cli.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kiro CLI global settings (`kiro-cli settings`)."
       },
       {
@@ -5427,7 +5461,7 @@
             "%PROGRAMDATA%\\Kiro\\managed-settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Enterprise governance policies (permission rules, sign-in controls, TLS settings) enforced across Kiro IDE and CLI."
       },
       {
@@ -5442,7 +5476,7 @@
             "%USERPROFILE%\\.kiro\\settings\\mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -5453,7 +5487,7 @@
             "<workspace>/.kiro/settings/mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -5469,7 +5503,7 @@
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -5481,7 +5515,7 @@
             "<workspace>/.agents/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -5497,13 +5531,25 @@
             "%USERPROFILE%\\.kiro\\agents"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Kiro Powers (modular bundles of MCP configs, workflows, and skills) and custom agents."
+      },
+      {
+        "type": "plugins_extensions",
+        "scope": "workspace",
+        "format": "directory",
+        "paths": {
+          "all": [
+            "<workspace>/.kiro/agents"
+          ]
+        },
+        "confidence": "unverified",
+        "notes": "Workspace custom agent definitions (.json or .md)."
       },
       {
         "type": "rules_instructions",
         "scope": "user",
-        "format": "markdown",
+        "format": "directory",
         "paths": {
           "unix": [
             "~/.kiro/steering"
@@ -5512,25 +5558,23 @@
             "%USERPROFILE%\\.kiro\\steering"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
         "scope": "workspace",
-        "format": "markdown",
         "paths": {
           "all": [
             "<workspace>/.kiro/steering",
-            "<workspace>/.kiro/agents",
             "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
         "scope": "user",
-        "format": "json",
+        "format": "directory",
         "paths": {
           "unix": [
             "~/.kiro/hooks"
@@ -5539,18 +5583,18 @@
             "%USERPROFILE%\\.kiro\\hooks"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
         "scope": "workspace",
-        "format": "json",
+        "format": "directory",
         "paths": {
           "all": [
             "<workspace>/.kiro/hooks"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "credentials",
@@ -5567,7 +5611,7 @@
             "%LOCALAPPDATA%\\kiro-cli\\data.sqlite3"
           ]
         },
-        "confidence": "verified_observed",
+        "confidence": "unverified",
         "notes": "SQLite auth_kv table for Builder ID / IAM Identity Center tokens; also uses standard AWS SSO cache (~/.aws/sso/cache) when configured."
       },
       {
@@ -5588,7 +5632,7 @@
             "%LOCALAPPDATA%\\kiro-cli\\data.sqlite3"
           ]
         },
-        "confidence": "verified_observed"
+        "confidence": "unverified"
       }
     ],
     "modes": [
@@ -5606,7 +5650,7 @@
           "kiro.dev",
           "kiro.aws.dev"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "sources": [
@@ -5621,7 +5665,6 @@
       "https://kiro.dev/docs/powers/",
       "https://kiro.dev/docs/enterprise/"
     ],
-    "last_verified": "2026-12-08",
     "notes": "AWS Kiro is a spec-driven agentic IDE (Code OSS fork), unified CLI (kiro-cli), VS Code extension (kiro.kiro-for-vscode), and Web cloud session hub (app.kiro.dev).\nSupports AWS PrivateLink VPC endpoints for private enterprise routing.\n"
   },
   {
@@ -5644,9 +5687,6 @@
       "openclaw",
       "claude-code"
     ],
-    "supports_conventions": [
-      "agent-skills"
-    ],
     "installations": [
       {
         "surface": "cli",
@@ -5664,7 +5704,7 @@
           "node",
           "docker"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Cloned repository bootstrapped via `bash nanoclaw.sh` (symlinks `bin/ncl` to `~/.local/bin/ncl`), with launchd (macOS) or systemd (Linux) daemon and Docker or Apple Container isolation; Windows is supported via WSL2."
       }
     ],
@@ -5676,13 +5716,10 @@
         "paths": {
           "unix": [
             "~/nanoclaw/.env"
-          ],
-          "windows": [
-            "%USERPROFILE%\\nanoclaw\\.env"
           ]
         },
-        "confidence": "verified_vendor_docs",
-        "notes": "Global runtime configuration, model pointers, and channel tokens in the default ~/nanoclaw/.env clone root."
+        "confidence": "unverified",
+        "notes": "Global runtime configuration, model pointers, and channel tokens in the default ~/nanoclaw/.env clone root (Windows runs inside WSL2 Linux)."
       },
       {
         "type": "config",
@@ -5696,7 +5733,7 @@
             "~/.config/systemd/user/nanoclaw.service"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Background daemon service definitions generated during setup (launchd on macOS, user-level systemd on Linux; v2 instances may use `com.nanoclaw-v2-<slug>.plist` / `nanoclaw-v2-<slug>.service`)."
       },
       {
@@ -5705,11 +5742,10 @@
         "format": "directory",
         "paths": {
           "all": [
-            "<workspace>/.claude/skills",
-            "<workspace>/skills"
+            "<workspace>/.claude/skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Additive SKILL.md skill bundles (e.g., /setup, /customize, /learn, and channel/provider skills)."
       },
       {
@@ -5719,12 +5755,9 @@
         "paths": {
           "unix": [
             "~/nanoclaw/.env"
-          ],
-          "windows": [
-            "%USERPROFILE%\\nanoclaw\\.env"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Fallback credential storage when not using OneCLI Agent Vault proxy injection."
       },
       {
@@ -5736,7 +5769,7 @@
             "<workspace>/store/auth"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Messaging platform session/authentication state (e.g., WhatsApp Baileys auth tokens)."
       },
       {
@@ -5749,7 +5782,7 @@
             "<workspace>/groups"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Root CLAUDE.md and per-group instruction/memory directories under groups/."
       },
       {
@@ -5763,7 +5796,7 @@
             "<workspace>/data/v2-sessions"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "SQLite message/session stores (v1 store/messages.db; v2 data/v2.db and per-session inbound.db/outbound.db; ncl admin CLI socket at data/ncl.sock)."
       }
     ],
@@ -5774,7 +5807,7 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok",
@@ -5785,7 +5818,7 @@
           "openrouter.ai",
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -5804,7 +5837,6 @@
       "https://github.com/nanocoai/nanoclaw",
       "https://onecli.sh"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Lightweight container-isolated autonomous assistant running each agent group in its own Docker or Apple Container sandbox.\nUses OneCLI Agent Vault as an HTTP proxy to inject API keys/OAuth tokens outside containers, plus the `ncl` admin CLI over data/ncl.sock.\nOriginally hosted under qwibitai/nanoclaw and also maintained under the nanocoai/nanoclaw GitHub organization.\n"
   },
   {
@@ -5812,7 +5844,7 @@
     "name": "Oh My Pi",
     "vendor": "can1357",
     "status": "active",
-    "homepage": "https://github.com/can1357/oh-my-pi",
+    "homepage": "https://omp.sh",
     "repository": "https://github.com/can1357/oh-my-pi",
     "open_source": true,
     "categories": [
@@ -5844,7 +5876,7 @@
           "node",
           "bun"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -5857,7 +5889,7 @@
         "process_names": [
           "omp"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -5873,7 +5905,7 @@
         "process_names": [
           "omp"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -5888,14 +5920,13 @@
         "process_names": [
           "omp.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "artifacts": [
       {
         "type": "config",
         "scope": "user",
-        "format": "yaml",
         "paths": {
           "unix": [
             "~/.omp/agent/config.yml",
@@ -5908,7 +5939,7 @@
             "%USERPROFILE%\\.omp\\agent\\settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -5919,7 +5950,7 @@
             "<workspace>/.omp/config.yml"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -5927,15 +5958,13 @@
         "format": "json",
         "paths": {
           "unix": [
-            "~/.omp/agent/mcp.json",
-            "~/.omp/mcp.json"
+            "~/.omp/agent/mcp.json"
           ],
           "windows": [
-            "%USERPROFILE%\\.omp\\agent\\mcp.json",
-            "%USERPROFILE%\\.omp\\mcp.json"
+            "%USERPROFILE%\\.omp\\agent\\mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -5947,7 +5976,7 @@
             "<workspace>/.mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -5961,7 +5990,7 @@
             "%USERPROFILE%\\.omp\\agent\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -5972,7 +6001,7 @@
             "<workspace>/.omp/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -5986,7 +6015,7 @@
             "%USERPROFILE%\\.omp\\agent\\extensions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -5997,7 +6026,7 @@
             "<workspace>/.omp/extensions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "hooks",
@@ -6011,7 +6040,7 @@
             "%USERPROFILE%\\.omp\\agent\\hooks"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -6025,7 +6054,7 @@
             "%USERPROFILE%\\.omp\\agent\\AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -6038,7 +6067,7 @@
             "<workspace>/CLAUDE.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "credentials",
@@ -6052,7 +6081,7 @@
             "%USERPROFILE%\\.omp\\agent\\agent.db"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Primary SQLite database (auth_credentials table) storing API keys and OAuth tokens."
       },
       {
@@ -6067,7 +6096,7 @@
             "%USERPROFILE%\\.omp\\agent\\auth.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Legacy/Pi-compatible credential JSON file."
       },
       {
@@ -6082,25 +6111,27 @@
             "%USERPROFILE%\\.omp\\agent\\sessions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "modes": [
       {
         "id": "byok_anthropic",
-        "description": "Direct Anthropic API access via API key or OAuth in auth.json.",
+        "description": "Direct Anthropic API access via API key or OAuth credentials stored in agent.db.",
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
-        "description": "Direct OpenAI API access via API key or OAuth.",
+        "description": "Direct OpenAI API access via API key or ChatGPT OAuth.",
         "endpoints": [
-          "api.openai.com"
+          "api.openai.com",
+          "chatgpt.com",
+          "auth.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -6108,7 +6139,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -6116,7 +6147,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -6125,7 +6156,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -6134,7 +6165,7 @@
           "aiplatform.googleapis.com",
           "us-east5-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -6143,7 +6174,7 @@
           "openai.azure.com",
           "services.ai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_github_copilot",
@@ -6152,7 +6183,7 @@
           "api.githubcopilot.com",
           "api.github.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -6173,7 +6204,6 @@
       "https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md",
       "https://github.com/can1357/oh-my-pi/blob/main/docs/models.md"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Terminal-first AI coding agent (omp) forked from pi-coding-agent with built-in LSP,\nDAP debugger, subagents, MCP support, and cross-session memory.\n"
   },
   {
@@ -6220,7 +6250,7 @@
           "openclaw",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global npm CLI and Gateway runtime (`npm install -g openclaw@latest`)."
       },
       {
@@ -6231,15 +6261,15 @@
           "linux"
         ],
         "paths": [
-          "~/.local/bin/openclaw"
+          "~/.openclaw/bin/openclaw"
         ],
         "url": "https://openclaw.ai/install.sh",
         "process_names": [
           "openclaw",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
-        "notes": "Official install script (`curl -fsSL https://openclaw.ai/install.sh | bash`); `install-cli.sh` also supports self-contained `~/.openclaw` prefix installs."
+        "confidence": "unverified",
+        "notes": "Official install script (`curl -fsSL https://openclaw.ai/install.sh | bash`, defaults to global `npm install -g openclaw@latest`; `install-cli.sh` installs under `~/.openclaw/bin`)."
       },
       {
         "surface": "cli",
@@ -6247,16 +6277,12 @@
         "os": [
           "windows"
         ],
-        "paths": [
-          "%USERPROFILE%\\.local\\bin\\openclaw.exe"
-        ],
         "url": "https://openclaw.ai/install.ps1",
         "process_names": [
-          "openclaw.exe",
           "node.exe"
         ],
-        "confidence": "community_reported",
-        "notes": "Official PowerShell installer (`irm https://openclaw.ai/install.ps1 | iex`); WSL2 Ubuntu is recommended on Windows."
+        "confidence": "unverified",
+        "notes": "Official PowerShell installer (`irm https://openclaw.ai/install.ps1 | iex`, defaults to global `npm install -g openclaw@latest` shims in `%APPDATA%\\npm`); WSL2 Ubuntu is recommended on Windows."
       },
       {
         "surface": "desktop_app",
@@ -6272,7 +6298,7 @@
         "process_names": [
           "OpenClaw"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "macOS companion desktop app (debug builds use bundle ID ai.openclaw.mac.debug)."
       },
       {
@@ -6282,13 +6308,13 @@
           "windows"
         ],
         "paths": [
-          "%LOCALAPPDATA%\\Programs\\OpenClawCompanion\\OpenClawCompanion.exe"
+          "%LOCALAPPDATA%\\OpenClawTray\\OpenClaw.Tray.WinUI.exe"
         ],
         "process_names": [
-          "OpenClawCompanion.exe"
+          "OpenClaw.Tray.WinUI.exe"
         ],
-        "confidence": "inferred",
-        "notes": "Windows Hub companion app (`OpenClawCompanion-Setup-x64.exe` / `OpenClawCompanion-Setup-arm64.exe`; MSIX Gateway package identity `OpenClawFoundation.OpenClawGateway`)."
+        "confidence": "unverified",
+        "notes": "Windows Hub companion WinUI 3 tray app (`OpenClawCompanion-Setup-x64.exe` / `OpenClawCompanion-Setup-arm64.exe`; state under `%APPDATA%\\OpenClawTray`; MSIX Gateway package identity `OpenClawFoundation.OpenClawGateway`)."
       },
       {
         "surface": "desktop_app",
@@ -6302,7 +6328,7 @@
         "process_names": [
           "OpenClaw"
         ],
-        "confidence": "community_reported",
+        "confidence": "unverified",
         "notes": "Linux AppImage / .deb desktop companion release."
       }
     ],
@@ -6319,7 +6345,7 @@
             "%USERPROFILE%\\.openclaw\\openclaw.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Core Gateway, provider, channel, and routing configuration (JSON5)."
       },
       {
@@ -6334,7 +6360,7 @@
             "%USERPROFILE%\\.openclaw\\exec-approvals.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Host command execution guardrails and allowlist/approval policy (`openclaw approvals` / `openclaw exec-policy`)."
       },
       {
@@ -6349,7 +6375,7 @@
             "%USERPROFILE%\\.openclaw\\openclaw.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Outbound MCP server definitions (`stdio`, `streamable-http`, `sse`) are configured under `mcp.servers` in openclaw.json."
       },
       {
@@ -6364,7 +6390,7 @@
             "%USERPROFILE%\\.openclaw\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-installed SKILL.md packs (including ClawHub installs)."
       },
       {
@@ -6376,7 +6402,7 @@
             "<workspace>/skills"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Agent workspace-scoped skills directory."
       },
       {
@@ -6391,7 +6417,7 @@
             "%USERPROFILE%\\.openclaw\\extensions"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Executable Gateway plugins for channels, providers, and MCP servers."
       },
       {
@@ -6406,7 +6432,7 @@
             "%USERPROFILE%\\.openclaw\\hooks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Internal Gateway lifecycle event hooks."
       },
       {
@@ -6422,7 +6448,7 @@
             "<workspace>/MEMORY.md"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Agent identity, operating manual, and workspace memory files (default workspace lives under ~/.openclaw/workspace)."
       },
       {
@@ -6437,7 +6463,7 @@
             "%USERPROFILE%\\.openclaw\\credentials"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Channel tokens and provider auth credentials (per-agent `auth-profiles.json` under `~/.openclaw/agents/<id>/agent/`, macOS Keychain for companion sessions, and `env:` / SecretRef references in openclaw.json)."
       },
       {
@@ -6452,7 +6478,7 @@
             "%USERPROFILE%\\.openclaw\\agents"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Per-agent session transcripts (JSONL) and persistent state under ~/.openclaw/agents/<id>/sessions."
       }
     ],
@@ -6480,7 +6506,6 @@
       "https://github.com/openclaw/openclaw",
       "https://www.npmjs.com/package/openclaw"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Open-source autonomous personal AI agent and multi-channel Gateway (WhatsApp, Telegram, Discord, Slack, Web).\nBYOK-first architecture; no first-party hosted inference endpoint.\n"
   },
   {
@@ -6523,12 +6548,12 @@
           "~/.opencode/bin/opencode",
           "~/.local/bin/opencode"
         ],
-        "url": "https://opencode.ai/install",
+        "url": "https://opencode.ai/v2/install",
         "process_names": [
           "opencode"
         ],
-        "confidence": "verified_vendor_docs",
-        "notes": "Official install script places the binary under ~/.opencode/bin or ~/.local/bin."
+        "confidence": "unverified",
+        "notes": "Official OpenCode 2.0 install script (v1 used https://opencode.ai/install) places the binary under ~/.opencode/bin or ~/.local/bin."
       },
       {
         "surface": "cli",
@@ -6537,11 +6562,28 @@
           "macos",
           "linux"
         ],
-        "package_id": "anomalyco/tap/opencode",
+        "package_id": "anomalyco/tap/opencode-v2",
         "process_names": [
           "opencode"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified",
+        "notes": "OpenCode 2.0 Homebrew tap formula (core formula `opencode` and v1 tap `anomalyco/tap/opencode` also exist)."
+      },
+      {
+        "surface": "cli",
+        "method": "npm",
+        "os": [
+          "macos",
+          "linux",
+          "windows"
+        ],
+        "package_id": "@opencode/cli",
+        "process_names": [
+          "opencode",
+          "node"
+        ],
+        "confidence": "unverified",
+        "notes": "Official OpenCode 2.0 npm CLI package (`@opencode/cli`)."
       },
       {
         "surface": "cli",
@@ -6556,31 +6598,32 @@
           "opencode",
           "node"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified",
+        "notes": "Legacy OpenCode 1.x npm package."
       },
       {
         "surface": "cli",
-        "method": "scoop",
+        "method": "winget",
         "os": [
           "windows"
         ],
-        "package_id": "opencode",
+        "package_id": "Anomaly.OpenCode",
         "process_names": [
           "opencode.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
-        "surface": "cli",
-        "method": "chocolatey",
+        "surface": "desktop_app",
+        "method": "winget",
         "os": [
           "windows"
         ],
-        "package_id": "opencode",
+        "package_id": "Anomaly.OpenCode.Desktop",
         "process_names": [
-          "opencode.exe"
+          "OpenCode.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -6596,7 +6639,7 @@
         "process_names": [
           "OpenCode"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -6609,7 +6652,7 @@
         "process_names": [
           "OpenCode"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -6624,7 +6667,7 @@
         "process_names": [
           "OpenCode.exe"
         ],
-        "confidence": "inferred"
+        "confidence": "unverified"
       },
       {
         "surface": "desktop_app",
@@ -6639,7 +6682,7 @@
         "process_names": [
           "opencode-desktop"
         ],
-        "confidence": "inferred"
+        "confidence": "unverified"
       }
     ],
     "artifacts": [
@@ -6654,11 +6697,10 @@
           ],
           "windows": [
             "%USERPROFILE%\\.config\\opencode\\opencode.json",
-            "%USERPROFILE%\\.config\\opencode\\opencode.jsonc",
-            "%APPDATA%\\opencode\\opencode.json"
+            "%USERPROFILE%\\.config\\opencode\\opencode.jsonc"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -6671,7 +6713,7 @@
             "<workspace>/.opencode/opencode.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -6685,7 +6727,7 @@
             "%USERPROFILE%\\.config\\opencode\\opencode.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "MCP servers are configured under the mcp key in opencode.json."
       },
       {
@@ -6698,7 +6740,7 @@
             "<workspace>/.opencode/opencode.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -6713,7 +6755,7 @@
             "%USERPROFILE%\\.config\\opencode\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -6725,7 +6767,7 @@
             "<workspace>/.opencode/skill"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -6740,7 +6782,7 @@
             "%USERPROFILE%\\.config\\opencode\\plugins"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -6752,7 +6794,7 @@
             "<workspace>/.opencode/plugin"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -6766,7 +6808,7 @@
             "%USERPROFILE%\\.config\\opencode\\AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -6777,7 +6819,7 @@
             "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "credentials",
@@ -6791,7 +6833,22 @@
             "%USERPROFILE%\\.local\\share\\opencode\\auth.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
+      },
+      {
+        "type": "transcripts_state",
+        "scope": "user",
+        "format": "sqlite",
+        "paths": {
+          "unix": [
+            "~/.local/share/opencode/opencode.db"
+          ],
+          "windows": [
+            "%USERPROFILE%\\.local\\share\\opencode\\opencode.db"
+          ]
+        },
+        "confidence": "unverified",
+        "notes": "Centralized SQLite database storing sessions, messages, and tool calls (OpenCode v1.2+ and 2.0)."
       },
       {
         "type": "transcripts_state",
@@ -6805,7 +6862,8 @@
             "%USERPROFILE%\\.local\\share\\opencode\\storage"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified",
+        "notes": "Legacy pre-v1.2 JSON transcript storage directory."
       }
     ],
     "modes": [
@@ -6815,7 +6873,7 @@
         "endpoints": [
           "opencode.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_anthropic",
@@ -6823,7 +6881,7 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -6831,7 +6889,7 @@
         "endpoints": [
           "api.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -6839,7 +6897,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -6847,7 +6905,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -6856,7 +6914,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -6865,7 +6923,7 @@
           "aiplatform.googleapis.com",
           "us-east5-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -6874,7 +6932,7 @@
           "openai.azure.com",
           "services.ai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_github",
@@ -6882,7 +6940,7 @@
         "endpoints": [
           "api.githubcopilot.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -6906,7 +6964,6 @@
       "https://opencode.ai/docs/server",
       "https://github.com/anomalyco/opencode"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Open-source AI coding agent with TUI CLI, Electron desktop app (ai.opencode.desktop),\nand headless HTTP server mode (opencode serve on port 4096).\n"
   },
   {
@@ -6942,7 +6999,7 @@
         "process_names": [
           "pi"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -6954,7 +7011,7 @@
         "process_names": [
           "pi.exe"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -6969,7 +7026,7 @@
           "pi",
           "node"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "surface": "cli",
@@ -6984,7 +7041,7 @@
           "pi",
           "node"
         ],
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Deprecated predecessor npm package prior to the move to @earendil-works/pi-coding-agent."
       },
       {
@@ -6999,7 +7056,7 @@
           "pi",
           "node"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "artifacts": [
@@ -7019,7 +7076,7 @@
             "%USERPROFILE%\\.pi\\agent\\keybindings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "config",
@@ -7030,7 +7087,7 @@
             "<workspace>/.pi/settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -7044,7 +7101,7 @@
             "%USERPROFILE%\\.pi\\agent\\mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "mcp_config",
@@ -7055,7 +7112,7 @@
             "<workspace>/.pi/mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -7069,7 +7126,7 @@
             "%USERPROFILE%\\.pi\\agent\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -7080,7 +7137,7 @@
             "<workspace>/.pi/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -7094,7 +7151,7 @@
             "%USERPROFILE%\\.pi\\agent\\extensions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "plugins_extensions",
@@ -7105,7 +7162,7 @@
             "<workspace>/.pi/extensions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -7123,7 +7180,7 @@
             "%USERPROFILE%\\.pi\\agent\\APPEND_SYSTEM.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -7138,7 +7195,7 @@
             "<workspace>/.pi/APPEND_SYSTEM.md"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -7152,7 +7209,7 @@
             "%USERPROFILE%\\.pi\\agent\\prompts"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "User-level markdown prompt templates invoked as slash commands."
       },
       {
@@ -7164,7 +7221,7 @@
             "<workspace>/.pi/prompts"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace-level markdown prompt templates invoked as slash commands."
       },
       {
@@ -7179,7 +7236,7 @@
             "%USERPROFILE%\\.pi\\agent\\auth.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "transcripts_state",
@@ -7193,7 +7250,7 @@
             "%USERPROFILE%\\.pi\\agent\\sessions"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "modes": [
@@ -7203,15 +7260,17 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
         "description": "Direct OpenAI API access via API key or ChatGPT OAuth.",
         "endpoints": [
-          "api.openai.com"
+          "api.openai.com",
+          "chatgpt.com",
+          "auth.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -7219,7 +7278,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -7227,7 +7286,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_github",
@@ -7235,7 +7294,7 @@
         "endpoints": [
           "api.githubcopilot.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -7244,7 +7303,7 @@
           "openai.azure.com",
           "services.ai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -7253,7 +7312,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -7262,7 +7321,7 @@
           "aiplatform.googleapis.com",
           "us-east5-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -7284,7 +7343,6 @@
       "https://formulae.brew.sh/formula/pi-coding-agent",
       "https://github.com/badlogic/pi-mono"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Minimalist, extensible terminal coding agent originally created by Mario Zechner (badlogic) and now maintained under Earendil Works.\nSupports TypeScript extensions, Agent Skills, MCP servers, custom models.json endpoints, and multi-provider BYOK.\n"
   },
   {
@@ -7320,7 +7378,7 @@
           "windows"
         ],
         "package_id": "RooVeterinaryInc.roo-cline",
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Legacy VS Code Marketplace and Open VSX extension (sunset May 15, 2026; unpatched local installs may persist in VS Code, Cursor, Windsurf, and VSCodium)."
       }
     ],
@@ -7340,7 +7398,7 @@
             "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\custom_modes.yaml"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global custom modes configuration in VS Code globalStorage."
       },
       {
@@ -7352,7 +7410,7 @@
             "<workspace>/.roomodes"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace-local custom modes configuration (YAML or JSON)."
       },
       {
@@ -7364,7 +7422,7 @@
             "<workspace>/.rooignore"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace file-access restriction rules for the Roo Code agent."
       },
       {
@@ -7385,7 +7443,7 @@
             "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\cline_mcp_settings.json"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global MCP server configuration (migrated from legacy cline_mcp_settings.json to mcp_settings.json)."
       },
       {
@@ -7397,7 +7455,7 @@
             "<workspace>/.roo/mcp.json"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -7411,7 +7469,7 @@
             "%USERPROFILE%\\.roo\\skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "skills",
@@ -7422,7 +7480,7 @@
             "<workspace>/.roo/skills"
           ]
         },
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "type": "rules_instructions",
@@ -7436,7 +7494,7 @@
             "%USERPROFILE%\\.roo\\rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Global custom instruction files (and mode-specific ~/.roo/rules-<modeSlug>/ directories)."
       },
       {
@@ -7448,7 +7506,7 @@
             "<workspace>/.roo/rules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Workspace-level custom instruction files (and mode-specific .roo/rules-<modeSlug>/ directories)."
       },
       {
@@ -7460,7 +7518,7 @@
             "<workspace>/.roorules"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Legacy single-file workspace custom instructions fallback."
       },
       {
@@ -7478,7 +7536,7 @@
             "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\tasks"
           ]
         },
-        "confidence": "verified_vendor_docs",
+        "confidence": "unverified",
         "notes": "Persisted task conversation histories and checkpoints in VS Code globalStorage."
       }
     ],
@@ -7489,7 +7547,7 @@
         "endpoints": [
           "api.anthropic.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openai",
@@ -7497,7 +7555,7 @@
         "endpoints": [
           "api.openai.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_google",
@@ -7505,7 +7563,7 @@
         "endpoints": [
           "generativelanguage.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "byok_openrouter",
@@ -7513,7 +7571,7 @@
         "endpoints": [
           "openrouter.ai"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_bedrock",
@@ -7522,7 +7580,7 @@
           "bedrock-runtime.us-east-1.amazonaws.com",
           "bedrock-runtime.us-west-2.amazonaws.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_azure",
@@ -7531,7 +7589,7 @@
           "openai.azure.com",
           "services.ai.azure.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       },
       {
         "id": "platform_managed_vertex",
@@ -7540,7 +7598,7 @@
           "us-east5-aiplatform.googleapis.com",
           "europe-west1-aiplatform.googleapis.com"
         ],
-        "confidence": "verified_vendor_docs"
+        "confidence": "unverified"
       }
     ],
     "byok_providers": [
@@ -7561,7 +7619,6 @@
       "https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline",
       "https://open-vsx.org/extension/RooVeterinaryInc/roo-cline"
     ],
-    "last_verified": "2026-12-08",
     "notes": "Forked from Cline as Roo-Cline and rebranded to Roo Code. Officially sunset on May 15, 2026.\nRetained in clairvoy for detecting unpatched legacy rooveterinaryinc.roo-cline installs and .roo/ artifacts.\n"
   }
 ]

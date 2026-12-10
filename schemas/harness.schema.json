@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clairvoy.dev/schemas/harness.json",
+  "$id": "https://clairvoy.dev/schemas/harness.schema.json",
   "title": "Harness",
   "description": "An AI harness (coding agent, IDE, desktop app, extension, or local runtime) that wraps model inference with user interaction, local state, or tool execution. Captures multi-OS installations, agentic artifacts (MCP, skills, plugins, hooks, policies, credentials, transcripts), and network modes.",
   "type": "object",
@@ -9,7 +9,6 @@
     "name",
     "vendor",
     "homepage",
-    "open_source",
     "categories",
     "surfaces",
     "sources"
@@ -41,7 +40,7 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": {
-        "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/providerCategory"
+        "$ref": "./provider.schema.json#/$defs/providerCategory"
       }
     },
     "surfaces": {
@@ -171,7 +170,7 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "confidence": {
-          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+          "$ref": "./provider.schema.json#/$defs/confidence"
         },
         "notes": { "type": "string" }
       }
@@ -259,7 +258,7 @@
         "format": { "$ref": "#/$defs/artifactFormat" },
         "paths": { "$ref": "#/$defs/pathMap" },
         "confidence": {
-          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+          "$ref": "./provider.schema.json#/$defs/confidence"
         },
         "notes": { "type": "string" }
       }
@@ -281,7 +280,7 @@
           }
         },
         "confidence": {
-          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+          "$ref": "./provider.schema.json#/$defs/confidence"
         },
         "notes": { "type": "string" }
       }

@@ -51,23 +51,19 @@ body:
   - type: dropdown
     id: open_source
     attributes:
-      label: Open source? (required)
+      label: Open source? (optional)
       options:
         - "true"
         - "false"
-    validations:
-      required: true
 
   - type: dropdown
     id: status
     attributes:
-      label: Status (required)
+      label: Status (optional)
       options:
         - active
         - deprecated
         - sunset
-    validations:
-      required: true
 
   - type: dropdown
     id: category

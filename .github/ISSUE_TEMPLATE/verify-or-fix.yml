@@ -1,0 +1,75 @@
+name: Verify or correct an existing entry
+description: Confirm an unverified path/endpoint on your OS, report an inaccurate footprint, or flag a SIEM/osquery false positive.
+title: "[verify] <harness-or-endpoint>"
+labels: ["verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping verify **clAIrvoy**! Most initial entries were seeded as `unverified` drafts and need real-world confirmation across macOS, Windows, and Linux.
+
+  - type: dropdown
+    id: target_type
+    attributes:
+      label: What are you verifying or correcting? (required)
+      options:
+        - Harness (harnesses/*.yaml)
+        - Endpoint (endpoints/*.yaml)
+        - Shared convention (conventions/*.yaml)
+        - Compiled output (dist/osquery, dist/lists, dist/tables, dist/json)
+    validations:
+      required: true
+
+  - type: input
+    id: entry_id
+    attributes:
+      label: File or slug (required)
+      description: For example `harnesses/kiro.yaml`, `endpoints/google.yaml`, or `clairvoy_ai_listening_ports`.
+      placeholder: harnesses/kiro.yaml
+    validations:
+      required: true
+
+  - type: dropdown
+    id: finding
+    attributes:
+      label: Finding (required)
+      options:
+        - Verified accurate on my system (ready to upgrade confidence)
+        - Found an inaccurate path, package/bundle ID, or endpoint
+        - Missing an install method, artifact path, or endpoint on my OS
+        - False positive or syntax issue in SIEM / proxy / osquery
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: environment
+    attributes:
+      label: Environment tested
+      options:
+        - label: macOS
+        - label: Windows
+        - label: Linux
+        - label: WSL2
+        - label: Network / Proxy / DNS logs
+        - label: osquery / Fleet / MDM / SIEM
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you observe? (required)
+      description: |
+        Share the exact paths, bundle/package IDs, registry keys, process names, or hostnames you observed (be sure to redact any usernames, tokens, or private org details!).
+      placeholder: |
+        Tested Kiro IDE 1.6 on Windows 11 24H2:
+        - Confirmed `%USERPROFILE%\.kiro\settings\mcp.json` exists after configuring an MCP server.
+        - Observed `Kiro.exe` installed under `%LOCALAPPDATA%\Programs\Kiro\Kiro.exe`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification method or source URLs (optional)
+      description: Commands used (e.g., `ls`, `Get-AppxPackage`, `mdls`, `osqueryi`, DevTools/proxy capture) or official vendor doc links.
+      placeholder: |
+        Ran `osqueryi "SELECT name, bundle_identifier, path FROM apps WHERE bundle_identifier = 'dev.kiro.desktop';"`

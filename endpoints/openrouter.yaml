@@ -4,7 +4,7 @@
   provider: openrouter
   provider_category: aggregator
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://openrouter.ai/docs/api/reference/overview
     - https://openrouter.ai/docs/quickstart
@@ -15,18 +15,17 @@
   provider: openrouter
   provider_category: aggregator
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://openrouter.ai/docs/guides/privacy/in-region-routing
   notes: EU in-region inference endpoint (https://eu.openrouter.ai/api/v1) restricting routing to European provider endpoints.
 
-- host_pattern: trust.openrouter.ai
+- host_pattern: us.openrouter.ai
   match_type: exact
   provider: openrouter
   provider_category: aggregator
-  endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  endpoint_purpose: inference
+  confidence: unverified
   sources:
-    - https://openrouter.ai/docs/trust-center
-    - https://trust.openrouter.ai
-  notes: OpenRouter public Trust Center portal.
+    - https://openrouter.ai/docs/guides/privacy/in-region-routing
+  notes: US in-region inference endpoint (https://us.openrouter.ai/api/v1) restricting routing to US provider endpoints.

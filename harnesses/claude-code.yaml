@@ -10,14 +10,12 @@ categories:
   - coding_assistant
 surfaces:
   - cli
-  - desktop_app
   - ide_extension
   - web
 related_harnesses:
   - claude-desktop
 supports_conventions:
   - mcp-workspace-json
-  - agent-skills
   - agents-md
 
 installations:
@@ -29,7 +27,7 @@ installations:
       - ~/.local/share/claude/versions/*
     url: https://claude.ai/install.sh
     process_names: [claude]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Recommended native binary installer on macOS and Linux.
 
   - surface: cli
@@ -37,10 +35,10 @@ installations:
     os: [windows]
     paths:
       - "%USERPROFILE%\\.local\\bin\\claude.exe"
-      - "%LOCALAPPDATA%\\Claude\\claude.exe"
+      - "%USERPROFILE%\\.local\\share\\claude\\versions\\*"
     url: https://claude.ai/install.ps1
     process_names: [claude.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Recommended native binary installer on Windows (PowerShell/CMD).
 
   - surface: cli
@@ -48,40 +46,40 @@ installations:
     os: [macos, linux]
     package_id: claude-code
     process_names: [claude]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: winget
     os: [windows]
     package_id: Anthropic.ClaudeCode
     process_names: [claude.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: npm
     os: [macos, linux, windows]
     package_id: "@anthropic-ai/claude-code"
     process_names: [claude, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Deprecated in favor of the native installer; still supported for Node.js 18+ environments.
 
   - surface: ide_extension
     method: vscode_extension
     os: [macos, linux, windows]
     package_id: anthropic.claude-code
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: ide_extension
     method: jetbrains_plugin
     os: [macos, linux, windows]
     package_id: com.anthropic.code.plugin
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: web
     method: web_saas
     os: [web]
     url: https://claude.ai/code
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Cloud-hosted Claude Code sessions on claude.ai/code.
 
 artifacts:
@@ -95,7 +93,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.claude\\settings.json"
         - "%USERPROFILE%\\.claude.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: config
     scope: workspace
@@ -104,11 +102,10 @@ artifacts:
       all:
         - <workspace>/.claude/settings.json
         - <workspace>/.claude/settings.local.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: managed_policy
     scope: system
-    format: json
     paths:
       macos:
         - /Library/Application Support/ClaudeCode/managed-settings.json
@@ -123,7 +120,7 @@ artifacts:
         - "%PROGRAMFILES%\\ClaudeCode\\managed-settings.d"
         - "%PROGRAMFILES%\\ClaudeCode\\managed-mcp.json"
         - "registry:HKLM\\SOFTWARE\\Policies\\ClaudeCode"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Enterprise MDM-enforced settings, drop-in policy fragments (managed-settings.d/), Windows registry policies, and managed MCP allowlists/denylists.
 
   - type: mcp_config
@@ -134,7 +131,7 @@ artifacts:
         - ~/.claude.json
       windows:
         - "%USERPROFILE%\\.claude.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: user
@@ -146,7 +143,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.claude\\skills"
         - "%USERPROFILE%\\.claude\\commands"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: workspace
@@ -155,7 +152,7 @@ artifacts:
       all:
         - <workspace>/.claude/skills
         - <workspace>/.claude/commands
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: user
@@ -167,7 +164,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.claude\\plugins"
         - "%USERPROFILE%\\.claude\\agents"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: workspace
@@ -175,7 +172,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.claude/agents
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: user
@@ -187,7 +184,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.claude\\CLAUDE.md"
         - "%USERPROFILE%\\.claude\\rules"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: workspace
@@ -198,7 +195,7 @@ artifacts:
         - <workspace>/CLAUDE.local.md
         - <workspace>/.claude/CLAUDE.md
         - <workspace>/.claude/rules
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: user
@@ -208,7 +205,7 @@ artifacts:
         - ~/.claude/settings.json
       windows:
         - "%USERPROFILE%\\.claude\\settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-level PreToolUse/PostToolUse/SessionStart hooks under the 'hooks' key in settings.json.
 
   - type: hooks
@@ -218,7 +215,7 @@ artifacts:
       all:
         - <workspace>/.claude/settings.json
         - <workspace>/.claude/settings.local.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace PreToolUse/PostToolUse/SessionStart shell and HTTP hooks under the 'hooks' key in settings.json.
 
   - type: credentials
@@ -232,7 +229,7 @@ artifacts:
         - ~/.claude/.credentials.json
       windows:
         - "%USERPROFILE%\\.claude\\.credentials.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: macOS uses Keychain ('Claude Code-credentials') with fallback to ~/.claude/.credentials.json when keychain is locked.
 
   - type: transcripts_state
@@ -245,7 +242,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.claude\\projects"
         - "%USERPROFILE%\\.claude\\history.jsonl"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 modes:
   - id: default
@@ -257,14 +254,14 @@ modes:
       - console.anthropic.com
       - platform.claude.com
       - sso.claude.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_bedrock
     description: AWS Bedrock backend (CLAUDE_CODE_USE_BEDROCK=1). Routes inference through Bedrock; AWS credentials authorize calls.
     endpoints:
       - bedrock-runtime.us-east-1.amazonaws.com
       - bedrock-runtime.us-west-2.amazonaws.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Region-specific. Real deployments hit whichever region the AWS profile is configured for.
 
   - id: platform_managed_vertex
@@ -272,14 +269,14 @@ modes:
     endpoints:
       - us-east5-aiplatform.googleapis.com
       - europe-west1-aiplatform.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Region-specific. Real deployments hit the configured Vertex region.
 
   - id: platform_managed_foundry
     description: Microsoft Foundry backend (CLAUDE_CODE_USE_FOUNDRY=1). Uses Microsoft Entra ID or Foundry API credentials.
     endpoints:
       - services.ai.azure.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Resource-specific (<ANTHROPIC_FOUNDRY_RESOURCE>.services.ai.azure.com).
 
 supports_local_endpoints: true
@@ -295,7 +292,6 @@ sources:
   - https://code.claude.com/docs/en/memory
   - https://code.claude.com/docs/en/network-config
   - https://github.com/anthropics/claude-code
-last_verified: "2026-12-08"
 notes: |
   Anthropic's agentic coding harness across CLI, IDE extensions, and desktop (Code tab in Claude Desktop) / web surfaces.
   Supports direct Anthropic API, AWS Bedrock, Google Vertex AI, Microsoft Foundry, and custom/local Anthropic-compatible endpoints via ANTHROPIC_BASE_URL.

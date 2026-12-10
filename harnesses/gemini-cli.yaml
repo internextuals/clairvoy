@@ -20,7 +20,6 @@ related_harnesses:
   - antigravity
 supports_conventions:
   - agent-skills
-  - agents-md
 
 installations:
   - surface: cli
@@ -28,14 +27,14 @@ installations:
     os: [macos, linux, windows]
     package_id: "@google/gemini-cli"
     process_names: [gemini, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: homebrew
     os: [macos, linux]
     package_id: gemini-cli
     process_names: [gemini]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 artifacts:
   - type: config
@@ -46,7 +45,7 @@ artifacts:
         - ~/.gemini/settings.json
       windows:
         - "%USERPROFILE%\\.gemini\\settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: config
     scope: workspace
@@ -54,7 +53,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.gemini/settings.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: managed_policy
     scope: system
@@ -69,7 +68,7 @@ artifacts:
       windows:
         - "%PROGRAMDATA%\\gemini-cli\\settings.json"
         - "%PROGRAMDATA%\\gemini-cli\\system-defaults.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: >-
       System-wide override (settings.json) and baseline (system-defaults.json)
       policies; overridable via GEMINI_CLI_SYSTEM_SETTINGS_PATH and
@@ -83,7 +82,7 @@ artifacts:
         - ~/.gemini/settings.json
       windows:
         - "%USERPROFILE%\\.gemini\\settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Configured under the `mcpServers` key in settings.json.
 
   - type: mcp_config
@@ -92,7 +91,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.gemini/settings.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Configured under the `mcpServers` key in workspace settings.json.
 
   - type: skills
@@ -105,7 +104,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\skills"
         - "%USERPROFILE%\\.agents\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: workspace
@@ -114,7 +113,7 @@ artifacts:
       all:
         - <workspace>/.gemini/skills
         - <workspace>/.agents/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: user
@@ -124,7 +123,7 @@ artifacts:
         - ~/.gemini/extensions
       windows:
         - "%USERPROFILE%\\.gemini\\extensions"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: user
@@ -134,7 +133,7 @@ artifacts:
         - ~/.gemini/GEMINI.md
       windows:
         - "%USERPROFILE%\\.gemini\\GEMINI.md"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: workspace
@@ -142,7 +141,7 @@ artifacts:
     paths:
       all:
         - <workspace>/GEMINI.md
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: user
@@ -152,7 +151,7 @@ artifacts:
         - ~/.gemini/settings.json
       windows:
         - "%USERPROFILE%\\.gemini\\settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Lifecycle hooks configured under the `hooks` key in settings.json.
 
   - type: hooks
@@ -161,7 +160,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.gemini/settings.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-scoped lifecycle hooks configured under the `hooks` key in workspace settings.json.
 
   - type: credentials
@@ -174,7 +173,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\oauth_creds.json"
         - "%USERPROFILE%\\.gemini\\google_accounts.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: OAuth tokens (oauth_creds.json) and Google account index metadata (google_accounts.json).
 
   - type: transcripts_state
@@ -187,7 +186,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\tmp"
         - "%USERPROFILE%\\.gemini\\history"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Per-project chat/checkpoint state (tmp/<project_hash>/) and shadow git snapshots (history/<project_hash>/).
 
 modes:
@@ -196,13 +195,13 @@ modes:
     endpoints:
       - generativelanguage.googleapis.com
       - cloudcode-pa.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_vertex
     description: Google Cloud Vertex AI backend (GOOGLE_GENAI_USE_VERTEXAI=true).
     endpoints:
       - aiplatform.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 supports_custom_openai_base_url: false
 
@@ -210,6 +209,5 @@ sources:
   - https://github.com/google-gemini/gemini-cli
   - https://geminicli.com
   - https://geminicli.com/docs/
-  - https://ai.google.dev/gemini-cli
-last_verified: "2026-12-08"
+  - https://developers.google.com/gemini-code-assist/docs/gemini-cli
 notes: Google's open-source terminal AI coding agent.

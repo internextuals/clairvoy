@@ -4,7 +4,7 @@
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cloud.google.com/vertex-ai/docs/reference/rest
   notes: Global Vertex AI API endpoint.
@@ -14,7 +14,7 @@
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cloud.google.com/vertex-ai/docs/reference/rest
   notes: Regional Vertex AI endpoint for us-east5 (commonly used for Anthropic Claude on Vertex).
@@ -24,7 +24,7 @@
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cloud.google.com/vertex-ai/docs/reference/rest
   notes: Regional Vertex AI endpoint for us-central1.
@@ -34,7 +34,7 @@
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cloud.google.com/vertex-ai/docs/reference/rest
   notes: Regional Vertex AI endpoint for europe-west1.

@@ -4,7 +4,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Primary Cursor API for chat, agent requests, auth, and data synchronization.
@@ -14,7 +14,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Cursor Tab inline completion requests (requires HTTP/2).
@@ -24,27 +24,27 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Regional Cursor Tab generation endpoint (requires HTTP/2).
 
 - host_pattern: api5.cursor.sh
-  match_type: exact
+  match_type: suffix
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
-  notes: Core and agentic API infrastructure endpoint.
+  notes: Core and agentic API infrastructure domain suffix (including agent.api5.cursor.sh).
 
 - host_pattern: api.cursor.com
   match_type: exact
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Primary Cursor API and authentication host.
@@ -54,7 +54,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: file_upload
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Codebase indexing and semantic search endpoint (requires HTTP/2).
@@ -64,7 +64,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Covers regional *.gcpp.cursor.sh, adminportal42.cursor.sh, and Cursor API subdomains.
@@ -74,7 +74,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Covers marketplace.cursorapi.com for extension downloads and related API assets.
@@ -84,7 +84,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Static assets and CDN distribution for Cursor.
@@ -94,7 +94,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: Cursor Cloud Agents VM endpoints (*.cursorvm.com).
@@ -104,7 +104,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com/docs/reference/network
   notes: IDE and CLI update downloads.
@@ -114,7 +114,7 @@
   provider: cursor
   provider_category: coding_assistant
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://cursor.com
   notes: Cursor web portal, cloud agents dashboard, and account settings.

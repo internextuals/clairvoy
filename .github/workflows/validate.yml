@@ -55,7 +55,7 @@ jobs:
             --base-ref "origin/${BASE_REF}" \
             --output ci-derived.yaml
 
-      - name: Comment derived fields on PR
+      - name: Publish derived fields to job summary and PR
         if: github.event_name == 'pull_request' && steps.resolve.outcome == 'success'
         uses: actions/github-script@v7
         with:
@@ -70,12 +70,28 @@ jobs:
               'These fields are automatically stored in `state/endpoint-enrichment.json` on nightly runs; human YAML stays untouched.',
               '',
               '```yaml',
-              derived,
+              derived.trimEnd(),
               '```',
             ].join('\n');
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body,
-            });
+
+            // Always publish to the Actions step summary so external fork PRs see probe output
+            // even when GITHUB_TOKEN is read-only.
+            await core.summary.addRaw(body + '\n').write();
+
+            const pr = context.payload.pull_request;
+            const isSameRepo = pr && pr.head && pr.head.repo && pr.base && pr.base.repo &&
+              pr.head.repo.full_name === pr.base.repo.full_name;
+            if (!isSameRepo) {
+              core.info('Fork PR detected; skipped PR comment because GITHUB_TOKEN is read-only on forks.');
+              return;
+            }
+            try {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            } catch (err) {
+              core.warning(`Unable to post PR comment (non-fatal): ${err.message}`);
+            }

@@ -30,28 +30,26 @@ installations:
     os: [macos, linux, windows]
     package_id: openclaw
     process_names: [openclaw, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global npm CLI and Gateway runtime (`npm install -g openclaw@latest`).
 
   - surface: cli
     method: native_installer
     os: [macos, linux]
     paths:
-      - ~/.local/bin/openclaw
+      - ~/.openclaw/bin/openclaw
     url: https://openclaw.ai/install.sh
     process_names: [openclaw, node]
-    confidence: verified_vendor_docs
-    notes: Official install script (`curl -fsSL https://openclaw.ai/install.sh | bash`); `install-cli.sh` also supports self-contained `~/.openclaw` prefix installs.
+    confidence: unverified
+    notes: Official install script (`curl -fsSL https://openclaw.ai/install.sh | bash`, defaults to global `npm install -g openclaw@latest`; `install-cli.sh` installs under `~/.openclaw/bin`).
 
   - surface: cli
     method: native_installer
     os: [windows]
-    paths:
-      - "%USERPROFILE%\\.local\\bin\\openclaw.exe"
     url: https://openclaw.ai/install.ps1
-    process_names: [openclaw.exe, node.exe]
-    confidence: community_reported
-    notes: Official PowerShell installer (`irm https://openclaw.ai/install.ps1 | iex`); WSL2 Ubuntu is recommended on Windows.
+    process_names: [node.exe]
+    confidence: unverified
+    notes: Official PowerShell installer (`irm https://openclaw.ai/install.ps1 | iex`, defaults to global `npm install -g openclaw@latest` shims in `%APPDATA%\npm`); WSL2 Ubuntu is recommended on Windows.
 
   - surface: desktop_app
     method: dmg_pkg
@@ -61,17 +59,17 @@ installations:
       - ~/Applications/OpenClaw.app
     bundle_id: ai.openclaw.mac
     process_names: [OpenClaw]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: macOS companion desktop app (debug builds use bundle ID ai.openclaw.mac.debug).
 
   - surface: desktop_app
     method: msi_exe
     os: [windows]
     paths:
-      - "%LOCALAPPDATA%\\Programs\\OpenClawCompanion\\OpenClawCompanion.exe"
-    process_names: [OpenClawCompanion.exe]
-    confidence: inferred
-    notes: Windows Hub companion app (`OpenClawCompanion-Setup-x64.exe` / `OpenClawCompanion-Setup-arm64.exe`; MSIX Gateway package identity `OpenClawFoundation.OpenClawGateway`).
+      - "%LOCALAPPDATA%\\OpenClawTray\\OpenClaw.Tray.WinUI.exe"
+    process_names: [OpenClaw.Tray.WinUI.exe]
+    confidence: unverified
+    notes: Windows Hub companion WinUI 3 tray app (`OpenClawCompanion-Setup-x64.exe` / `OpenClawCompanion-Setup-arm64.exe`; state under `%APPDATA%\OpenClawTray`; MSIX Gateway package identity `OpenClawFoundation.OpenClawGateway`).
 
   - surface: desktop_app
     method: appimage_tarball
@@ -79,7 +77,7 @@ installations:
     paths:
       - ~/.local/bin/OpenClaw.AppImage
     process_names: [OpenClaw]
-    confidence: community_reported
+    confidence: unverified
     notes: Linux AppImage / .deb desktop companion release.
 
 artifacts:
@@ -91,7 +89,7 @@ artifacts:
         - ~/.openclaw/openclaw.json
       windows:
         - "%USERPROFILE%\\.openclaw\\openclaw.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Core Gateway, provider, channel, and routing configuration (JSON5).
 
   - type: config
@@ -102,7 +100,7 @@ artifacts:
         - ~/.openclaw/exec-approvals.json
       windows:
         - "%USERPROFILE%\\.openclaw\\exec-approvals.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Host command execution guardrails and allowlist/approval policy (`openclaw approvals` / `openclaw exec-policy`).
 
   - type: mcp_config
@@ -113,7 +111,7 @@ artifacts:
         - ~/.openclaw/openclaw.json
       windows:
         - "%USERPROFILE%\\.openclaw\\openclaw.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Outbound MCP server definitions (`stdio`, `streamable-http`, `sse`) are configured under `mcp.servers` in openclaw.json.
 
   - type: skills
@@ -124,7 +122,7 @@ artifacts:
         - ~/.openclaw/skills
       windows:
         - "%USERPROFILE%\\.openclaw\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-installed SKILL.md packs (including ClawHub installs).
 
   - type: skills
@@ -133,7 +131,7 @@ artifacts:
     paths:
       all:
         - <workspace>/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Agent workspace-scoped skills directory.
 
   - type: plugins_extensions
@@ -144,7 +142,7 @@ artifacts:
         - ~/.openclaw/extensions
       windows:
         - "%USERPROFILE%\\.openclaw\\extensions"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Executable Gateway plugins for channels, providers, and MCP servers.
 
   - type: hooks
@@ -155,7 +153,7 @@ artifacts:
         - ~/.openclaw/hooks
       windows:
         - "%USERPROFILE%\\.openclaw\\hooks"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Internal Gateway lifecycle event hooks.
 
   - type: rules_instructions
@@ -168,7 +166,7 @@ artifacts:
         - <workspace>/USER.md
         - <workspace>/TOOLS.md
         - <workspace>/MEMORY.md
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Agent identity, operating manual, and workspace memory files (default workspace lives under ~/.openclaw/workspace).
 
   - type: credentials
@@ -179,7 +177,7 @@ artifacts:
         - ~/.openclaw/credentials
       windows:
         - "%USERPROFILE%\\.openclaw\\credentials"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: "Channel tokens and provider auth credentials (per-agent `auth-profiles.json` under `~/.openclaw/agents/<id>/agent/`, macOS Keychain for companion sessions, and `env:` / SecretRef references in openclaw.json)."
 
   - type: transcripts_state
@@ -190,7 +188,7 @@ artifacts:
         - ~/.openclaw/agents
       windows:
         - "%USERPROFILE%\\.openclaw\\agents"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Per-agent session transcripts (JSONL) and persistent state under ~/.openclaw/agents/<id>/sessions.
 
 byok_providers:
@@ -216,7 +214,6 @@ sources:
   - https://docs.openclaw.ai/cli/mcp
   - https://github.com/openclaw/openclaw
   - https://www.npmjs.com/package/openclaw
-last_verified: "2026-12-08"
 notes: |
   Open-source autonomous personal AI agent and multi-channel Gateway (WhatsApp, Telegram, Discord, Slack, Web).
   BYOK-first architecture; no first-party hosted inference endpoint.

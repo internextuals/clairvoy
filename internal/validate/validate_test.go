@@ -16,6 +16,7 @@ func TestValidatePathTokens(t *testing.T) {
 		{"/Library/Application Support/ClaudeCode/managed-settings.json", "macos", "managed_policy"},
 		{"keychain:Claude Code-credentials", "macos", "credentials"},
 		{`%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe`, "windows", "installation"},
+		{`%PROGRAMFILES(X86)%\Sample\Sample.exe`, "windows", "installation"},
 		{`%USERPROFILE%\.codex\config.toml`, "windows", "config"},
 		{"<workspace>/.mcp.json", "all", "mcp_config"},
 	}

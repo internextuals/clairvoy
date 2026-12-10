@@ -18,27 +18,39 @@ installations:
     method: web_saas
     os: [web]
     url: https://chatgpt.com
-    confidence: verified_vendor_docs
+    confidence: unverified
+
+  - surface: desktop_app
+    method: dmg_pkg
+    os: [macos]
+    bundle_id: com.openai.codex
+    paths:
+      - /Applications/ChatGPT.app
+      - ~/Applications/ChatGPT.app
+    process_names: [ChatGPT]
+    url: https://chatgpt.com/download
+    confidence: unverified
+    notes: Unified ChatGPT/Work/Codex desktop app (uses CFBundleIdentifier com.openai.codex since July 2026).
 
   - surface: desktop_app
     method: dmg_pkg
     os: [macos]
     bundle_id: com.openai.chat
     paths:
+      - /Applications/ChatGPT Classic.app
       - /Applications/ChatGPT.app
-      - ~/Applications/ChatGPT.app
     process_names: [ChatGPT]
-    url: https://chatgpt.com/download
-    confidence: verified_vendor_docs
+    confidence: unverified
+    notes: Legacy ChatGPT Classic macOS app (bundle ID com.openai.chat).
 
   - surface: desktop_app
     method: ms_store
     os: [windows]
     package_id: "9PLM9XGG6VKS"
     url: https://apps.microsoft.com/detail/9plm9xgg6vks
-    process_names: [ChatGPT.exe]
-    confidence: verified_vendor_docs
-    notes: Microsoft Store package (OpenAI.ChatGPT-Desktop_*); also installable via winget install --id 9PLM9XGG6VKS -s msstore or Microsoft Intune.
+    process_names: [ChatGPT.exe, Codex.exe]
+    confidence: unverified
+    notes: Unified ChatGPT/Work/Codex Microsoft Store MSIX package (OpenAI.Codex_*); legacy ChatGPT Classic used Store ID 9NT1R1C2HH7J (OpenAI.ChatGPT-Desktop_*).
 
 artifacts:
   - type: managed_policy
@@ -49,7 +61,7 @@ artifacts:
       windows:
         - "registry:HKLM\\SOFTWARE\\Policies\\OpenAI\\Codex"
         - "registry:HKCU\\SOFTWARE\\Policies\\OpenAI\\Codex"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Enterprise MDM/GPO policies for the unified ChatGPT desktop app's built-in Chromium browser (preference domain com.openai.codex on macOS; SOFTWARE\Policies\OpenAI\Codex registry path on Windows).
 
   - type: transcripts_state
@@ -57,11 +69,13 @@ artifacts:
     format: directory
     paths:
       macos:
+        - ~/Library/Application Support/com.openai.codex
         - ~/Library/Application Support/com.openai.chat
       windows:
+        - "%LOCALAPPDATA%\\Packages\\OpenAI.Codex_*"
         - "%LOCALAPPDATA%\\Packages\\OpenAI.ChatGPT-Desktop_*"
-    confidence: community_reported
-    notes: Local app support, caches, and MSIX package state; core conversation history is cloud-synced.
+    confidence: unverified
+    notes: Local app support, caches, and MSIX package state (unified OpenAI.Codex_* and legacy OpenAI.ChatGPT-Desktop_*); core conversation history is cloud-synced.
 
 modes:
   - id: default
@@ -75,7 +89,7 @@ modes:
       - oaistatic.com
       - oaiusercontent.com
       - oaistatsig.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Uses WebSockets over TCP/443 to chatgpt.com and UDP/3478 for ChatGPT Voice.
 
 supports_local_endpoints: false
@@ -89,5 +103,4 @@ sources:
   - https://help.openai.com/en/articles/9996905-chatgpt-desktop-app-for-windows
   - https://help.openai.com/en/articles/9471840-data-retention-in-the-chatgpt-macos-app
   - https://apps.microsoft.com/detail/9plm9xgg6vks
-last_verified: "2026-12-08"
 notes: Web and desktop ChatGPT surfaces share equivalent network endpoints. Unified desktop app combines Chat, Work, and Codex.

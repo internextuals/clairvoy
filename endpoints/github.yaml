@@ -4,9 +4,9 @@
   provider: github
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
-    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+    - https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot
   notes: Primary GitHub Copilot inference, chat, and Copilot CLI API endpoint.
 
 - host_pattern: githubcopilot.com
@@ -14,9 +14,9 @@
   provider: github
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
-    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+    - https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot
   notes: Covers *.individual.githubcopilot.com, *.business.githubcopilot.com, and *.enterprise.githubcopilot.com.
 
 - host_pattern: copilot-proxy.githubusercontent.com
@@ -24,9 +24,9 @@
   provider: github
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
-    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+    - https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot
   notes: GitHub Copilot inline completion proxy endpoint.
 
 - host_pattern: api.github.com
@@ -35,9 +35,9 @@
   provider_category: coding_assistant
   endpoint_purpose: auth
   shared_infrastructure: true
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
-    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+    - https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot
   notes: GitHub REST API used for Copilot token exchange, user verification, and org membership.
 
 - host_pattern: github.com
@@ -46,7 +46,7 @@
   provider_category: coding_assistant
   endpoint_purpose: auth
   shared_infrastructure: true
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
-    - https://docs.github.com/en/copilot/managing-copilot/configure-personal-settings/configuring-network-settings-for-github-copilot
+    - https://docs.github.com/en/copilot/how-to-use-copilot/configuring-network-settings-for-github-copilot
   notes: GitHub OAuth login and web UI surfaces for Copilot.

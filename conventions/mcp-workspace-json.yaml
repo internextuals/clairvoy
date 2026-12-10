@@ -10,7 +10,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.mcp.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Team-shared project MCP server definitions checked into repositories.
 sources:
   - https://modelcontextprotocol.io

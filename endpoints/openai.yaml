@@ -4,7 +4,7 @@
   provider: openai
   provider_category: frontier_lab_api
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://platform.openai.com/docs/api-reference/introduction
   notes: Primary REST API for chat completions, responses, embeddings, etc.
@@ -14,7 +14,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://chatgpt.com
     - https://help.openai.com/en/articles/6783457-what-is-chatgpt
@@ -25,7 +25,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://help.openai.com/en/articles/9624314-chat-openai-com-is-now-chatgpt-com
   notes: Legacy ChatGPT host; still resolves and 301-redirects to chatgpt.com.
@@ -35,7 +35,7 @@
   provider: openai
   provider_category: frontier_lab_api
   endpoint_purpose: console
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://platform.openai.com
   notes: Developer console for API key management, usage, and docs.
@@ -45,7 +45,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: cdn_assets
-  confidence: verified_observed
+  confidence: unverified
   sources:
     - https://chatgpt.com
   notes: |
@@ -58,7 +58,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: cdn_assets
-  confidence: verified_observed
+  confidence: unverified
   sources:
     - https://chatgpt.com
   notes: |
@@ -70,8 +70,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: auth
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
   notes: OpenAI authentication endpoints (including auth.openai.com subdomains).
@@ -81,8 +80,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: auth
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
   notes: OpenAI Auth0 login endpoint.
@@ -92,8 +90,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
   notes: ChatGPT desktop app web UI / session endpoint.
@@ -103,8 +100,7 @@
   provider: openai
   provider_category: frontier_lab_ui
   endpoint_purpose: telemetry
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://help.openai.com/en/articles/10029758-network-recommendations-for-chatgpt-errors-on-web-and-apps
   notes: OpenAI feature flagging and client telemetry domain.

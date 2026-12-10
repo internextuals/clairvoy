@@ -4,7 +4,17 @@ An open-source catalog of **AI harnesses**, their **host footprints** (installat
 
 In `clairvoy`, a **harness** is any client application, CLI, IDE, extension, or agent runtime that wraps model inference with user interaction, local state, or tool execution.
 
-Source data lives in human-readable YAML. A zero-dependency Go CLI validates every entry against JSON Schemas and compiles `dist/` into inverted lookups and flat tables that detection pipelines actually want.
+Source data lives in human-readable YAML. A self-contained Go CLI validates every entry against JSON Schemas and compiles `dist/` into inverted lookups and flat tables that detection pipelines actually want.
+
+> [!IMPORTANT]
+> **Status: Early Draft — Community Verification Needed**
+>
+> `clairvoy` is an active work-in-progress, not a finished production feed yet. The initial catalog was seeded from public documentation and research, so every entry currently carries `confidence: unverified` until a human verifies it on a real machine or network capture. No single person has every OS, package manager, MDM setup, and AI harness installed—**we need community help to make this production-ready:**
+>
+> 1. **Verify footprints on your OS** (Windows, Linux, macOS, WSL2) and graduate entries from `unverified` to `verified_observed` or `verified_docs` via a PR or the [**Verify or correct an existing entry**](./.github/ISSUE_TEMPLATE/verify-or-fix.yml) issue form.
+> 2. **Confirm live network traffic** (regional inference hosts, OAuth/SSO flows, telemetry, and transcript-sharing domains).
+> 3. **Add missing harnesses & local runtimes** (e.g., Ollama, LM Studio, Windsurf, Continue, Zed, JetBrains AI/Junie, Amazon Q, Warp).
+> 4. **Field-test `dist/` outputs** in osquery/Fleet, Splunk, Sentinel, proxies, or DuckDB and report false positives or schema improvements.
 
 ---
 
@@ -81,8 +91,8 @@ Trimmed example from [`endpoints/anthropic.yaml`](./endpoints/anthropic.yaml):
   provider: anthropic
   provider_category: frontier_lab_api
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
-  sources: [https://docs.claude.com/en/api/overview]
+  confidence: unverified
+  sources: [https://platform.claude.com/docs/en/api/overview]
 ```
 
 ### `dist/`
@@ -91,7 +101,7 @@ Compiled, deterministic outputs built from the YAML sources for downstream tools
 - **`dist/json/`** — Full catalogs plus inverted lookups (`endpoint-to-harnesses.json` and `path-to-harnesses.json`) for answering *"what harness owns this host or path?"*
 - **`dist/tables/`** — Flat `.csv` and `.jsonl` tables (`harness_installations`, `harness_artifacts`, `endpoints`) for Splunk, Sentinel, Snowflake, Databricks, and DuckDB.
 - **`dist/lists/`** — `domains.txt` and `domains-strict.txt` (excluding `shared_infrastructure: true` hosts) for DNS/proxy lists.
-- **`dist/osquery/`** — `clairvoy-ai.pack.json` for macOS bundle IDs, cross-OS file paths, and local runtime listening ports.
+- **`dist/osquery/`** — `clairvoy-ai.pack.json` for macOS bundle IDs, cross-OS file paths, and local agent server listening ports.
 
 Example from `dist/json/path-to-harnesses.json`:
 
@@ -133,8 +143,9 @@ go install github.com/internextuals/clairvoy/cmd/...@latest
 
 ## Contributing
 
+- **Verify or fix an existing entry:** Tested a harness on your OS or spotted an inaccurate path/endpoint? File a [**Verify or correct an existing entry**](./.github/ISSUE_TEMPLATE/verify-or-fix.yml) issue or open a PR upgrading `confidence: unverified` to `verified_observed` / `verified_docs`.
 - **Pull request:** Add or update YAML under `harnesses/`, `conventions/`, `providers/`, or `endpoints/` — see [CONTRIBUTING.md](./CONTRIBUTING.md).
-- **Issue form:** Suggest a harness or endpoint via [`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/).
+- **Suggest new coverage:** Propose a harness or endpoint via [`new-harness.yml`](./.github/ISSUE_TEMPLATE/new-harness.yml) or [`new-endpoint.yml`](./.github/ISSUE_TEMPLATE/new-endpoint.yml).
 
 ## License
 

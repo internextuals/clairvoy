@@ -4,8 +4,7 @@
   provider: azure
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://learn.microsoft.com/en-us/azure/ai-foundry/
     - https://code.claude.com/docs/en/network-config
@@ -16,8 +15,7 @@
   provider: azure
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview
   notes: Azure OpenAI Service resource inference endpoints.

@@ -52,6 +52,9 @@ func Load(root string) (*Catalog, error) {
 			if len(eps[i].Ports) == 0 {
 				eps[i].Ports = []int{443}
 			}
+			if eps[i].Confidence == "" {
+				eps[i].Confidence = "unverified"
+			}
 		}
 		cat.Endpoints = append(cat.Endpoints, eps...)
 	}
@@ -66,6 +69,11 @@ func Load(root string) (*Catalog, error) {
 			return nil, err
 		}
 		c.SourceFile = relPath(root, path)
+		for i := range c.Artifacts {
+			if c.Artifacts[i].Confidence == "" {
+				c.Artifacts[i].Confidence = "unverified"
+			}
+		}
 		cat.Conventions = append(cat.Conventions, c)
 	}
 
@@ -81,6 +89,21 @@ func Load(root string) (*Catalog, error) {
 		h.SourceFile = relPath(root, path)
 		if h.Status == "" {
 			h.Status = "active"
+		}
+		for i := range h.Installations {
+			if h.Installations[i].Confidence == "" {
+				h.Installations[i].Confidence = "unverified"
+			}
+		}
+		for i := range h.Artifacts {
+			if h.Artifacts[i].Confidence == "" {
+				h.Artifacts[i].Confidence = "unverified"
+			}
+		}
+		for i := range h.Modes {
+			if h.Modes[i].Confidence == "" {
+				h.Modes[i].Confidence = "unverified"
+			}
 		}
 		cat.Harnesses = append(cat.Harnesses, h)
 	}

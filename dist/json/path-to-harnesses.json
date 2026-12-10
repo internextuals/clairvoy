@@ -195,6 +195,15 @@
       "os": "windows"
     }
   ],
+  "%APPDATA%\\devin\\AGENTS.md": [
+    {
+      "harness_id": "devin",
+      "kind": "artifact",
+      "artifact_type": "rules_instructions",
+      "scope": "user",
+      "os": "windows"
+    }
+  ],
   "%APPDATA%\\devin\\cli": [
     {
       "harness_id": "devin",
@@ -231,11 +240,11 @@
       "os": "windows"
     }
   ],
-  "%APPDATA%\\opencode\\opencode.json": [
+  "%APPDATA%\\devin\\skills": [
     {
-      "harness_id": "opencode",
+      "harness_id": "devin",
       "kind": "artifact",
-      "artifact_type": "config",
+      "artifact_type": "skills",
       "scope": "user",
       "os": "windows"
     }
@@ -249,12 +258,21 @@
       "os": "windows"
     }
   ],
-  "%LOCALAPPDATA%\\Claude\\claude.exe": [
+  "%LOCALAPPDATA%\\Cline\\cline-app.exe": [
     {
-      "harness_id": "claude-code",
+      "harness_id": "cline",
       "kind": "installation",
-      "surface": "cli",
-      "method": "native_installer",
+      "surface": "desktop_app",
+      "method": "msi_exe",
+      "os": "windows"
+    }
+  ],
+  "%LOCALAPPDATA%\\OpenClawTray\\OpenClaw.Tray.WinUI.exe": [
+    {
+      "harness_id": "openclaw",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "msi_exe",
       "os": "windows"
     }
   ],
@@ -285,6 +303,15 @@
       "os": "windows"
     }
   ],
+  "%LOCALAPPDATA%\\Packages\\OpenAI.Codex_*": [
+    {
+      "harness_id": "chatgpt",
+      "kind": "artifact",
+      "artifact_type": "transcripts_state",
+      "scope": "user",
+      "os": "windows"
+    }
+  ],
   "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe": [
     {
       "harness_id": "antigravity",
@@ -303,20 +330,20 @@
       "os": "windows"
     }
   ],
+  "%LOCALAPPDATA%\\Programs\\Goose\\goose.exe": [
+    {
+      "harness_id": "goose",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "msi_exe",
+      "os": "windows"
+    }
+  ],
   "%LOCALAPPDATA%\\Programs\\Kiro\\Kiro.exe": [
     {
       "harness_id": "kiro",
       "kind": "installation",
       "surface": "ide",
-      "method": "msi_exe",
-      "os": "windows"
-    }
-  ],
-  "%LOCALAPPDATA%\\Programs\\OpenClawCompanion\\OpenClawCompanion.exe": [
-    {
-      "harness_id": "openclaw",
-      "kind": "installation",
-      "surface": "desktop_app",
       "method": "msi_exe",
       "os": "windows"
     }
@@ -339,12 +366,12 @@
       "os": "windows"
     }
   ],
-  "%LOCALAPPDATA%\\amp\\secrets.json": [
+  "%LOCALAPPDATA%\\agy\\bin\\agy.exe": [
     {
-      "harness_id": "amp",
-      "kind": "artifact",
-      "artifact_type": "credentials",
-      "scope": "user",
+      "harness_id": "antigravity",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "native_installer",
       "os": "windows"
     }
   ],
@@ -702,14 +729,6 @@
       "source_convention": "agent-skills"
     },
     {
-      "harness_id": "claude-code",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "windows",
-      "source_convention": "agent-skills"
-    },
-    {
       "harness_id": "cline",
       "kind": "artifact",
       "artifact_type": "skills",
@@ -766,14 +785,6 @@
       "source_convention": "agent-skills"
     },
     {
-      "harness_id": "hermes",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "windows",
-      "source_convention": "agent-skills"
-    },
-    {
       "harness_id": "kilo-code",
       "kind": "artifact",
       "artifact_type": "skills",
@@ -783,14 +794,6 @@
     },
     {
       "harness_id": "kiro",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "windows",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "nanoclaw",
       "kind": "artifact",
       "artifact_type": "skills",
       "scope": "user",
@@ -1432,6 +1435,15 @@
       "os": "windows"
     }
   ],
+  "%USERPROFILE%\\.copilot\\settings.json": [
+    {
+      "harness_id": "github-copilot",
+      "kind": "artifact",
+      "artifact_type": "config",
+      "scope": "user",
+      "os": "windows"
+    }
+  ],
   "%USERPROFILE%\\.copilot\\skills": [
     {
       "harness_id": "github-copilot",
@@ -1881,15 +1893,6 @@
       "os": "windows"
     }
   ],
-  "%USERPROFILE%\\.local\\bin\\agy.exe": [
-    {
-      "harness_id": "antigravity",
-      "kind": "installation",
-      "surface": "cli",
-      "method": "native_installer",
-      "os": "windows"
-    }
-  ],
   "%USERPROFILE%\\.local\\bin\\aider.exe": [
     {
       "harness_id": "aider",
@@ -1926,9 +1929,18 @@
       "os": "windows"
     }
   ],
-  "%USERPROFILE%\\.local\\bin\\openclaw.exe": [
+  "%USERPROFILE%\\.local\\share\\amp\\secrets.json": [
     {
-      "harness_id": "openclaw",
+      "harness_id": "amp",
+      "kind": "artifact",
+      "artifact_type": "credentials",
+      "scope": "user",
+      "os": "windows"
+    }
+  ],
+  "%USERPROFILE%\\.local\\share\\claude\\versions\\*": [
+    {
+      "harness_id": "claude-code",
       "kind": "installation",
       "surface": "cli",
       "method": "native_installer",
@@ -1958,6 +1970,15 @@
       "harness_id": "opencode",
       "kind": "artifact",
       "artifact_type": "credentials",
+      "scope": "user",
+      "os": "windows"
+    }
+  ],
+  "%USERPROFILE%\\.local\\share\\opencode\\opencode.db": [
+    {
+      "harness_id": "opencode",
+      "kind": "artifact",
+      "artifact_type": "transcripts_state",
       "scope": "user",
       "os": "windows"
     }
@@ -2066,15 +2087,6 @@
       "harness_id": "oh-my-pi",
       "kind": "artifact",
       "artifact_type": "skills",
-      "scope": "user",
-      "os": "windows"
-    }
-  ],
-  "%USERPROFILE%\\.omp\\mcp.json": [
-    {
-      "harness_id": "oh-my-pi",
-      "kind": "artifact",
-      "artifact_type": "mcp_config",
       "scope": "user",
       "os": "windows"
     }
@@ -2293,22 +2305,6 @@
       "os": "windows"
     }
   ],
-  "%USERPROFILE%\\nanoclaw\\.env": [
-    {
-      "harness_id": "nanoclaw",
-      "kind": "artifact",
-      "artifact_type": "config",
-      "scope": "user",
-      "os": "windows"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "kind": "artifact",
-      "artifact_type": "credentials",
-      "scope": "user",
-      "os": "windows"
-    }
-  ],
   "/Applications/Antigravity.app": [
     {
       "harness_id": "antigravity",
@@ -2327,9 +2323,25 @@
       "os": "macos"
     }
   ],
+  "/Applications/ChatGPT Classic.app": [
+    {
+      "harness_id": "chatgpt",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "dmg_pkg",
+      "os": "macos"
+    }
+  ],
   "/Applications/ChatGPT.app": [
     {
       "harness_id": "chatgpt",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "dmg_pkg",
+      "os": "macos"
+    },
+    {
+      "harness_id": "codex",
       "kind": "installation",
       "surface": "desktop_app",
       "method": "dmg_pkg",
@@ -2797,6 +2809,15 @@
       "os": "macos"
     }
   ],
+  "/usr/share/antigravity": [
+    {
+      "harness_id": "antigravity",
+      "kind": "installation",
+      "surface": "ide",
+      "method": "apt_rpm",
+      "os": "linux"
+    }
+  ],
   "/usr/share/cursor/cursor": [
     {
       "harness_id": "cursor",
@@ -2833,15 +2854,6 @@
       "os": "all"
     }
   ],
-  "<workspace>/.agents/mcp_config.json": [
-    {
-      "harness_id": "antigravity",
-      "kind": "artifact",
-      "artifact_type": "mcp_config",
-      "scope": "workspace",
-      "os": "all"
-    }
-  ],
   "<workspace>/.agents/plugins": [
     {
       "harness_id": "antigravity",
@@ -2872,6 +2884,15 @@
       "harness_id": "goose",
       "kind": "artifact",
       "artifact_type": "hooks",
+      "scope": "workspace",
+      "os": "all"
+    }
+  ],
+  "<workspace>/.agents/plugins/*/mcp_config.json": [
+    {
+      "harness_id": "antigravity",
+      "kind": "artifact",
+      "artifact_type": "mcp_config",
       "scope": "workspace",
       "os": "all"
     }
@@ -2914,14 +2935,6 @@
     },
     {
       "harness_id": "antigravity",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "claude-code",
       "kind": "artifact",
       "artifact_type": "skills",
       "scope": "workspace",
@@ -2985,14 +2998,6 @@
       "source_convention": "agent-skills"
     },
     {
-      "harness_id": "hermes",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agent-skills"
-    },
-    {
       "harness_id": "kilo-code",
       "kind": "artifact",
       "artifact_type": "skills",
@@ -3002,14 +3007,6 @@
     },
     {
       "harness_id": "kiro",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "nanoclaw",
       "kind": "artifact",
       "artifact_type": "skills",
       "scope": "workspace",
@@ -3116,6 +3113,15 @@
       "harness_id": "aider",
       "kind": "artifact",
       "artifact_type": "config",
+      "scope": "workspace",
+      "os": "all"
+    }
+  ],
+  "<workspace>/.aider.tags.cache.v3": [
+    {
+      "harness_id": "aider",
+      "kind": "artifact",
+      "artifact_type": "transcripts_state",
       "scope": "workspace",
       "os": "all"
     }
@@ -3694,7 +3700,7 @@
     {
       "harness_id": "kiro",
       "kind": "artifact",
-      "artifact_type": "rules_instructions",
+      "artifact_type": "plugins_extensions",
       "scope": "workspace",
       "os": "all"
     }
@@ -4004,14 +4010,6 @@
   ],
   "<workspace>/AGENTS.md": [
     {
-      "harness_id": "aider",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
       "harness_id": "amp",
       "kind": "artifact",
       "artifact_type": "rules_instructions",
@@ -4061,14 +4059,6 @@
     },
     {
       "harness_id": "devin",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "gemini-cli",
       "kind": "artifact",
       "artifact_type": "rules_instructions",
       "scope": "workspace",
@@ -4158,156 +4148,11 @@
   ],
   "<workspace>/AGENTS.override.md": [
     {
-      "harness_id": "aider",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "amp",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "antigravity",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "claude-code",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "cline",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
       "harness_id": "codex",
       "kind": "artifact",
       "artifact_type": "rules_instructions",
       "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "cursor",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "devin",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "gemini-cli",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "github-copilot",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "goose",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "hermes",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "kilo-code",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "kiro",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "openclaw",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "opencode",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "pi",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
-    },
-    {
-      "harness_id": "roo-code",
-      "kind": "artifact",
-      "artifact_type": "rules_instructions",
-      "scope": "workspace",
-      "os": "all",
-      "source_convention": "agents-md"
+      "os": "all"
     }
   ],
   "<workspace>/CLAUDE.local.md": [
@@ -4517,13 +4362,6 @@
   ],
   "<workspace>/skills": [
     {
-      "harness_id": "nanoclaw",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "workspace",
-      "os": "all"
-    },
-    {
       "harness_id": "openclaw",
       "kind": "artifact",
       "artifact_type": "skills",
@@ -4615,6 +4453,15 @@
       "os": "macos"
     }
   ],
+  "bundle_id:com.exafunction.windsurf": [
+    {
+      "harness_id": "devin",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "dmg_pkg",
+      "os": "macos"
+    }
+  ],
   "bundle_id:com.google.antigravity": [
     {
       "harness_id": "antigravity",
@@ -4644,6 +4491,13 @@
   ],
   "bundle_id:com.openai.codex": [
     {
+      "harness_id": "chatgpt",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "dmg_pkg",
+      "os": "macos"
+    },
+    {
       "harness_id": "codex",
       "kind": "installation",
       "surface": "desktop_app",
@@ -4669,6 +4523,15 @@
       "os": "macos"
     }
   ],
+  "keychain:Antigravity Safe Storage": [
+    {
+      "harness_id": "antigravity",
+      "kind": "artifact",
+      "artifact_type": "credentials",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
   "keychain:Claude Code-credentials": [
     {
       "harness_id": "claude-code",
@@ -4678,7 +4541,7 @@
       "os": "macos"
     }
   ],
-  "keychain:Cursor": [
+  "keychain:Cursor Safe Storage": [
     {
       "harness_id": "cursor",
       "kind": "artifact",
@@ -4690,6 +4553,42 @@
   "keychain:copilot-cli": [
     {
       "harness_id": "github-copilot",
+      "kind": "artifact",
+      "artifact_type": "credentials",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "keychain:cursor-access-token": [
+    {
+      "harness_id": "cursor",
+      "kind": "artifact",
+      "artifact_type": "credentials",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "keychain:cursor-api-key": [
+    {
+      "harness_id": "cursor",
+      "kind": "artifact",
+      "artifact_type": "credentials",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "keychain:cursor-refresh-token": [
+    {
+      "harness_id": "cursor",
+      "kind": "artifact",
+      "artifact_type": "credentials",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "keychain:gemini": [
+    {
+      "harness_id": "antigravity",
       "kind": "artifact",
       "artifact_type": "credentials",
       "scope": "user",
@@ -4730,15 +4629,6 @@
       "surface": "desktop_app",
       "method": "apt_rpm",
       "os": "linux"
-    }
-  ],
-  "package:chocolatey:opencode": [
-    {
-      "harness_id": "opencode",
-      "kind": "installation",
-      "surface": "cli",
-      "method": "chocolatey",
-      "os": "windows"
     }
   ],
   "package:homebrew:Kilo-Org/tap/kilo": [
@@ -4782,7 +4672,7 @@
       "os": "macos"
     }
   ],
-  "package:homebrew:anomalyco/tap/opencode": [
+  "package:homebrew:anomalyco/tap/opencode-v2": [
     {
       "harness_id": "opencode",
       "kind": "installation",
@@ -5034,29 +4924,6 @@
       "os": "macos"
     }
   ],
-  "package:jetbrains_plugin:28247": [
-    {
-      "harness_id": "cline",
-      "kind": "installation",
-      "surface": "ide_extension",
-      "method": "jetbrains_plugin",
-      "os": "linux"
-    },
-    {
-      "harness_id": "cline",
-      "kind": "installation",
-      "surface": "ide_extension",
-      "method": "jetbrains_plugin",
-      "os": "macos"
-    },
-    {
-      "harness_id": "cline",
-      "kind": "installation",
-      "surface": "ide_extension",
-      "method": "jetbrains_plugin",
-      "os": "windows"
-    }
-  ],
   "package:jetbrains_plugin:ai.kilocode.jetbrains": [
     {
       "harness_id": "kilo-code",
@@ -5074,6 +4941,29 @@
     },
     {
       "harness_id": "kilo-code",
+      "kind": "installation",
+      "surface": "ide_extension",
+      "method": "jetbrains_plugin",
+      "os": "windows"
+    }
+  ],
+  "package:jetbrains_plugin:bot.cline": [
+    {
+      "harness_id": "cline",
+      "kind": "installation",
+      "surface": "ide_extension",
+      "method": "jetbrains_plugin",
+      "os": "linux"
+    },
+    {
+      "harness_id": "cline",
+      "kind": "installation",
+      "surface": "ide_extension",
+      "method": "jetbrains_plugin",
+      "os": "macos"
+    },
+    {
+      "harness_id": "cline",
       "kind": "installation",
       "surface": "ide_extension",
       "method": "jetbrains_plugin",
@@ -5349,6 +5239,29 @@
       "os": "windows"
     }
   ],
+  "package:npm:@opencode/cli": [
+    {
+      "harness_id": "opencode",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "npm",
+      "os": "linux"
+    },
+    {
+      "harness_id": "opencode",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "npm",
+      "os": "macos"
+    },
+    {
+      "harness_id": "opencode",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "npm",
+      "os": "windows"
+    }
+  ],
   "package:npm:cline": [
     {
       "harness_id": "cline",
@@ -5441,15 +5354,6 @@
       "os": "windows"
     }
   ],
-  "package:scoop:opencode": [
-    {
-      "harness_id": "opencode",
-      "kind": "installation",
-      "surface": "cli",
-      "method": "scoop",
-      "os": "windows"
-    }
-  ],
   "package:vscode_extension:GitHub.copilot": [
     {
       "harness_id": "github-copilot",
@@ -5490,6 +5394,29 @@
     },
     {
       "harness_id": "github-copilot",
+      "kind": "installation",
+      "surface": "ide_extension",
+      "method": "vscode_extension",
+      "os": "windows"
+    }
+  ],
+  "package:vscode_extension:Google.google-antigravity": [
+    {
+      "harness_id": "antigravity",
+      "kind": "installation",
+      "surface": "ide_extension",
+      "method": "vscode_extension",
+      "os": "linux"
+    },
+    {
+      "harness_id": "antigravity",
+      "kind": "installation",
+      "surface": "ide_extension",
+      "method": "vscode_extension",
+      "os": "macos"
+    },
+    {
+      "harness_id": "antigravity",
       "kind": "installation",
       "surface": "ide_extension",
       "method": "vscode_extension",
@@ -5694,6 +5621,24 @@
       "harness_id": "kiro",
       "kind": "installation",
       "surface": "ide",
+      "method": "winget",
+      "os": "windows"
+    }
+  ],
+  "package:winget:Anomaly.OpenCode": [
+    {
+      "harness_id": "opencode",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "winget",
+      "os": "windows"
+    }
+  ],
+  "package:winget:Anomaly.OpenCode.Desktop": [
+    {
+      "harness_id": "opencode",
+      "kind": "installation",
+      "surface": "desktop_app",
       "method": "winget",
       "os": "windows"
     }
@@ -5906,22 +5851,6 @@
       "source_convention": "agent-skills"
     },
     {
-      "harness_id": "claude-code",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "linux",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "claude-code",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "macos",
-      "source_convention": "agent-skills"
-    },
-    {
       "harness_id": "cline",
       "kind": "artifact",
       "artifact_type": "skills",
@@ -6034,22 +5963,6 @@
       "source_convention": "agent-skills"
     },
     {
-      "harness_id": "hermes",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "linux",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "hermes",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "macos",
-      "source_convention": "agent-skills"
-    },
-    {
       "harness_id": "kilo-code",
       "kind": "artifact",
       "artifact_type": "skills",
@@ -6075,22 +5988,6 @@
     },
     {
       "harness_id": "kiro",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "macos",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "nanoclaw",
-      "kind": "artifact",
-      "artifact_type": "skills",
-      "scope": "user",
-      "os": "linux",
-      "source_convention": "agent-skills"
-    },
-    {
-      "harness_id": "nanoclaw",
       "kind": "artifact",
       "artifact_type": "skills",
       "scope": "user",
@@ -7591,6 +7488,22 @@
       "os": "macos"
     }
   ],
+  "~/.copilot/settings.json": [
+    {
+      "harness_id": "github-copilot",
+      "kind": "artifact",
+      "artifact_type": "config",
+      "scope": "user",
+      "os": "linux"
+    },
+    {
+      "harness_id": "github-copilot",
+      "kind": "artifact",
+      "artifact_type": "config",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
   "~/.copilot/skills": [
     {
       "harness_id": "github-copilot",
@@ -8655,22 +8568,6 @@
       "os": "macos"
     }
   ],
-  "~/.local/bin/openclaw": [
-    {
-      "harness_id": "openclaw",
-      "kind": "installation",
-      "surface": "cli",
-      "method": "native_installer",
-      "os": "linux"
-    },
-    {
-      "harness_id": "openclaw",
-      "kind": "installation",
-      "surface": "cli",
-      "method": "native_installer",
-      "os": "macos"
-    }
-  ],
   "~/.local/bin/opencode": [
     {
       "harness_id": "opencode",
@@ -8701,15 +8598,6 @@
       "artifact_type": "credentials",
       "scope": "user",
       "os": "macos"
-    }
-  ],
-  "~/.local/share/antigravity": [
-    {
-      "harness_id": "antigravity",
-      "kind": "installation",
-      "surface": "ide",
-      "method": "apt_rpm",
-      "os": "linux"
     }
   ],
   "~/.local/share/claude/versions/*": [
@@ -8836,6 +8724,22 @@
       "harness_id": "opencode",
       "kind": "artifact",
       "artifact_type": "credentials",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "~/.local/share/opencode/opencode.db": [
+    {
+      "harness_id": "opencode",
+      "kind": "artifact",
+      "artifact_type": "transcripts_state",
+      "scope": "user",
+      "os": "linux"
+    },
+    {
+      "harness_id": "opencode",
+      "kind": "artifact",
+      "artifact_type": "transcripts_state",
       "scope": "user",
       "os": "macos"
     }
@@ -9032,22 +8936,6 @@
       "os": "macos"
     }
   ],
-  "~/.omp/mcp.json": [
-    {
-      "harness_id": "oh-my-pi",
-      "kind": "artifact",
-      "artifact_type": "mcp_config",
-      "scope": "user",
-      "os": "linux"
-    },
-    {
-      "harness_id": "oh-my-pi",
-      "kind": "artifact",
-      "artifact_type": "mcp_config",
-      "scope": "user",
-      "os": "macos"
-    }
-  ],
   "~/.openclaw/agents": [
     {
       "harness_id": "openclaw",
@@ -9061,6 +8949,22 @@
       "kind": "artifact",
       "artifact_type": "transcripts_state",
       "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "~/.openclaw/bin/openclaw": [
+    {
+      "harness_id": "openclaw",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "native_installer",
+      "os": "linux"
+    },
+    {
+      "harness_id": "openclaw",
+      "kind": "installation",
+      "surface": "cli",
+      "method": "native_installer",
       "os": "macos"
     }
   ],
@@ -9430,6 +9334,13 @@
       "surface": "desktop_app",
       "method": "dmg_pkg",
       "os": "macos"
+    },
+    {
+      "harness_id": "codex",
+      "kind": "installation",
+      "surface": "desktop_app",
+      "method": "dmg_pkg",
+      "os": "macos"
     }
   ],
   "~/Applications/Claude.app": [
@@ -9681,6 +9592,15 @@
     }
   ],
   "~/Library/Application Support/com.openai.chat": [
+    {
+      "harness_id": "chatgpt",
+      "kind": "artifact",
+      "artifact_type": "transcripts_state",
+      "scope": "user",
+      "os": "macos"
+    }
+  ],
+  "~/Library/Application Support/com.openai.codex": [
     {
       "harness_id": "chatgpt",
       "kind": "artifact",

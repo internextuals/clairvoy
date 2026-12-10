@@ -1,11 +1,12 @@
 # Contributing to clairvoy
 
-Two paths, depending on whether you want to submit YAML directly or file a structured report:
+Three paths, depending on whether you want to verify existing data, file a structured report, or submit YAML directly:
 
 | Path | What you do | Best for |
 | --- | --- | --- |
-| **Issue form** | Fill in [`new-harness`](./.github/ISSUE_TEMPLATE/new-harness.yml) or [`new-endpoint`](./.github/ISSUE_TEMPLATE/new-endpoint.yml). | Quick reports, non-engineers. |
-| **Pull request** | Add or update YAML under `harnesses/`, `providers/`, `endpoints/`, or `conventions/`. | Engineers, repeat contributors. |
+| **Verify / fix form** | Fill in [`verify-or-fix`](./.github/ISSUE_TEMPLATE/verify-or-fix.yml) with what you observed on your OS, proxy, or SIEM. | Confirming `unverified` entries or reporting inaccuracies without writing YAML. |
+| **New entry form** | Fill in [`new-harness`](./.github/ISSUE_TEMPLATE/new-harness.yml) or [`new-endpoint`](./.github/ISSUE_TEMPLATE/new-endpoint.yml). | Suggesting missing tools or domains. |
+| **Pull request** | Add, verify, or update YAML under `harnesses/`, `providers/`, `endpoints/`, or `conventions/`. | Engineers, repeat contributors. |
 
 ---
 
@@ -48,7 +49,7 @@ installations:
     os: [macos, linux, windows]
     package_id: "@my-vendor/my-harness"
     process_names: [my-harness, node]
-    confidence: verified_vendor_docs
+    confidence: verified_docs
 
 artifacts:
   - type: mcp_config
@@ -59,7 +60,7 @@ artifacts:
         - ~/.my-harness/mcp.json
       windows:
         - "%USERPROFILE%\\.my-harness\\mcp.json"
-    confidence: verified_vendor_docs
+    confidence: verified_docs
 
 byok_providers:
   - anthropic
@@ -139,12 +140,13 @@ go test ./...
 
 ### `confidence`
 
+Optional in YAML (defaults to `unverified` when omitted, and automatically filled as `unverified` in compiled `dist/` outputs):
+
 | Value | When… |
 | --- | --- |
-| `verified_vendor_docs` | Documented in official vendor docs or source code (link in `sources`) |
-| `verified_observed` | Directly observed in a live install, local filesystem, or network capture |
-| `community_reported` | Reported by a user/community post without first-hand verification |
-| `inferred` | Context-based inference; use sparingly and explain in `notes` |
+| `verified_observed` | Directly observed and confirmed by a human on a live install, local filesystem, or network capture (set `last_verified: "YYYY-MM-DD"`) |
+| `verified_docs` | Human-verified against official vendor docs or source code (link in `sources` and set `last_verified: "YYYY-MM-DD"`) |
+| `unverified` | Default for initial drafts or unconfirmed entries awaiting human verification (omit `last_verified` until verified) |
 
 ---
 

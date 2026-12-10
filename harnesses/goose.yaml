@@ -29,7 +29,7 @@ installations:
     os: [macos, linux]
     package_id: block-goose-cli
     process_names: [goose, goosed]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: native_installer
@@ -38,7 +38,7 @@ installations:
       - ~/.local/bin/goose
     url: https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh
     process_names: [goose, goosed]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official install script (`curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash`).
 
   - surface: cli
@@ -48,7 +48,7 @@ installations:
       - "%USERPROFILE%\\.local\\bin\\goose.exe"
     url: https://raw.githubusercontent.com/aaif-goose/goose/main/download_cli.ps1
     process_names: [goose.exe, goosed.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official PowerShell installer (`download_cli.ps1`) or extracted from GitHub Releases Windows MSVC archive.
 
   - surface: cli
@@ -56,7 +56,7 @@ installations:
     os: [windows]
     package_id: AgenticAIFoundation.gooseCLI
     process_names: [goose.exe, goosed.exe]
-    confidence: community_reported
+    confidence: unverified
     notes: Windows Package Manager CLI package (`winget install -e --id AgenticAIFoundation.gooseCLI`).
 
   - surface: desktop_app
@@ -67,7 +67,7 @@ installations:
       - /Applications/Goose.app
     bundle_id: com.electron.goose
     process_names: [Goose, goosed]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Goose Desktop Electron app (`brew install --cask block-goose`).
 
   - surface: desktop_app
@@ -77,23 +77,25 @@ installations:
       - /Applications/Goose.app
     bundle_id: com.electron.goose
     process_names: [Goose, goosed]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Direct macOS Desktop download from goose-docs.ai / GitHub Releases.
 
   - surface: desktop_app
     method: msi_exe
     os: [windows]
+    paths:
+      - "%LOCALAPPDATA%\\Programs\\Goose\\goose.exe"
     url: https://github.com/aaif-goose/goose/releases
-    process_names: [Goose.exe, goosed.exe]
-    confidence: verified_vendor_docs
-    notes: Official Windows Installer (.msi) or Portable ZIP from goose-docs.ai / GitHub Releases.
+    process_names: [Goose.exe, goose.exe, goosed.exe]
+    confidence: unverified
+    notes: Official Windows Desktop .exe installer or Portable ZIP from goose-docs.ai / GitHub Releases.
 
   - surface: desktop_app
     method: apt_rpm
     os: [linux]
     url: https://github.com/aaif-goose/goose/releases
     process_names: [Goose, goosed]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official .deb (Debian/Ubuntu) and .rpm (RHEL/Fedora) packages from goose-docs.ai / GitHub Releases (Flatpak and Snap also available).
 
 artifacts:
@@ -105,7 +107,7 @@ artifacts:
         - ~/.config/goose/config.yaml
       windows:
         - "%APPDATA%\\Block\\goose\\config\\config.yaml"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global provider, model, and MCP extension configuration.
 
   - type: config
@@ -116,7 +118,7 @@ artifacts:
         - ~/.config/goose/custom_providers
       windows:
         - "%APPDATA%\\Block\\goose\\config\\custom_providers"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Custom LLM provider JSON definitions (OpenAI-, Anthropic-, or Ollama-compatible endpoints).
 
   - type: mcp_config
@@ -127,7 +129,7 @@ artifacts:
         - ~/.config/goose/config.yaml
       windows:
         - "%APPDATA%\\Block\\goose\\config\\config.yaml"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: MCP extensions are defined under the `extensions` key in config.yaml.
 
   - type: skills
@@ -140,7 +142,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.agents\\skills"
         - "%USERPROFILE%\\.claude\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global Agent Skills directories; ~/.agents/skills is primary and ~/.claude/skills is scanned for compatibility.
 
   - type: skills
@@ -151,7 +153,7 @@ artifacts:
         - <workspace>/.agents/skills
         - <workspace>/.goose/skills
         - <workspace>/.claude/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-level Agent Skills directories (.agents/skills recommended; .goose/skills and .claude/skills supported for compatibility).
 
   - type: plugins_extensions
@@ -162,7 +164,7 @@ artifacts:
         - ~/.agents/plugins
       windows:
         - "%USERPROFILE%\\.agents\\plugins"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-scoped Open Plugins directories containing skills and lifecycle hooks.
 
   - type: plugins_extensions
@@ -171,7 +173,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.agents/plugins
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-scoped Open Plugins directory.
 
   - type: hooks
@@ -182,7 +184,7 @@ artifacts:
         - ~/.agents/plugins/*/hooks/hooks.json
       windows:
         - "%USERPROFILE%\\.agents\\plugins\\*\\hooks\\hooks.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Open Plugins lifecycle hooks (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, SessionEnd).
 
   - type: hooks
@@ -191,7 +193,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.agents/plugins/*/hooks/hooks.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-scoped Open Plugins lifecycle hooks.
 
   - type: rules_instructions
@@ -202,7 +204,7 @@ artifacts:
         - ~/.config/goose/.goosehints
       windows:
         - "%APPDATA%\\Block\\goose\\config\\.goosehints"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global user instructions loaded into Goose sessions.
 
   - type: rules_instructions
@@ -212,7 +214,7 @@ artifacts:
       all:
         - <workspace>/.goosehints
         - <workspace>/AGENTS.md
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-level .goosehints and AGENTS.md instruction files (additional filenames configurable via CONTEXT_FILE_NAMES).
 
   - type: credentials
@@ -226,7 +228,7 @@ artifacts:
         - ~/.config/goose/secrets.yaml
       windows:
         - "%APPDATA%\\Block\\goose\\config\\secrets.yaml"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Uses OS keyring by default; falls back to secrets.yaml when keyring is unavailable or GOOSE_DISABLE_KEYRING=1 is set.
 
   - type: transcripts_state
@@ -237,7 +239,7 @@ artifacts:
         - ~/.local/share/goose/sessions/sessions.db
       windows:
         - "%APPDATA%\\Block\\goose\\data\\sessions\\sessions.db"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: SQLite database storing conversation sessions, tool logs, and token usage (migrated from legacy .jsonl files in the same directory).
 
 byok_providers:
@@ -257,7 +259,6 @@ sources:
   - https://github.com/aaif-goose/goose
   - https://formulae.brew.sh/cask/block-goose
   - https://formulae.brew.sh/formula/block-goose-cli
-last_verified: "2026-12-08"
 notes: |
   Open-source extensible AI developer agent (CLI, Electron desktop app, and `goosed` / `goose serve` local server) originally created by Block and governed by the Agentic AI Foundation (AAIF).
   BYOK-first architecture supporting 85+ LLM providers, local runtimes, and custom OpenAI/Anthropic-compatible endpoints.

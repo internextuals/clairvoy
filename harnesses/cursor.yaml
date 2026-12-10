@@ -24,7 +24,7 @@ installations:
       - ~/Applications/Cursor.app
     bundle_id: com.todesktop.230313mzl4w4u92
     process_names: [Cursor, "Cursor Helper", "Cursor Helper (Plugin)"]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: macOS desktop IDE packaged via ToDesktop.
 
   - surface: ide
@@ -32,7 +32,7 @@ installations:
     os: [macos]
     package_id: cursor
     process_names: [Cursor]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Homebrew Cask (`brew install --cask cursor`).
 
   - surface: ide
@@ -42,14 +42,14 @@ installations:
       - "%LOCALAPPDATA%\\Programs\\cursor\\Cursor.exe"
       - "%PROGRAMFILES%\\Cursor\\Cursor.exe"
     process_names: [Cursor.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: ide
     method: winget
     os: [windows]
     package_id: Anysphere.Cursor
     process_names: [Cursor.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: ide
     method: appimage_tarball
@@ -58,7 +58,7 @@ installations:
       - ~/Applications/Cursor.appimage
       - /opt/cursor.appimage
     process_names: [cursor]
-    confidence: community_reported
+    confidence: unverified
 
   - surface: ide
     method: apt_rpm
@@ -67,7 +67,7 @@ installations:
       - /usr/share/cursor/cursor
       - /usr/bin/cursor
     process_names: [cursor]
-    confidence: community_reported
+    confidence: unverified
 
   - surface: cli
     method: native_installer
@@ -76,7 +76,7 @@ installations:
       - ~/.local/bin/agent
       - ~/.local/bin/cursor-agent
     process_names: [agent, cursor-agent]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Cursor CLI (`curl https://cursor.com/install -fsS | bash`); WSL is also supported.
 
   - surface: cli
@@ -85,7 +85,7 @@ installations:
     paths:
       - "%LOCALAPPDATA%\\cursor-agent\\agent.exe"
     process_names: [agent.exe, cursor-agent.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Native Windows PowerShell installer (`irm 'https://cursor.com/install?win32=true' | iex`).
 
   - surface: cli
@@ -93,7 +93,7 @@ installations:
     os: [macos]
     package_id: cursor-cli
     process_names: [agent, cursor-agent]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Homebrew Cask (`brew install --cask cursor-cli`).
 
 artifacts:
@@ -107,7 +107,7 @@ artifacts:
         - ~/.config/Cursor/User/settings.json
       windows:
         - "%APPDATA%\\Cursor\\User\\settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: config
     scope: user
@@ -115,7 +115,7 @@ artifacts:
     paths:
       unix:
         - ~/.cursor/cli-config.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global Cursor CLI configuration (permissions, sandbox, editor preferences).
 
   - type: config
@@ -124,7 +124,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.cursor/cli.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-level Cursor CLI configuration overrides.
 
   - type: managed_policy
@@ -133,7 +133,7 @@ artifacts:
     paths:
       linux:
         - ~/.cursor/policy.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Linux managed policy JSON file (AllowedExtensions, AllowedTeamId, WorkspaceTrustEnabled); macOS uses .mobileconfig MDM profiles and Windows uses Group Policy/registry.
 
   - type: mcp_config
@@ -144,7 +144,7 @@ artifacts:
         - ~/.cursor/mcp.json
       windows:
         - "%USERPROFILE%\\.cursor\\mcp.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: mcp_config
     scope: workspace
@@ -152,7 +152,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.cursor/mcp.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: user
@@ -164,7 +164,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.cursor\\skills"
         - "%USERPROFILE%\\.agents\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: workspace
@@ -173,7 +173,7 @@ artifacts:
       all:
         - <workspace>/.cursor/skills
         - <workspace>/.agents/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: user
@@ -185,7 +185,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.cursor\\extensions"
         - "%USERPROFILE%\\.cursor\\agents"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Editor extensions and user-level custom subagent definitions.
 
   - type: plugins_extensions
@@ -195,7 +195,7 @@ artifacts:
       all:
         - <workspace>/.cursor/agents
         - <workspace>/.cursor/commands
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace custom subagent definitions and reusable slash commands.
 
   - type: rules_instructions
@@ -207,7 +207,7 @@ artifacts:
         - <workspace>/.cursorrules
         - <workspace>/AGENTS.md
         - <workspace>/CLAUDE.md
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: user
@@ -217,7 +217,7 @@ artifacts:
         - ~/.cursor/hooks.json
       windows:
         - "%USERPROFILE%\\.cursor\\hooks.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: workspace
@@ -225,7 +225,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.cursor/hooks.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: system
@@ -237,7 +237,7 @@ artifacts:
         - /etc/cursor/hooks.json
       windows:
         - "%PROGRAMDATA%\\Cursor\\hooks.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Enterprise system-level agent hooks configuration.
 
   - type: credentials
@@ -245,11 +245,14 @@ artifacts:
     format: keychain
     paths:
       macos:
-        - "keychain:Cursor"
+        - "keychain:Cursor Safe Storage"
+        - "keychain:cursor-access-token"
+        - "keychain:cursor-refresh-token"
+        - "keychain:cursor-api-key"
       windows:
         - "wincred:Cursor"
-    confidence: inferred
-    notes: Auth tokens and BYOK API keys stored in OS credential store or Electron safeStorage.
+    confidence: unverified
+    notes: IDE Electron safeStorage ("Cursor Safe Storage") and Cursor CLI credentials ("cursor-access-token", "cursor-refresh-token", "cursor-api-key") in OS credential store.
 
   - type: credentials
     scope: user
@@ -257,7 +260,7 @@ artifacts:
     paths:
       unix:
         - ~/.config/cursor/auth.json
-    confidence: community_reported
+    confidence: unverified
     notes: Cursor CLI authentication token store created by `agent login`.
 
   - type: transcripts_state
@@ -273,7 +276,7 @@ artifacts:
       windows:
         - "%APPDATA%\\Cursor\\User\\globalStorage\\state.vscdb"
         - "%APPDATA%\\Cursor\\User\\workspaceStorage"
-    confidence: verified_observed
+    confidence: unverified
     notes: SQLite state databases storing Composer chats, prompt history, and workspace state.
 
 modes:
@@ -292,35 +295,35 @@ modes:
       - cursorvm.com
       - downloads.cursor.com
       - cursor.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openai
     description: Bring Your Own Key for OpenAI models (Chat/Agent only; Cursor Tab remains managed).
     endpoints:
       - api.openai.com
       - api2.cursor.sh
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_anthropic
     description: Bring Your Own Key for Anthropic models (Chat/Agent only).
     endpoints:
       - api.anthropic.com
       - api2.cursor.sh
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_google
     description: Bring Your Own Key for Google Gemini models (Chat/Agent only).
     endpoints:
       - generativelanguage.googleapis.com
       - api2.cursor.sh
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_azure
     description: Bring Your Own Key for Azure OpenAI deployments (Chat/Agent only).
     endpoints:
       - openai.azure.com
       - api2.cursor.sh
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_bedrock
     description: AWS Bedrock backend configured via Cursor API Keys or enterprise IAM role.
@@ -328,7 +331,7 @@ modes:
       - bedrock-runtime.us-east-1.amazonaws.com
       - bedrock-runtime.us-west-2.amazonaws.com
       - api2.cursor.sh
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - openai
@@ -343,7 +346,6 @@ sources:
   - https://cursor.com/docs
   - https://cursor.com/docs/reference/network
   - https://cursor.com/docs/cli/overview
-last_verified: "2026-12-08"
 notes: |
   Anysphere's AI-first code editor (VS Code fork) and terminal coding agent (`agent`).
   Supports BYOK API keys and OpenAI-compatible base URL overrides for Chat and Agent panels.

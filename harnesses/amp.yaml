@@ -22,7 +22,7 @@ installations:
     os: [macos, linux, windows]
     package_id: "@ampcode/cli"
     process_names: [amp, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Current npm package (`npm install -g @ampcode/cli`; formerly `@sourcegraph/amp`).
 
   - surface: cli
@@ -30,7 +30,7 @@ installations:
     os: [macos, linux]
     url: https://ampcode.com/install.sh
     process_names: [amp]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Shell installer script (`curl -fsSL https://ampcode.com/install.sh | bash`).
 
   - surface: cli
@@ -38,7 +38,7 @@ installations:
     os: [macos]
     package_id: ampcode/tap/ampcode
     process_names: [amp]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Homebrew tap formula (`brew install ampcode/tap/ampcode`; beta cask `ampcode/tap/amp@beta`).
 
   - surface: desktop_app
@@ -46,14 +46,14 @@ installations:
     os: [macos]
     url: https://ampcode.com/install
     process_names: [Amp]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Native macOS desktop application installer.
 
   - surface: desktop_app
     method: msi_exe
     os: [windows]
     url: https://ampcode.com/install
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Native Windows desktop executable installer (x64 and ARM64).
 
   - surface: desktop_app
@@ -62,21 +62,21 @@ installations:
     package_id: amp-desktop
     url: https://static.ampcode.com/linux/amp.sources
     process_names: [amp-desktop]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official Linux desktop package (`apt`/`dnf` via static.ampcode.com; AUR `amp-desktop-bin` on Arch).
 
   - surface: ide_extension
     method: vscode_extension
     os: [macos, linux, windows]
     package_id: sourcegraph.amp
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official Sourcegraph Amp extension on the VS Code Marketplace.
 
   - surface: web
     method: web_saas
     os: [web]
     url: https://ampcode.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Amp web console for threads, workspaces, and model routing.
 
 artifacts:
@@ -90,7 +90,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.config\\amp\\settings.json"
         - "%USERPROFILE%\\.config\\amp\\settings.jsonc"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global Amp CLI and extension settings (overridable via `--settings-file` or `AMP_SETTINGS_FILE`).
 
   - type: config
@@ -100,7 +100,7 @@ artifacts:
       all:
         - <workspace>/.amp/settings.json
         - <workspace>/.amp/settings.jsonc
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-level settings searched upward to repository root; security-sensitive keys (`amp.url`, `amp.proxy`, `amp.mcpPermissions`, `amp.mcpTrustedServers`, `amp.dangerouslyAllowAll`) are ignored in workspace scope.
 
   - type: managed_policy
@@ -113,7 +113,7 @@ artifacts:
         - /etc/ampcode/managed-settings.json
       windows:
         - "%PROGRAMDATA%\\ampcode\\managed-settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Enterprise MDM-enforced settings and policy controls (`amp.mcpServers`, `amp.mcpPermissions`, `amp.permissions`).
 
   - type: mcp_config
@@ -124,7 +124,7 @@ artifacts:
         - ~/.config/amp/settings.json
       windows:
         - "%USERPROFILE%\\.config\\amp\\settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: MCP servers configured under the `amp.mcpServers` key in settings.json.
 
   - type: mcp_config
@@ -133,7 +133,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.amp/settings.json
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace MCP servers under `amp.mcpServers` (skills can also bundle per-skill `mcp.json` files).
 
   - type: skills
@@ -152,7 +152,7 @@ artifacts:
         - "%USERPROFILE%\\.config\\amp\\skills"
         - "%USERPROFILE%\\.claude\\skills"
         - "%USERPROFILE%\\.claude\\plugins\\cache"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-scoped Agent Skills directories in precedence order, including Claude Code compatibility paths (disableable via `amp.skills.disableClaudeCodeSkills` and `amp.skills.disableGlobalAgentsSkills`).
 
   - type: skills
@@ -163,7 +163,7 @@ artifacts:
         - <workspace>/.agents/skills
         - <workspace>/.amp/skills
         - <workspace>/.claude/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace-scoped Agent Skills directories searched in project and parent directories.
 
   - type: plugins_extensions
@@ -174,7 +174,7 @@ artifacts:
         - ~/.config/amp/plugins
       windows:
         - "%USERPROFILE%\\.config\\amp\\plugins"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-scoped TypeScript/JavaScript plugins (`@ampcode/plugin`) registering custom tools, commands, and hooks.
 
   - type: plugins_extensions
@@ -183,7 +183,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.amp/plugins
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Project-scoped plugins directory (`.ts`/`.js` files or `<plugin-name>/index.ts`; highest plugin precedence).
 
   - type: rules_instructions
@@ -194,7 +194,7 @@ artifacts:
         - ~/.config/AGENTS.md
       windows:
         - "%USERPROFILE%\\.config\\AGENTS.md"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: workspace
@@ -205,7 +205,7 @@ artifacts:
         - <workspace>/AGENT.md
         - <workspace>/CLAUDE.md
         - <workspace>/.claude/rules
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Primary `AGENTS.md` standard with automatic fallback to `AGENT.md`, `CLAUDE.md`, and `.claude/rules/` when `AGENTS.md` is absent.
 
   - type: credentials
@@ -215,8 +215,8 @@ artifacts:
       unix:
         - ~/.local/share/amp/secrets.json
       windows:
-        - "%LOCALAPPDATA%\\amp\\secrets.json"
-    confidence: verified_vendor_docs
+        - "%USERPROFILE%\\.local\\share\\amp\\secrets.json"
+    confidence: unverified
     notes: Local authentication token storage (`amp login`; CI/headless also supports `AMP_API_KEY`).
 
 modes:
@@ -229,7 +229,7 @@ modes:
       - static.ampcode.com
       - tunnel.ampcode.com
       - onamp.dev
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 supports_local_endpoints: false
 supports_custom_openai_base_url: true
@@ -241,7 +241,6 @@ sources:
   - https://ampcode.com/security
   - https://www.npmjs.com/package/@ampcode/cli
   - https://marketplace.visualstudio.com/items?itemName=sourcegraph.amp
-last_verified: "2026-12-08"
 notes: |
   Sourcegraph's agentic coding harness across CLI, desktop app, VS Code extension, and web thread console.
   Syncs threads to ampcode.com; supports AGENTS.md (with CLAUDE.md fallback), Agent Skills, @ampcode/plugin extensions, and server-side Custom URL model routing.

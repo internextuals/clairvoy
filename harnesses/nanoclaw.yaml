@@ -15,8 +15,6 @@ surfaces:
 related_harnesses:
   - openclaw
   - claude-code
-supports_conventions:
-  - agent-skills
 
 installations:
   - surface: cli
@@ -26,7 +24,7 @@ installations:
       - ~/nanoclaw
       - ~/.local/bin/ncl
     process_names: [ncl, node, docker]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Cloned repository bootstrapped via `bash nanoclaw.sh` (symlinks `bin/ncl` to `~/.local/bin/ncl`), with launchd (macOS) or systemd (Linux) daemon and Docker or Apple Container isolation; Windows is supported via WSL2.
 
 artifacts:
@@ -36,10 +34,8 @@ artifacts:
     paths:
       unix:
         - ~/nanoclaw/.env
-      windows:
-        - "%USERPROFILE%\\nanoclaw\\.env"
-    confidence: verified_vendor_docs
-    notes: Global runtime configuration, model pointers, and channel tokens in the default ~/nanoclaw/.env clone root.
+    confidence: unverified
+    notes: Global runtime configuration, model pointers, and channel tokens in the default ~/nanoclaw/.env clone root (Windows runs inside WSL2 Linux).
 
   - type: config
     scope: user
@@ -49,7 +45,7 @@ artifacts:
         - ~/Library/LaunchAgents/com.nanoclaw.plist
       linux:
         - ~/.config/systemd/user/nanoclaw.service
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Background daemon service definitions generated during setup (launchd on macOS, user-level systemd on Linux; v2 instances may use `com.nanoclaw-v2-<slug>.plist` / `nanoclaw-v2-<slug>.service`).
 
   - type: skills
@@ -58,8 +54,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.claude/skills
-        - <workspace>/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Additive SKILL.md skill bundles (e.g., /setup, /customize, /learn, and channel/provider skills).
 
   - type: credentials
@@ -68,9 +63,7 @@ artifacts:
     paths:
       unix:
         - ~/nanoclaw/.env
-      windows:
-        - "%USERPROFILE%\\nanoclaw\\.env"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Fallback credential storage when not using OneCLI Agent Vault proxy injection.
 
   - type: credentials
@@ -79,7 +72,7 @@ artifacts:
     paths:
       all:
         - <workspace>/store/auth
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Messaging platform session/authentication state (e.g., WhatsApp Baileys auth tokens).
 
   - type: rules_instructions
@@ -89,7 +82,7 @@ artifacts:
       all:
         - <workspace>/CLAUDE.md
         - <workspace>/groups
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Root CLAUDE.md and per-group instruction/memory directories under groups/.
 
   - type: transcripts_state
@@ -100,7 +93,7 @@ artifacts:
         - <workspace>/store/messages.db
         - <workspace>/data/v2.db
         - <workspace>/data/v2-sessions
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: SQLite message/session stores (v1 store/messages.db; v2 data/v2.db and per-session inbound.db/outbound.db; ncl admin CLI socket at data/ncl.sock).
 
 modes:
@@ -108,7 +101,7 @@ modes:
     description: Default Claude Agent SDK runtime inside isolated containers, with outbound API credentials injected by OneCLI Agent Vault or .env.
     endpoints:
       - api.anthropic.com
-    confidence: verified_vendor_docs
+    confidence: unverified
   - id: byok
     description: Pluggable provider backends configured per agent group via skills (/add-codex, /add-opencode) using user-supplied API keys.
     endpoints:
@@ -116,7 +109,7 @@ modes:
       - api.openai.com
       - openrouter.ai
       - generativelanguage.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - anthropic
@@ -133,7 +126,6 @@ sources:
   - https://github.com/qwibitai/nanoclaw
   - https://github.com/nanocoai/nanoclaw
   - https://onecli.sh
-last_verified: "2026-12-08"
 notes: |
   Lightweight container-isolated autonomous assistant running each agent group in its own Docker or Apple Container sandbox.
   Uses OneCLI Agent Vault as an HTTP proxy to inject API keys/OAuth tokens outside containers, plus the `ncl` admin CLI over data/ncl.sock.

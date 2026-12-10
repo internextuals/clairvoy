@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clairvoy.dev/schemas/provider.json",
+  "$id": "https://clairvoy.dev/schemas/provider.schema.json",
   "title": "Provider",
   "description": "An organization that operates one or more AI endpoints.",
   "type": "object",
@@ -48,11 +48,11 @@
     "confidence": {
       "type": "string",
       "enum": [
-        "verified_vendor_docs",
-        "verified_observed",
-        "community_reported",
-        "inferred"
-      ]
+        "unverified",
+        "verified_docs",
+        "verified_observed"
+      ],
+      "default": "unverified"
     }
   }
 }

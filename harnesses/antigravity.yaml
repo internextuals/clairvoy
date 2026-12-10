@@ -11,6 +11,7 @@ categories:
 surfaces:
   - desktop_app
   - ide
+  - ide_extension
   - cli
 related_harnesses:
   - gemini-cli
@@ -28,7 +29,7 @@ installations:
       - /Applications/Antigravity.app
       - ~/Applications/Antigravity.app
     process_names: [Antigravity]
-    confidence: verified_observed
+    confidence: unverified
     notes: Antigravity IDE and Antigravity 2.0 desktop application on macOS.
 
   - surface: desktop_app
@@ -36,7 +37,7 @@ installations:
     os: [macos]
     package_id: antigravity
     process_names: [Antigravity]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: ide
     method: msi_exe
@@ -45,14 +46,14 @@ installations:
     paths:
       - "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe"
     process_names: [Antigravity.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: desktop_app
     method: winget
     os: [windows]
     package_id: Google.Antigravity
     process_names: [Antigravity.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: ide
     method: apt_rpm
@@ -60,9 +61,16 @@ installations:
     url: https://antigravity.google/download
     paths:
       - /usr/bin/antigravity
-      - ~/.local/share/antigravity
+      - /usr/share/antigravity
     process_names: [antigravity]
-    confidence: verified_vendor_docs
+    confidence: unverified
+
+  - surface: ide_extension
+    method: vscode_extension
+    os: [macos, linux, windows]
+    package_id: Google.google-antigravity
+    confidence: unverified
+    notes: Official Google Antigravity extension on the VS Code Marketplace.
 
   - surface: cli
     method: native_installer
@@ -73,7 +81,7 @@ installations:
       - ~/.local/bin/agy
       - /usr/local/bin/agy
     process_names: [agy]
-    confidence: verified_observed
+    confidence: unverified
     notes: Go-based Antigravity CLI (`agy`), the official May–June 2026 successor to Gemini CLI.
 
   - surface: cli
@@ -81,7 +89,7 @@ installations:
     os: [macos]
     package_id: antigravity-cli
     process_names: [agy]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: native_installer
@@ -91,17 +99,17 @@ installations:
       - ~/.local/bin/agy
       - /usr/local/bin/agy
     process_names: [agy]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: cli
     method: native_installer
     os: [windows]
     url: https://antigravity.google/cli/install.ps1
     paths:
+      - "%LOCALAPPDATA%\\agy\\bin\\agy.exe"
       - "%LOCALAPPDATA%\\Programs\\Antigravity\\bin\\agy.exe"
-      - "%USERPROFILE%\\.local\\bin\\agy.exe"
     process_names: [agy.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 artifacts:
   - type: config
@@ -114,7 +122,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json"
         - "%USERPROFILE%\\.gemini\\config\\config.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: managed_policy
     scope: system
@@ -126,7 +134,7 @@ artifacts:
         - /etc/antigravity/admin_settings.json
       windows:
         - "%PROGRAMDATA%\\Antigravity\\admin_settings.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Enterprise MDM-enforced settings (enterprise gateway URL, model allowlists, and compliance policies).
 
   - type: mcp_config
@@ -139,15 +147,16 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\config\\mcp_config.json"
         - "%USERPROFILE%\\.gemini\\antigravity\\mcp_config.json"
-    confidence: verified_observed
+    confidence: unverified
 
   - type: mcp_config
     scope: workspace
     format: json
     paths:
       all:
-        - <workspace>/.agents/mcp_config.json
-    confidence: verified_vendor_docs
+        - <workspace>/.agents/plugins/*/mcp_config.json
+    confidence: unverified
+    notes: Workspace MCP servers packaged inside workspace plugins.
 
   - type: skills
     scope: user
@@ -159,17 +168,16 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\config\\skills"
         - "%USERPROFILE%\\.gemini\\antigravity\\skills"
-    confidence: verified_observed
+    confidence: unverified
 
   - type: skills
     scope: workspace
-    format: directory
     paths:
       all:
         - <workspace>/.agents/skills
         - <workspace>/.agent/skills
         - <workspace>/.agents/skills.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: user
@@ -179,16 +187,15 @@ artifacts:
         - ~/.gemini/config/plugins
       windows:
         - "%USERPROFILE%\\.gemini\\config\\plugins"
-    confidence: verified_observed
+    confidence: unverified
 
   - type: plugins_extensions
     scope: workspace
-    format: directory
     paths:
       all:
         - <workspace>/.agents/plugins
         - <workspace>/.agents/plugins.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: user
@@ -200,18 +207,17 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.gemini\\config\\GEMINI.md"
         - "%USERPROFILE%\\.gemini\\GEMINI.md"
-    confidence: verified_observed
+    confidence: unverified
 
   - type: rules_instructions
     scope: workspace
-    format: markdown
     paths:
       all:
         - <workspace>/GEMINI.md
         - <workspace>/.agents/rules
         - <workspace>/.agent/rules
         - <workspace>/.agents/rules.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: user
@@ -221,7 +227,7 @@ artifacts:
         - ~/.gemini/config/hooks.json
       windows:
         - "%USERPROFILE%\\.gemini\\config\\hooks.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: hooks
     scope: workspace
@@ -229,7 +235,17 @@ artifacts:
     paths:
       all:
         - <workspace>/.agents/hooks.json
-    confidence: verified_vendor_docs
+    confidence: unverified
+
+  - type: credentials
+    scope: user
+    format: keychain
+    paths:
+      macos:
+        - "keychain:gemini"
+        - "keychain:Antigravity Safe Storage"
+    confidence: unverified
+    notes: OAuth credentials stored in the OS credential keyring by agy and Antigravity Desktop/IDE.
 
   - type: transcripts_state
     scope: user
@@ -243,7 +259,7 @@ artifacts:
         - "%USERPROFILE%\\.gemini\\antigravity\\brain"
         - "%USERPROFILE%\\.gemini\\antigravity-cli"
         - "%USERPROFILE%\\.gemini\\antigravity-ide"
-    confidence: verified_observed
+    confidence: unverified
 
 modes:
   - id: default
@@ -253,16 +269,16 @@ modes:
       - cloudcode-pa.googleapis.com
       - daily-cloudcode-pa.googleapis.com
       - antigravity.google
-      - mcp.googleapis.com
+      - "^[a-z0-9-]+mcp\\.googleapis\\.com$"
       - workspacemcp.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Uses cloudcode-pa.googleapis.com (and daily-cloudcode-pa.googleapis.com in daily/staging builds) for Cloud Code Assist, generativelanguage.googleapis.com for Gemini API, antigravity.google for updates/installers, and mcp/workspacemcp.googleapis.com for Google Workspace MCP.
 
   - id: platform_managed_vertex
     description: Google Cloud Vertex AI enterprise backend.
     endpoints:
       - aiplatform.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - google
@@ -273,14 +289,13 @@ sources:
   - https://antigravity.google
   - https://antigravity.google/download
   - https://antigravity.google/docs/getting-started
-  - https://antigravity.google/docs/cli
-  - https://antigravity.google/docs/settings
+  - https://antigravity.google/docs/cli/reference
+  - https://antigravity.google/docs/features
   - https://antigravity.google/docs/mcp
   - https://antigravity.google/docs/hooks
   - https://antigravity.google/docs/plugins
   - https://antigravity.google/docs/rules
   - https://antigravity.google/docs/skills
-last_verified: "2026-12-08"
 notes: |
   Google's agentic development platform across Antigravity 2.0 desktop app,
   Antigravity IDE, and the Go-based Antigravity CLI (`agy`), which replaced

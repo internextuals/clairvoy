@@ -4,9 +4,12 @@
   provider: nous-research
   provider_category: frontier_lab_api
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
+  auth_dependencies:
+    - portal.nousresearch.com
   sources:
-    - https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing/
+    - https://hermes-agent.nousresearch.com/docs
+    - https://portal.nousresearch.com
     - https://github.com/NousResearch/hermes-agent
   notes: Nous Research Portal OpenAI-compatible inference API endpoint used by hermes-agent (`hermes setup --portal`).
 
@@ -15,7 +18,7 @@
   provider: nous-research
   provider_category: agent_platform
   endpoint_purpose: auth
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://portal.nousresearch.com
     - https://github.com/NousResearch/hermes-agent

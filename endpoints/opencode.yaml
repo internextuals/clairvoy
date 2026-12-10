@@ -4,7 +4,7 @@
   provider: opencode
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://opencode.ai/docs/zen
     - https://opencode.ai/docs

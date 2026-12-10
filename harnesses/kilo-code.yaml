@@ -33,7 +33,7 @@ installations:
     os: [macos, linux, windows]
     package_id: "@kilocode/cli"
     process_names: [kilo, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official Kilo CLI installed via `npm install -g @kilocode/cli` (also supports pnpm and bun).
 
   - surface: cli
@@ -41,7 +41,7 @@ installations:
     os: [macos, linux]
     package_id: Kilo-Org/tap/kilo
     process_names: [kilo]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Installed via `brew install Kilo-Org/tap/kilo`.
 
   - surface: cli
@@ -49,49 +49,49 @@ installations:
     os: [macos, linux]
     url: https://kilo.ai/cli/install
     process_names: [kilo]
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Shell installer script (`curl -fsSL https://kilo.ai/cli/install | bash`).
 
   - surface: ide_extension
     method: vscode_extension
     os: [macos, linux, windows]
     package_id: kilocode.kilo-code
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Official VS Code Marketplace extension (also distributed via Open VSX for VSCodium/Windsurf).
 
   - surface: ide_extension
     method: jetbrains_plugin
     os: [macos, linux, windows]
     package_id: ai.kilocode.jetbrains
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Native Swing UI JetBrains plugin for IntelliJ IDEA, WebStorm, PyCharm, etc.
 
   - surface: desktop_app
     method: dmg_pkg
     os: [macos]
     url: https://kilo.ai/
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Kilo Desktop macOS installer (.dmg / .zip) from kilo.ai.
 
   - surface: desktop_app
     method: msi_exe
     os: [windows]
     url: https://kilo.ai/
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Kilo Desktop Windows installer (.exe, x64 and ARM64) from kilo.ai.
 
   - surface: desktop_app
     method: apt_rpm
     os: [linux]
     url: https://kilo.ai/
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Kilo Desktop Linux packages (.deb and .rpm, x64 and ARM64) from kilo.ai.
 
   - surface: web
     method: web_saas
     os: [web]
     url: https://app.kilo.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Kilo Cloud Agents browser-based execution environment connected to Git repositories.
 
 artifacts:
@@ -105,7 +105,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.config\\kilo\\kilo.jsonc"
         - "%USERPROFILE%\\.config\\kilo\\kilo.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Shared global JSONC/JSON configuration across Kilo CLI, Desktop, VS Code extension, and JetBrains plugin.
 
   - type: config
@@ -117,7 +117,7 @@ artifacts:
         - <workspace>/kilo.json
         - <workspace>/.kilo/kilo.jsonc
         - <workspace>/.kilo/kilo.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: mcp_config
     scope: user
@@ -129,7 +129,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.config\\kilo\\kilo.jsonc"
         - "%USERPROFILE%\\.config\\kilo\\kilo.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: MCP server configurations are embedded under the `mcp` key in kilo.jsonc / kilo.json.
 
   - type: mcp_config
@@ -141,7 +141,7 @@ artifacts:
         - <workspace>/kilo.json
         - <workspace>/.kilo/kilo.jsonc
         - <workspace>/.kilo/kilo.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: user
@@ -157,7 +157,7 @@ artifacts:
         - "%USERPROFILE%\\.kilo\\skills"
         - "%USERPROFILE%\\.kilocode\\skills"
         - "%USERPROFILE%\\.agents\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Agent Skills directories containing SKILL.md manifests (including shared ~/.agents/skills and legacy ~/.kilocode/skills).
 
   - type: skills
@@ -167,7 +167,7 @@ artifacts:
       all:
         - <workspace>/.kilo/skills
         - <workspace>/.kilocode/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: user
@@ -177,7 +177,7 @@ artifacts:
         - ~/.config/kilo/AGENTS.md
       windows:
         - "%USERPROFILE%\\.config\\kilo\\AGENTS.md"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Global AGENTS.md instructions applied across projects.
 
   - type: rules_instructions
@@ -188,7 +188,7 @@ artifacts:
         - <workspace>/AGENTS.md
         - <workspace>/.kilo/rules
         - <workspace>/.kilocode/rules
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Workspace AGENTS.md and .kilo/rules/ (plus legacy .kilocode/rules/) markdown rule files.
 
   - type: credentials
@@ -199,7 +199,7 @@ artifacts:
         - ~/.local/share/kilo/auth.json
       windows:
         - "%USERPROFILE%\\.local\\share\\kilo\\auth.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Stores CLI and gateway authentication tokens and provider credentials written by `kilo auth login` or `/connect`.
 
   - type: transcripts_state
@@ -218,7 +218,7 @@ artifacts:
         - "%USERPROFILE%\\.local\\share\\kilo"
         - "%USERPROFILE%\\.config\\kilo"
         - "%APPDATA%\\Code\\User\\globalStorage\\kilocode.kilo-code"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Local SQLite state (kilo.db) under ~/.local/share/kilo, config state under ~/.config/kilo, and VS Code extension globalStorage.
 
 modes:
@@ -228,52 +228,52 @@ modes:
       - api.kilo.ai
       - ai-gateway.kilo.ai
       - app.kilo.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_anthropic
     description: Direct Anthropic API using user-supplied API key.
     endpoints:
       - api.anthropic.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openai
     description: Direct OpenAI API using user-supplied API key.
     endpoints:
       - api.openai.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_google
     description: Direct Google Gemini API using user-supplied API key.
     endpoints:
       - generativelanguage.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openrouter
     description: Aggregated model access through OpenRouter using user-supplied API key.
     endpoints:
       - openrouter.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_bedrock
     description: AWS Bedrock backend using configured AWS credentials.
     endpoints:
       - bedrock-runtime.us-east-1.amazonaws.com
       - bedrock-runtime.us-west-2.amazonaws.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_vertex
     description: Google Vertex AI backend using GCP credentials.
     endpoints:
       - us-east5-aiplatform.googleapis.com
       - europe-west1-aiplatform.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_azure
     description: Microsoft Azure AI Foundry / Azure OpenAI backend using Azure credentials.
     endpoints:
       - services.ai.azure.com
       - openai.azure.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - kilo
@@ -293,8 +293,7 @@ sources:
   - https://github.com/Kilo-Org/kilocode
   - https://github.com/Kilo-Org/kilo-desktop
   - https://marketplace.visualstudio.com/items?itemName=kilocode.kilo-code
-  - https://plugins.jetbrains.com/plugin/28895-kilo-code
-last_verified: "2026-12-08"
+  - https://plugins.jetbrains.com/plugin/28350-kilo-code
 notes: |
   Open-source AI coding agent across Kilo CLI, Kilo Desktop, VS Code, JetBrains IDEs, and Cloud Agents (app.kilo.ai).
   Uses portable ~/.config/kilo/kilo.jsonc configuration, ~/.local/share/kilo/ state (kilo.db, auth.json),

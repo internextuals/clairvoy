@@ -26,41 +26,51 @@ installations:
   - surface: cli
     method: native_installer
     os: [macos, linux]
-    url: https://opencode.ai/install
+    url: https://opencode.ai/v2/install
     paths:
       - ~/.opencode/bin/opencode
       - ~/.local/bin/opencode
     process_names: [opencode]
-    confidence: verified_vendor_docs
-    notes: Official install script places the binary under ~/.opencode/bin or ~/.local/bin.
+    confidence: unverified
+    notes: Official OpenCode 2.0 install script (v1 used https://opencode.ai/install) places the binary under ~/.opencode/bin or ~/.local/bin.
 
   - surface: cli
     method: homebrew
     os: [macos, linux]
-    package_id: anomalyco/tap/opencode
+    package_id: anomalyco/tap/opencode-v2
     process_names: [opencode]
-    confidence: verified_vendor_docs
+    confidence: unverified
+    notes: OpenCode 2.0 Homebrew tap formula (core formula `opencode` and v1 tap `anomalyco/tap/opencode` also exist).
+
+  - surface: cli
+    method: npm
+    os: [macos, linux, windows]
+    package_id: "@opencode/cli"
+    process_names: [opencode, node]
+    confidence: unverified
+    notes: Official OpenCode 2.0 npm CLI package (`@opencode/cli`).
 
   - surface: cli
     method: npm
     os: [macos, linux, windows]
     package_id: opencode-ai
     process_names: [opencode, node]
-    confidence: verified_vendor_docs
+    confidence: unverified
+    notes: Legacy OpenCode 1.x npm package.
 
   - surface: cli
-    method: scoop
+    method: winget
     os: [windows]
-    package_id: opencode
+    package_id: Anomaly.OpenCode
     process_names: [opencode.exe]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
-  - surface: cli
-    method: chocolatey
+  - surface: desktop_app
+    method: winget
     os: [windows]
-    package_id: opencode
-    process_names: [opencode.exe]
-    confidence: verified_vendor_docs
+    package_id: Anomaly.OpenCode.Desktop
+    process_names: [OpenCode.exe]
+    confidence: unverified
 
   - surface: desktop_app
     method: dmg_pkg
@@ -70,7 +80,7 @@ installations:
       - ~/Applications/OpenCode.app
     bundle_id: ai.opencode.desktop
     process_names: [OpenCode]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: desktop_app
     method: homebrew
@@ -78,7 +88,7 @@ installations:
     package_id: opencode-desktop
     bundle_id: ai.opencode.desktop
     process_names: [OpenCode]
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - surface: desktop_app
     method: msi_exe
@@ -87,7 +97,7 @@ installations:
       - "%LOCALAPPDATA%\\Programs\\OpenCode\\OpenCode.exe"
       - "%LOCALAPPDATA%\\OpenCode\\OpenCode.exe"
     process_names: [OpenCode.exe]
-    confidence: inferred
+    confidence: unverified
 
   - surface: desktop_app
     method: appimage_tarball
@@ -96,7 +106,7 @@ installations:
       - ~/.local/bin/OpenCode.AppImage
       - /usr/bin/opencode-desktop
     process_names: [opencode-desktop]
-    confidence: inferred
+    confidence: unverified
 
 artifacts:
   - type: config
@@ -109,8 +119,7 @@ artifacts:
       windows:
         - "%USERPROFILE%\\.config\\opencode\\opencode.json"
         - "%USERPROFILE%\\.config\\opencode\\opencode.jsonc"
-        - "%APPDATA%\\opencode\\opencode.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: config
     scope: workspace
@@ -120,7 +129,7 @@ artifacts:
         - <workspace>/opencode.json
         - <workspace>/opencode.jsonc
         - <workspace>/.opencode/opencode.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: mcp_config
     scope: user
@@ -130,7 +139,7 @@ artifacts:
         - ~/.config/opencode/opencode.json
       windows:
         - "%USERPROFILE%\\.config\\opencode\\opencode.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: MCP servers are configured under the mcp key in opencode.json.
 
   - type: mcp_config
@@ -140,7 +149,7 @@ artifacts:
       all:
         - <workspace>/opencode.json
         - <workspace>/.opencode/opencode.json
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: user
@@ -151,7 +160,7 @@ artifacts:
         - ~/.config/opencode/skill
       windows:
         - "%USERPROFILE%\\.config\\opencode\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: skills
     scope: workspace
@@ -160,7 +169,7 @@ artifacts:
       all:
         - <workspace>/.opencode/skills
         - <workspace>/.opencode/skill
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: user
@@ -171,7 +180,7 @@ artifacts:
         - ~/.config/opencode/plugin
       windows:
         - "%USERPROFILE%\\.config\\opencode\\plugins"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: plugins_extensions
     scope: workspace
@@ -180,7 +189,7 @@ artifacts:
       all:
         - <workspace>/.opencode/plugins
         - <workspace>/.opencode/plugin
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: user
@@ -190,7 +199,7 @@ artifacts:
         - ~/.config/opencode/AGENTS.md
       windows:
         - "%USERPROFILE%\\.config\\opencode\\AGENTS.md"
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: rules_instructions
     scope: workspace
@@ -198,7 +207,7 @@ artifacts:
     paths:
       all:
         - <workspace>/AGENTS.md
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - type: credentials
     scope: user
@@ -208,7 +217,18 @@ artifacts:
         - ~/.local/share/opencode/auth.json
       windows:
         - "%USERPROFILE%\\.local\\share\\opencode\\auth.json"
-    confidence: verified_vendor_docs
+    confidence: unverified
+
+  - type: transcripts_state
+    scope: user
+    format: sqlite
+    paths:
+      unix:
+        - ~/.local/share/opencode/opencode.db
+      windows:
+        - "%USERPROFILE%\\.local\\share\\opencode\\opencode.db"
+    confidence: unverified
+    notes: Centralized SQLite database storing sessions, messages, and tool calls (OpenCode v1.2+ and 2.0).
 
   - type: transcripts_state
     scope: user
@@ -218,65 +238,66 @@ artifacts:
         - ~/.local/share/opencode/storage
       windows:
         - "%USERPROFILE%\\.local\\share\\opencode\\storage"
-    confidence: verified_vendor_docs
+    confidence: unverified
+    notes: Legacy pre-v1.2 JSON transcript storage directory.
 
 modes:
   - id: default
     description: OpenCode Zen curated model gateway (https://opencode.ai/zen/v1).
     endpoints:
       - opencode.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_anthropic
     description: Direct Anthropic API access via user-provided API key or OAuth.
     endpoints:
       - api.anthropic.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openai
     description: Direct OpenAI API access via user-provided API key.
     endpoints:
       - api.openai.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_google
     description: Direct Google Gemini API access via user-provided API key.
     endpoints:
       - generativelanguage.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_openrouter
     description: Aggregated model access through OpenRouter.
     endpoints:
       - openrouter.ai
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_bedrock
     description: Amazon Bedrock backend using AWS credentials.
     endpoints:
       - bedrock-runtime.us-east-1.amazonaws.com
       - bedrock-runtime.us-west-2.amazonaws.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_vertex
     description: Google Cloud Vertex AI backend using GCP credentials.
     endpoints:
       - aiplatform.googleapis.com
       - us-east5-aiplatform.googleapis.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: platform_managed_azure
     description: Azure OpenAI / Microsoft Foundry backend using Azure API key or endpoint.
     endpoints:
       - openai.azure.com
       - services.ai.azure.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
   - id: byok_github
     description: GitHub Copilot model access via /connect OAuth login.
     endpoints:
       - api.githubcopilot.com
-    confidence: verified_vendor_docs
+    confidence: unverified
 
 byok_providers:
   - anthropic
@@ -297,7 +318,6 @@ sources:
   - https://opencode.ai/docs/zen
   - https://opencode.ai/docs/server
   - https://github.com/anomalyco/opencode
-last_verified: "2026-12-08"
 notes: |
   Open-source AI coding agent with TUI CLI, Electron desktop app (ai.opencode.desktop),
   and headless HTTP server mode (opencode serve on port 4096).

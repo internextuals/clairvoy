@@ -12,7 +12,7 @@ artifacts:
         - ~/.agents/skills
       windows:
         - "%USERPROFILE%\\.agents\\skills"
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: User-global shared skills directory scanned by compatible coding harnesses and the skills CLI.
   - type: skills
     scope: workspace
@@ -20,7 +20,7 @@ artifacts:
     paths:
       all:
         - <workspace>/.agents/skills
-    confidence: verified_vendor_docs
+    confidence: unverified
     notes: Repository-local shared skills directory.
 sources:
   - https://agentskills.io

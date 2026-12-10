@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clairvoy.dev/schemas/endpoint.json",
+  "$id": "https://clairvoy.dev/schemas/endpoint.schema.json",
   "title": "Endpoints",
   "description": "An array of endpoints operated by a single provider. One file per provider under endpoints/.",
   "type": "array",
@@ -15,7 +15,6 @@
         "provider",
         "provider_category",
         "endpoint_purpose",
-        "confidence",
         "sources"
       ],
       "additionalProperties": false,
@@ -52,7 +51,7 @@
           "description": "Provider id; must match a file in providers/."
         },
         "provider_category": {
-          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/providerCategory"
+          "$ref": "./provider.schema.json#/$defs/providerCategory"
         },
         "endpoint_purpose": {
           "type": "string",
@@ -73,7 +72,7 @@
           "description": "True if this host is also used by non-AI workloads (e.g., generic CDN or shared cloud domain)."
         },
         "confidence": {
-          "$ref": "https://clairvoy.dev/schemas/provider.json#/$defs/confidence"
+          "$ref": "./provider.schema.json#/$defs/confidence"
         },
         "auth_dependencies": {
           "type": "array",

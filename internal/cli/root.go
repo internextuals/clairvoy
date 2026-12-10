@@ -12,7 +12,7 @@ import (
 
 const (
 	// Version is the semantic version reported by the CLI.
-	Version = "2.0.0-dev"
+	Version = "0.1.0-dev"
 	// DefaultBinaryName is the primary CLI binary name.
 	DefaultBinaryName = "clairvoy"
 	// AliasBinaryName is the short alias binary name for Clairvoy.

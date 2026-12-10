@@ -22,10 +22,10 @@ type sourceSpec struct {
 }
 
 var sourceSpecs = []sourceSpec{
-	{dir: "providers", schemaURL: "https://clairvoy.dev/schemas/provider.json"},
-	{dir: "endpoints", schemaURL: "https://clairvoy.dev/schemas/endpoint.json"},
-	{dir: "conventions", schemaURL: "https://clairvoy.dev/schemas/convention.json"},
-	{dir: "harnesses", schemaURL: "https://clairvoy.dev/schemas/harness.json"},
+	{dir: "providers", schemaURL: "https://clairvoy.dev/schemas/provider.schema.json"},
+	{dir: "endpoints", schemaURL: "https://clairvoy.dev/schemas/endpoint.schema.json"},
+	{dir: "conventions", schemaURL: "https://clairvoy.dev/schemas/convention.schema.json"},
+	{dir: "harnesses", schemaURL: "https://clairvoy.dev/schemas/harness.schema.json"},
 }
 
 // ValidationCounts summarizes how many YAML files were schema-checked per directory.

@@ -46,7 +46,7 @@ body:
     id: provider_category
     attributes:
       label: Provider category (required)
-      description: See the table in [CONTRIBUTING.md](../CONTRIBUTING.md#provider_category).
+      description: See the table in [CONTRIBUTING.md](https://github.com/internextuals/clairvoy/blob/main/CONTRIBUTING.md#provider_category).
       options:
         - frontier_lab_api
         - frontier_lab_ui
@@ -66,7 +66,7 @@ body:
     id: endpoint_purpose
     attributes:
       label: Endpoint purpose (required)
-      description: What this endpoint does. See the table in [CONTRIBUTING.md](../CONTRIBUTING.md#endpoint_purpose).
+      description: What this endpoint does. See the table in [CONTRIBUTING.md](https://github.com/internextuals/clairvoy/blob/main/CONTRIBUTING.md#endpoint_purpose).
       options:
         - inference
         - web_ui
@@ -82,15 +82,12 @@ body:
   - type: dropdown
     id: confidence
     attributes:
-      label: Confidence (required)
-      description: How sure are you?
+      label: Confidence (optional, defaults to unverified)
+      description: How was this endpoint verified?
       options:
-        - verified_vendor_docs
+        - unverified
+        - verified_docs
         - verified_observed
-        - community_reported
-        - inferred
-    validations:
-      required: true
 
   - type: dropdown
     id: shared_infrastructure

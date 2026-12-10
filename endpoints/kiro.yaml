@@ -4,7 +4,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Main Kiro sign-in portal and web application.
@@ -14,7 +14,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Kiro application static assets and UI components.
@@ -24,7 +24,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Kiro runtime inference service endpoint for us-east-1.
@@ -34,7 +34,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: console
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Kiro management and access control endpoint for us-east-1.
@@ -44,7 +44,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: telemetry
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Kiro telemetry endpoint for us-east-1.
@@ -54,7 +54,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: auth
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Desktop token exchange and authentication flow.
@@ -64,7 +64,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Kiro IDE and CLI automatic update downloads.
@@ -74,7 +74,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: Covers regional runtime.<region>.kiro.dev, management.<region>.kiro.dev, telemetry.<region>.kiro.dev, and cli.kiro.dev.
@@ -84,8 +84,7 @@
   provider: kiro
   provider_category: coding_assistant
   endpoint_purpose: telemetry
-  confidence: verified_vendor_docs
-  last_verified: "2026-12-08"
+  confidence: unverified
   sources:
     - https://kiro.dev/docs/privacy-and-security/firewalls/
   notes: AWS Kiro telemetry endpoint suffix.

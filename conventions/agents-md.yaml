@@ -10,8 +10,7 @@ artifacts:
     paths:
       all:
         - <workspace>/AGENTS.md
-        - <workspace>/AGENTS.override.md
-    confidence: verified_vendor_docs
-    notes: Root and override agent instruction files in project repositories.
+    confidence: unverified
+    notes: Root agent instruction file in project repositories.
 sources:
   - https://agents.md

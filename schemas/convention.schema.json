@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clairvoy.dev/schemas/convention.json",
+  "$id": "https://clairvoy.dev/schemas/convention.schema.json",
   "title": "Convention",
   "description": "A shared cross-harness artifact convention (e.g., ~/.agents/skills, AGENTS.md, .mcp.json).",
   "type": "object",
@@ -19,7 +19,7 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "$ref": "https://clairvoy.dev/schemas/harness.json#/$defs/artifact"
+        "$ref": "./harness.schema.json#/$defs/artifact"
       }
     },
     "sources": {

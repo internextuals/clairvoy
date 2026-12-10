@@ -4,7 +4,7 @@
   provider: cognition
   provider_category: agent_platform
   endpoint_purpose: web_ui
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://docs.devin.ai
   notes: Devin Cloud web dashboard and interactive session workspace.
@@ -14,7 +14,7 @@
   provider: cognition
   provider_category: agent_platform
   endpoint_purpose: inference
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://docs.devin.ai
   notes: Devin REST API for programmatic sessions, CLI backend, and organization workflows.
@@ -24,7 +24,7 @@
   provider: cognition
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://docs.devin.ai
   notes: Devin CLI installer script and binary distribution.
@@ -34,7 +34,7 @@
   provider: cognition
   provider_category: coding_assistant
   endpoint_purpose: cdn_assets
-  confidence: verified_vendor_docs
+  confidence: unverified
   sources:
     - https://docs.devin.ai
   notes: Static assets and Windows CLI installer distribution.
