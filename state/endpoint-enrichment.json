@@ -1,3 +1,1522 @@
 {
-  "endpoints": {}
+  "endpoints": {
+    "ai-gateway.kilo.ai": {
+      "provider": "kilo",
+      "cidr_ranges": [
+        "64.239.109.1/32",
+        "64.239.123.1/32"
+      ],
+      "tls_san_patterns": [
+        "ai-gateway.kilo.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "142.250.177.234/32",
+        "142.250.177.74/32",
+        "142.250.188.170/32",
+        "142.250.189.106/32",
+        "142.250.189.138/32",
+        "142.250.217.106/32",
+        "142.251.210.106/32",
+        "142.251.210.202/32",
+        "142.251.210.234/32",
+        "142.251.211.42/32",
+        "142.251.214.202/32",
+        "142.251.214.74/32",
+        "142.251.32.10/32",
+        "142.251.34.234/32",
+        "142.251.41.138/32",
+        "142.251.41.74/32",
+        "2607:f8b0:4009:803::200a/128",
+        "2607:f8b0:4009:812::200a/128",
+        "2607:f8b0:4009:815::200a/128",
+        "2607:f8b0:4009:81c::200a/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "aistudio.google.com": {
+      "provider": "google",
+      "cidr_ranges": [
+        "142.250.217.110/32",
+        "2607:f8b0:4009:816::200e/128"
+      ],
+      "tls_san_patterns": [
+        "*.admin.google.com",
+        "*.aistudio.google.com",
+        "*.android.com",
+        "*.appengine.google.com",
+        "*.bdn.dev",
+        "*.cloud.google.com",
+        "*.crowdsource.google.com",
+        "*.datacompute.google.com",
+        "*.flash.android.com",
+        "*.g.co",
+        "*.gcp.gvt2.com",
+        "*.gcpcdn.gvt1.com",
+        "*.gemini.cloud.google.com",
+        "*.google-analytics.com",
+        "*.google.ca",
+        "*.google.cl",
+        "*.google.co.in",
+        "*.google.co.jp",
+        "*.google.co.uk",
+        "*.google.com",
+        "*.google.com.ar",
+        "*.google.com.au",
+        "*.google.com.br",
+        "*.google.com.co",
+        "*.google.com.mx",
+        "*.google.com.tr",
+        "*.google.com.vn",
+        "*.google.de",
+        "*.google.es",
+        "*.google.fr",
+        "*.google.hu",
+        "*.google.it",
+        "*.google.nl",
+        "*.google.pl",
+        "*.google.pt",
+        "*.googlecommerce.com",
+        "*.gstatic.com",
+        "*.gvt1.com",
+        "*.gvt2.com",
+        "*.labs.google.com",
+        "*.metric.gstatic.com",
+        "*.music.youtube.com",
+        "*.origin-test.bdn.dev",
+        "*.urchin.com",
+        "*.url.google.com",
+        "*.youtube-nocookie.com",
+        "*.youtube.com",
+        "*.youtubeeducation.com",
+        "*.youtubekids.com",
+        "*.yt.be",
+        "*.ytimg.com",
+        "ai.android",
+        "android.clients.google.com",
+        "android.com",
+        "g.co",
+        "goo.gl",
+        "google-analytics.com",
+        "google.com",
+        "googlecommerce.com",
+        "music.youtube.com",
+        "urchin.com",
+        "www.goo.gl",
+        "youtu.be",
+        "youtube.com",
+        "youtubeeducation.com",
+        "youtubekids.com",
+        "yt.be"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "ampcode.com": {
+      "provider": "sourcegraph",
+      "cidr_ranges": [
+        "34.54.147.251/32"
+      ],
+      "tls_san_patterns": [
+        "ampcode.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "antigravity.google": {
+      "provider": "google",
+      "cidr_ranges": [
+        "34.111.134.1/32"
+      ],
+      "tls_san_patterns": [
+        "antigravity.google",
+        "www.antigravity.google"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.ampcode.com": {
+      "provider": "sourcegraph",
+      "consecutive_failures": 1
+    },
+    "api.anthropic.com": {
+      "provider": "anthropic",
+      "cidr_ranges": [
+        "160.79.104.10/32",
+        "2607:6bc0::10/128"
+      ],
+      "tls_san_patterns": [
+        "api.anthropic.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:51Z",
+      "last_success": "2026-12-11T22:47:51Z"
+    },
+    "api.cline.bot": {
+      "provider": "cline",
+      "cidr_ranges": [
+        "35.186.247.105/32"
+      ],
+      "tls_san_patterns": [
+        "api.cline.bot"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.cursor.com": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "32.199.72.143/32",
+        "52.1.163.242/32",
+        "52.206.208.64/32"
+      ],
+      "tls_san_patterns": [
+        "*.api.cursor.com",
+        "api.cursor.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.devin.ai": {
+      "provider": "cognition",
+      "cidr_ranges": [
+        "2600:1f14:36ec:d00:0:5ab:21f8:5700/128",
+        "2600:1f14:36ec:d00:0:8911:4cff:b2e3/128",
+        "2600:1f14:36ec:d01:0:cfcb:dab9:181f/128",
+        "2600:1f14:36ec:d01:0:d1a9:e306:bd5c/128",
+        "2600:1f14:36ec:d02:0:b350:9630:b3c5/128",
+        "2600:1f14:36ec:d02:0:c52d:a1ee:32e7/128",
+        "32.184.227.225/32",
+        "35.161.3.139/32",
+        "35.166.89.163/32",
+        "52.24.68.80/32",
+        "52.35.102.11/32",
+        "54.212.221.61/32"
+      ],
+      "tls_san_patterns": [
+        "*.devin.ai",
+        "devin.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.github.com": {
+      "provider": "github",
+      "cidr_ranges": [
+        "140.82.114.6/32"
+      ],
+      "tls_san_patterns": [
+        "*.github.com",
+        "github.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.githubcopilot.com": {
+      "provider": "github",
+      "cidr_ranges": [
+        "140.82.113.21/32"
+      ],
+      "tls_san_patterns": [
+        "*.githubcopilot.com",
+        "githubcopilot.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.kilo.ai": {
+      "provider": "kilo",
+      "cidr_ranges": [
+        "64.239.109.1/32",
+        "64.239.123.1/32"
+      ],
+      "tls_san_patterns": [
+        "api.kilo.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api.openai.com": {
+      "provider": "openai",
+      "cidr_ranges": [
+        "162.159.140.245/32",
+        "172.66.0.243/32",
+        "2606:4700:7::f3/128",
+        "2a06:98c1:58::f3/128"
+      ],
+      "tls_san_patterns": [
+        "*.api.openai.com",
+        "api.openai.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api2.cursor.sh": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "3.92.129.183/32",
+        "34.225.159.174/32",
+        "52.21.130.202/32"
+      ],
+      "tls_san_patterns": [
+        "*.api2.cursor.sh",
+        "api2.cursor.sh",
+        "prod.authentication.cursor.sh"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api3.cursor.sh": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "104.18.18.125/32",
+        "104.18.19.125/32",
+        "2606:4700::6812:127d/128",
+        "2606:4700::6812:137d/128"
+      ],
+      "tls_san_patterns": [
+        "*.api3.cursor.sh",
+        "api3.cursor.sh"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "api4.cursor.sh": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "13.248.241.7/32",
+        "35.71.162.24/32"
+      ],
+      "tls_san_patterns": [
+        "*.api4.cursor.sh",
+        "api4.cursor.sh"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "app.cline.bot": {
+      "provider": "cline",
+      "cidr_ranges": [
+        "216.150.1.193/32",
+        "216.150.16.193/32"
+      ],
+      "tls_san_patterns": [
+        "app.cline.bot"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "app.devin.ai": {
+      "provider": "cognition",
+      "cidr_ranges": [
+        "18.160.200.20/32",
+        "18.160.200.49/32",
+        "18.160.200.84/32",
+        "18.160.200.95/32"
+      ],
+      "tls_san_patterns": [
+        "*.devin.ai",
+        "*.devinenterprise.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "app.kilo.ai": {
+      "provider": "kilo",
+      "cidr_ranges": [
+        "64.239.109.193/32",
+        "64.239.123.193/32"
+      ],
+      "tls_san_patterns": [
+        "app.kilo.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "app.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "3.91.165.211/32",
+        "32.197.173.206/32",
+        "34.200.115.14/32"
+      ],
+      "tls_san_patterns": [
+        "app.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "asia-northeast1-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "assets.app.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "13.32.205.110/32",
+        "13.32.205.21/32",
+        "13.32.205.36/32",
+        "13.32.205.96/32",
+        "2600:9000:2015:2000:3:426b:7a40:93a1/128",
+        "2600:9000:2015:3a00:3:426b:7a40:93a1/128",
+        "2600:9000:2015:5200:3:426b:7a40:93a1/128",
+        "2600:9000:2015:ca00:3:426b:7a40:93a1/128",
+        "2600:9000:2015:cc00:3:426b:7a40:93a1/128",
+        "2600:9000:2015:d200:3:426b:7a40:93a1/128",
+        "2600:9000:2015:e400:3:426b:7a40:93a1/128",
+        "2600:9000:2015:f600:3:426b:7a40:93a1/128"
+      ],
+      "tls_san_patterns": [
+        "assets.app.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "auth.ampcode.com": {
+      "provider": "sourcegraph",
+      "cidr_ranges": [
+        "104.18.35.233/32",
+        "172.64.152.23/32",
+        "2606:4700:4400::6812:23e9/128",
+        "2606:4700:440d::ac40:9817/128"
+      ],
+      "tls_san_patterns": [
+        "auth.ampcode.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "auth0.openai.com": {
+      "provider": "openai",
+      "cidr_ranges": [
+        "172.65.90.20/32",
+        "172.65.90.21/32",
+        "172.65.90.22/32",
+        "172.65.90.23/32",
+        "2606:4700:78::90:0:140/128",
+        "2606:4700:78::90:0:141/128",
+        "2606:4700:78::90:0:142/128",
+        "2606:4700:78::90:0:143/128"
+      ],
+      "tls_san_patterns": [
+        "auth0.openai.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock-runtime.ap-northeast-1.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "13.196.225.173/32",
+        "35.73.121.176/32",
+        "35.76.159.94/32",
+        "35.76.80.194/32",
+        "52.192.71.234/32",
+        "52.69.134.121/32",
+        "54.238.79.22/32",
+        "54.95.185.183/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock-runtime.ap-northeast-1.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock-runtime.eu-central-1.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "3.69.251.57/32",
+        "63.184.173.74/32",
+        "63.185.5.243/32",
+        "63.185.56.190/32",
+        "63.186.150.46/32",
+        "63.186.169.128/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock-runtime.eu-central-1.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock-runtime.eu-west-1.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "3.254.255.4/32",
+        "34.240.103.209/32",
+        "34.241.78.193/32",
+        "40.180.186.83/32",
+        "52.18.194.82/32",
+        "52.210.222.87/32",
+        "52.213.155.115/32",
+        "52.215.239.29/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock-runtime.eu-west-1.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock-runtime.us-east-1.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "100.49.215.180/32",
+        "184.197.101.91/32",
+        "184.73.121.10/32",
+        "34.192.33.3/32",
+        "54.196.78.196/32",
+        "54.211.245.15/32",
+        "98.82.44.177/32",
+        "98.90.1.216/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock-runtime.us-east-1.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock-runtime.us-east-2.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "18.116.148.166/32",
+        "18.219.172.41/32",
+        "18.223.224.170/32",
+        "18.223.49.49/32",
+        "18.226.145.255/32",
+        "3.13.40.96/32",
+        "3.141.243.156/32",
+        "77.113.152.211/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock-runtime.us-east-2.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock-runtime.us-west-2.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "16.144.96.130/32",
+        "32.185.152.188/32",
+        "32.187.233.95/32",
+        "34.211.135.226/32",
+        "35.155.173.127/32",
+        "35.95.240.196/32",
+        "52.88.2.33/32",
+        "54.187.175.244/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock-runtime.us-west-2.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock.us-east-1.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "13.216.153.163/32",
+        "184.197.226.204/32",
+        "23.23.116.155/32",
+        "3.212.95.58/32",
+        "34.192.179.167/32",
+        "52.206.182.29/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock.us-east-1.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "bedrock.us-west-2.amazonaws.com": {
+      "provider": "aws",
+      "cidr_ranges": [
+        "184.34.70.98/32",
+        "32.189.69.84/32",
+        "44.237.75.166/32",
+        "52.10.137.226/32"
+      ],
+      "tls_san_patterns": [
+        "bedrock.us-west-2.amazonaws.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "chat.openai.com": {
+      "provider": "openai",
+      "cidr_ranges": [
+        "104.18.37.228/32",
+        "172.64.150.28/32",
+        "2606:4700:4402::6812:25e4/128",
+        "2606:4700:4409::ac40:961c/128"
+      ],
+      "tls_san_patterns": [
+        "*.chat.openai.com",
+        "chat.openai.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "cli.devin.ai": {
+      "provider": "cognition",
+      "cidr_ranges": [
+        "13.32.164.102/32",
+        "13.32.164.108/32",
+        "13.32.164.33/32",
+        "13.32.164.85/32"
+      ],
+      "tls_san_patterns": [
+        "cli.devin.ai",
+        "cli.devinenterprise.com",
+        "cli.windsurf.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "cline.bot": {
+      "provider": "cline",
+      "cidr_ranges": [
+        "76.76.21.21/32"
+      ],
+      "tls_san_patterns": [
+        "cline.bot"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "cloudcode-pa.googleapis.com": {
+      "provider": "google",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "console.anthropic.com": {
+      "provider": "anthropic",
+      "cidr_ranges": [
+        "160.79.104.10/32",
+        "2607:6bc0::10/128"
+      ],
+      "tls_san_patterns": [
+        "*.console.anthropic.com",
+        "console.anthropic.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:51Z",
+      "last_success": "2026-12-11T22:47:51Z"
+    },
+    "copilot-proxy.githubusercontent.com": {
+      "provider": "github",
+      "cidr_ranges": [
+        "4.249.131.160/32"
+      ],
+      "tls_san_patterns": [
+        "*.githubusercontent.com",
+        "githubusercontent.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "cursor.com": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "76.76.21.21/32"
+      ],
+      "tls_san_patterns": [
+        "cursor.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "daily-cloudcode-pa.googleapis.com": {
+      "provider": "google",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "data.cline.bot": {
+      "provider": "cline",
+      "cidr_ranges": [
+        "3.88.247.34/32",
+        "3.95.129.122/32",
+        "54.90.36.212/32"
+      ],
+      "tls_san_patterns": [
+        "data.cline.bot"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "desktop.chat.openai.com": {
+      "provider": "openai",
+      "consecutive_failures": 1
+    },
+    "downloads.cursor.com": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "104.18.16.128/32",
+        "104.18.17.128/32",
+        "2606:4700::6812:1080/128",
+        "2606:4700::6812:1180/128"
+      ],
+      "tls_san_patterns": [
+        "downloads.cursor.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "eu.openrouter.ai": {
+      "provider": "openrouter",
+      "cidr_ranges": [
+        "141.101.90.104/32",
+        "141.101.90.105/32",
+        "141.101.90.106/32",
+        "141.101.90.107/32",
+        "2a06:98c1:3200::90:80/128",
+        "2a06:98c1:3200::90:81/128",
+        "2a06:98c1:3200::90:82/128",
+        "2a06:98c1:3200::90:83/128"
+      ],
+      "tls_san_patterns": [
+        "*.openrouter.ai",
+        "openrouter.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "europe-west1-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "europe-west4-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "gemini.google.com": {
+      "provider": "google",
+      "cidr_ranges": [
+        "142.251.150.2/32",
+        "142.251.151.2/32",
+        "142.251.152.2/32",
+        "142.251.153.2/32",
+        "142.251.154.2/32",
+        "142.251.155.2/32",
+        "142.251.156.2/32",
+        "142.251.157.2/32",
+        "2001:4860:4826:200::/128",
+        "2001:4860:4827:200::/128",
+        "2001:4860:4828:200::/128",
+        "2001:4860:4829:200::/128",
+        "2001:4860:482a:200::/128",
+        "2001:4860:482b:200::/128",
+        "2001:4860:482c:200::/128",
+        "2001:4860:482d:200::/128"
+      ],
+      "tls_san_patterns": [
+        "*.admin.google.com",
+        "*.aistudio.google.com",
+        "*.android.com",
+        "*.appengine.google.com",
+        "*.bdn.dev",
+        "*.cloud.google.com",
+        "*.crowdsource.google.com",
+        "*.datacompute.google.com",
+        "*.flash.android.com",
+        "*.g.co",
+        "*.gcp.gvt2.com",
+        "*.gcpcdn.gvt1.com",
+        "*.gemini.cloud.google.com",
+        "*.google-analytics.com",
+        "*.google.ca",
+        "*.google.cl",
+        "*.google.co.in",
+        "*.google.co.jp",
+        "*.google.co.uk",
+        "*.google.com",
+        "*.google.com.ar",
+        "*.google.com.au",
+        "*.google.com.br",
+        "*.google.com.co",
+        "*.google.com.mx",
+        "*.google.com.tr",
+        "*.google.com.vn",
+        "*.google.de",
+        "*.google.es",
+        "*.google.fr",
+        "*.google.hu",
+        "*.google.it",
+        "*.google.nl",
+        "*.google.pl",
+        "*.google.pt",
+        "*.googlecommerce.com",
+        "*.gstatic.com",
+        "*.gvt1.com",
+        "*.gvt2.com",
+        "*.labs.google.com",
+        "*.metric.gstatic.com",
+        "*.music.youtube.com",
+        "*.origin-test.bdn.dev",
+        "*.urchin.com",
+        "*.url.google.com",
+        "*.youtube-nocookie.com",
+        "*.youtube.com",
+        "*.youtubeeducation.com",
+        "*.youtubekids.com",
+        "*.yt.be",
+        "*.ytimg.com",
+        "ai.android",
+        "android.clients.google.com",
+        "android.com",
+        "g.co",
+        "goo.gl",
+        "google-analytics.com",
+        "google.com",
+        "googlecommerce.com",
+        "music.youtube.com",
+        "urchin.com",
+        "www.goo.gl",
+        "youtu.be",
+        "youtube.com",
+        "youtubeeducation.com",
+        "youtubekids.com",
+        "yt.be"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "generativelanguage.googleapis.com": {
+      "provider": "google",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "github.com": {
+      "provider": "github",
+      "cidr_ranges": [
+        "140.82.112.3/32"
+      ],
+      "tls_san_patterns": [
+        "github.com",
+        "www.github.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "inference-api.nousresearch.com": {
+      "provider": "nous-research",
+      "cidr_ranges": [
+        "104.18.0.79/32",
+        "104.18.1.79/32",
+        "2606:4700::6812:14f/128",
+        "2606:4700::6812:4f/128"
+      ],
+      "tls_san_patterns": [
+        "*.nousresearch.com",
+        "nousresearch.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "kilo.ai": {
+      "provider": "kilo",
+      "cidr_ranges": [
+        "216.150.1.1/32"
+      ],
+      "tls_san_patterns": [
+        "kilo.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "management.us-east-1.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "100.49.0.132/32",
+        "44.215.244.79/32",
+        "54.86.93.65/32"
+      ],
+      "tls_san_patterns": [
+        "management.us-east-1.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "opencode.ai": {
+      "provider": "opencode",
+      "cidr_ranges": [
+        "104.18.10.66/32",
+        "104.18.11.66/32",
+        "2606:4700::6812:a42/128",
+        "2606:4700::6812:b42/128"
+      ],
+      "tls_san_patterns": [
+        "*.eval.opencode.ai",
+        "eval.opencode.ai",
+        "opencode.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "openrouter.ai": {
+      "provider": "openrouter",
+      "cidr_ranges": [
+        "104.18.2.115/32",
+        "104.18.3.115/32",
+        "2606:4700::6812:273/128",
+        "2606:4700::6812:373/128"
+      ],
+      "tls_san_patterns": [
+        "openrouter.ai",
+        "probe.internal.openrouter.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "platform.claude.com": {
+      "provider": "anthropic",
+      "cidr_ranges": [
+        "160.79.104.10/32",
+        "2607:6bc0::10/128"
+      ],
+      "tls_san_patterns": [
+        "platform.claude.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:51Z",
+      "last_success": "2026-12-11T22:47:51Z"
+    },
+    "platform.openai.com": {
+      "provider": "openai",
+      "cidr_ranges": [
+        "104.18.33.45/32",
+        "172.64.154.211/32",
+        "2606:4700:440c::ac40:9ad3/128",
+        "2a06:98c1:310d::6812:212d/128"
+      ],
+      "tls_san_patterns": [
+        "*.platform.openai.com",
+        "platform.openai.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "portal.nousresearch.com": {
+      "provider": "nous-research",
+      "cidr_ranges": [
+        "66.33.60.129/32",
+        "76.76.21.22/32"
+      ],
+      "tls_san_patterns": [
+        "portal.nousresearch.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "prod.download.desktop.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "3.168.51.128/32",
+        "3.168.51.19/32",
+        "3.168.51.23/32",
+        "3.168.51.35/32"
+      ],
+      "tls_san_patterns": [
+        "prod.download.desktop.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "prod.us-east-1.auth.desktop.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "3.171.85.110/32",
+        "3.171.85.14/32",
+        "3.171.85.38/32",
+        "3.171.85.96/32"
+      ],
+      "tls_san_patterns": [
+        "prod.us-east-1.auth.desktop.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "repo42.cursor.sh": {
+      "provider": "cursor",
+      "cidr_ranges": [
+        "34.200.87.105/32",
+        "44.213.28.243/32",
+        "98.87.193.55/32"
+      ],
+      "tls_san_patterns": [
+        "*.repo42.cursor.sh",
+        "repo42.cursor.sh"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "runtime.us-east-1.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "18.204.72.124/32",
+        "184.197.148.94/32",
+        "3.232.216.123/32",
+        "32.193.31.233/32",
+        "34.206.101.235/32",
+        "44.205.57.112/32",
+        "52.5.115.221/32",
+        "52.6.55.18/32"
+      ],
+      "tls_san_patterns": [
+        "runtime.us-east-1.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "sourcegraph.com": {
+      "provider": "sourcegraph",
+      "cidr_ranges": [
+        "104.18.32.187/32",
+        "172.64.155.69/32"
+      ],
+      "tls_san_patterns": [
+        "*.sourcegraph.com",
+        "sourcegraph.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "sso.claude.com": {
+      "provider": "anthropic",
+      "cidr_ranges": [
+        "160.79.104.10/32",
+        "2607:6bc0::10/128"
+      ],
+      "tls_san_patterns": [
+        "sso.claude.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:51Z",
+      "last_success": "2026-12-11T22:47:51Z"
+    },
+    "static.ampcode.com": {
+      "provider": "sourcegraph",
+      "cidr_ranges": [
+        "136.68.113.218/32"
+      ],
+      "tls_san_patterns": [
+        "static.ampcode.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "static.devin.ai": {
+      "provider": "cognition",
+      "cidr_ranges": [
+        "3.173.11.131/32"
+      ],
+      "tls_san_patterns": [
+        "static.devin.ai",
+        "static.devinenterprise.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "telemetry.us-east-1.kiro.dev": {
+      "provider": "kiro",
+      "cidr_ranges": [
+        "100.49.6.125/32",
+        "100.57.7.135/32",
+        "3.217.16.216/32",
+        "34.234.20.107/32",
+        "44.217.187.143/32",
+        "44.217.199.12/32",
+        "52.21.36.120/32",
+        "52.5.145.175/32"
+      ],
+      "tls_san_patterns": [
+        "telemetry.us-east-1.kiro.dev"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "tunnel.ampcode.com": {
+      "provider": "sourcegraph",
+      "cidr_ranges": [
+        "136.81.151.247/32"
+      ],
+      "tls_san_patterns": [
+        "tunnel.ampcode.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "us-central1-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "us-east4-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "us-east5-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "us-west1-aiplatform.googleapis.com": {
+      "provider": "gcp",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "us.openrouter.ai": {
+      "provider": "openrouter",
+      "cidr_ranges": [
+        "172.65.90.20/32",
+        "172.65.90.21/32",
+        "172.65.90.22/32",
+        "172.65.90.23/32",
+        "2606:4700:78::90:0:140/128",
+        "2606:4700:78::90:0:141/128",
+        "2606:4700:78::90:0:142/128",
+        "2606:4700:78::90:0:143/128"
+      ],
+      "tls_san_patterns": [
+        "*.openrouter.ai",
+        "openrouter.ai"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    },
+    "workspacemcp.googleapis.com": {
+      "provider": "google",
+      "cidr_ranges": [
+        "172.217.112.4/32",
+        "172.217.113.4/32",
+        "172.217.114.4/32",
+        "172.217.115.4/32",
+        "172.217.116.4/32",
+        "172.217.117.4/32",
+        "172.217.118.4/32",
+        "172.217.119.4/32",
+        "2001:4860:4840:400::/128",
+        "2001:4860:4841:400::/128",
+        "2001:4860:4842:400::/128",
+        "2001:4860:4843:400::/128",
+        "2001:4860:4844:400::/128",
+        "2001:4860:4845:400::/128",
+        "2001:4860:4846:400::/128",
+        "2001:4860:4847:400::/128"
+      ],
+      "tls_san_patterns": [
+        "*.clients.google.com",
+        "*.docs.google.com",
+        "*.drive.google.com",
+        "*.gdata.youtube.com",
+        "*.googleapis.com",
+        "*.photos.google.com",
+        "*.upload.google.com",
+        "*.upload.youtube.com",
+        "*.youtube-3rd-party.com",
+        "bg-call-donation-alpha.goog",
+        "bg-call-donation-canary.goog",
+        "bg-call-donation-dev.goog",
+        "bg-call-donation.goog",
+        "upload.google.com",
+        "upload.video.google.com",
+        "upload.youtube.com",
+        "uploads.stage.gdata.youtube.com"
+      ],
+      "last_resolved_at": "2026-12-11T22:47:52Z",
+      "last_success": "2026-12-11T22:47:52Z"
+    }
+  }
 }
