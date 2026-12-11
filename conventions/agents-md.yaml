@@ -10,7 +10,7 @@ artifacts:
     paths:
       all:
         - <workspace>/AGENTS.md
-    confidence: unverified
+    confidence: verified_docs
     notes: Root agent instruction file in project repositories.
 sources:
   - https://agents.md

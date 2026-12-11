@@ -17,7 +17,7 @@
             "%USERPROFILE%\\.agents\\skills"
           ]
         },
-        "confidence": "unverified",
+        "confidence": "verified_docs",
         "notes": "User-global shared skills directory scanned by compatible coding harnesses and the skills CLI."
       },
       {
@@ -53,7 +53,7 @@
             "<workspace>/AGENTS.md"
           ]
         },
-        "confidence": "unverified",
+        "confidence": "verified_docs",
         "notes": "Root agent instruction file in project repositories."
       }
     ],

@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../schemas/provider.schema.json
 id: gcp
-name: Google Cloud Vertex AI
+name: Google Cloud Gemini Enterprise Agent Platform
 categories:
   - hyperscaler_ai
 headquarters: US
 homepage: https://cloud.google.com/vertex-ai
-docs_root: https://cloud.google.com/vertex-ai/docs
+docs_root: https://docs.cloud.google.com/gemini-enterprise-agent-platform
 trust_center: https://cloud.google.com/security
-notes: Google Cloud enterprise AI inference platform (Vertex AI).
+notes: Google Cloud enterprise AI inference and agent platform (Gemini Enterprise Agent Platform, formerly Vertex AI).

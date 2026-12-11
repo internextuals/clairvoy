@@ -4,17 +4,137 @@
   provider: aws
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
     - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
-  notes: Amazon Bedrock runtime inference endpoint for us-east-1.
+  notes: Amazon Bedrock runtime inference endpoint for us-east-1 (N. Virginia).
+
+- host_pattern: bedrock-runtime.us-east-2.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime inference endpoint for us-east-2 (Ohio).
 
 - host_pattern: bedrock-runtime.us-west-2.amazonaws.com
   match_type: exact
   provider: aws
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
     - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
-  notes: Amazon Bedrock runtime inference endpoint for us-west-2.
+  notes: Amazon Bedrock runtime inference endpoint for us-west-2 (Oregon).
+
+- host_pattern: bedrock-runtime.eu-central-1.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime inference endpoint for eu-central-1 (Frankfurt).
+
+- host_pattern: bedrock-runtime.eu-west-1.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime inference endpoint for eu-west-1 (Ireland).
+
+- host_pattern: bedrock-runtime.ap-northeast-1.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime inference endpoint for ap-northeast-1 (Tokyo).
+
+- host_pattern: bedrock.us-east-1.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: console
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock control plane API endpoint for us-east-1 (N. Virginia).
+
+- host_pattern: bedrock.us-west-2.amazonaws.com
+  match_type: exact
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: console
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock control plane API endpoint for us-west-2 (Oregon).
+
+- host_pattern: "^bedrock-runtime(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$"
+  match_type: regex
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock runtime (data plane) API endpoints across all AWS regions, including FIPS variants.
+
+- host_pattern: "^bedrock(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$"
+  match_type: regex
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: console
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock control plane API endpoints (model management, provisioning, guardrails) across all AWS regions, including FIPS variants.
+
+- host_pattern: "^bedrock-agent-runtime(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$"
+  match_type: regex
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Agents for Amazon Bedrock runtime API endpoints (agent invocation, knowledge base queries, flows) across all AWS regions, including FIPS variants.
+
+- host_pattern: "^bedrock-agent(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$"
+  match_type: regex
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: console
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Agents for Amazon Bedrock build-time API endpoints (agent, knowledge base, and prompt management) across all AWS regions, including FIPS variants.
+
+- host_pattern: "^bedrock-data-automation-runtime(-fips)?\\.[a-z0-9-]+\\.(amazonaws\\.com|api\\.aws)$"
+  match_type: regex
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock Data Automation runtime API endpoints across all AWS regions, including FIPS and dual-stack (api.aws) variants.
+
+- host_pattern: "^bedrock-data-automation(-fips)?\\.[a-z0-9-]+\\.(amazonaws\\.com|api\\.aws)$"
+  match_type: regex
+  provider: aws
+  provider_category: hyperscaler_ai
+  endpoint_purpose: console
+  confidence: verified_docs
+  sources:
+    - https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+  notes: Amazon Bedrock Data Automation build-time API endpoints across all AWS regions, including FIPS and dual-stack (api.aws) variants.

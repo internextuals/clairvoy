@@ -4,7 +4,7 @@
   provider: anthropic
   provider_category: frontier_lab_api
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
     - https://platform.claude.com/docs/en/api/overview
   notes: Primary Messages API host for direct Anthropic API access.
@@ -14,7 +14,7 @@
   provider: anthropic
   provider_category: frontier_lab_ui
   endpoint_purpose: web_ui
-  confidence: unverified
+  confidence: verified_observed
   sources:
     - https://claude.ai
     - https://support.claude.com
@@ -25,7 +25,7 @@
   provider: anthropic
   provider_category: frontier_lab_api
   endpoint_purpose: console
-  confidence: unverified
+  confidence: verified_observed
   sources:
     - https://console.anthropic.com
     - https://platform.claude.com/docs/en/api/overview
@@ -36,7 +36,7 @@
   provider: anthropic
   provider_category: frontier_lab_api
   endpoint_purpose: web_ui
-  confidence: unverified
+  confidence: verified_docs
   sources:
     - https://code.claude.com/docs/en/network-config
   notes: Anthropic Claude product, documentation, and sign-in redirect domain.
@@ -46,7 +46,7 @@
   provider: anthropic
   provider_category: frontier_lab_api
   endpoint_purpose: auth
-  confidence: unverified
+  confidence: verified_docs
   sources:
     - https://code.claude.com/docs/en/network-config
   notes: Anthropic Console OAuth token exchange, refresh, and revocation endpoint.
@@ -56,7 +56,7 @@
   provider: anthropic
   provider_category: frontier_lab_api
   endpoint_purpose: auth
-  confidence: unverified
+  confidence: verified_docs
   sources:
     - https://code.claude.com/docs/en/network-config
   notes: Enterprise SSO sign-in endpoint for Claude.ai and Claude Code.

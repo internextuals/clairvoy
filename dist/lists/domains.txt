@@ -38,12 +38,19 @@ app.cline.bot
 app.devin.ai
 app.kilo.ai
 app.kiro.dev
+asia-northeast1-aiplatform.googleapis.com
 assets.app.kiro.dev
 auth.ampcode.com
 auth.openai.com
 auth0.openai.com
+bedrock-runtime.ap-northeast-1.amazonaws.com
+bedrock-runtime.eu-central-1.amazonaws.com
+bedrock-runtime.eu-west-1.amazonaws.com
 bedrock-runtime.us-east-1.amazonaws.com
+bedrock-runtime.us-east-2.amazonaws.com
 bedrock-runtime.us-west-2.amazonaws.com
+bedrock.us-east-1.amazonaws.com
+bedrock.us-west-2.amazonaws.com
 chat.openai.com
 chatgpt.com
 claude.ai
@@ -64,6 +71,7 @@ desktop.chat.openai.com
 downloads.cursor.com
 eu.openrouter.ai
 europe-west1-aiplatform.googleapis.com
+europe-west4-aiplatform.googleapis.com
 gemini.google.com
 generativelanguage.googleapis.com
 github.com
@@ -95,6 +103,8 @@ static.devin.ai
 telemetry.us-east-1.kiro.dev
 tunnel.ampcode.com
 us-central1-aiplatform.googleapis.com
+us-east4-aiplatform.googleapis.com
 us-east5-aiplatform.googleapis.com
+us-west1-aiplatform.googleapis.com
 us.openrouter.ai
 workspacemcp.googleapis.com

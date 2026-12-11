@@ -4,37 +4,87 @@
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
-    - https://cloud.google.com/vertex-ai/docs/reference/rest
-  notes: Global Vertex AI API endpoint.
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Global Google Cloud Gemini Enterprise Agent Platform (formerly Vertex AI) API endpoint.
 
 - host_pattern: us-east5-aiplatform.googleapis.com
   match_type: exact
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
-    - https://cloud.google.com/vertex-ai/docs/reference/rest
-  notes: Regional Vertex AI endpoint for us-east5 (commonly used for Anthropic Claude on Vertex).
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-east5 (commonly used for Anthropic Claude on Google Cloud).
 
 - host_pattern: us-central1-aiplatform.googleapis.com
   match_type: exact
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
-    - https://cloud.google.com/vertex-ai/docs/reference/rest
-  notes: Regional Vertex AI endpoint for us-central1.
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-central1 (Iowa).
+
+- host_pattern: us-east4-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-east4 (Northern Virginia).
+
+- host_pattern: us-west1-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-west1 (Oregon).
 
 - host_pattern: europe-west1-aiplatform.googleapis.com
   match_type: exact
   provider: gcp
   provider_category: hyperscaler_ai
   endpoint_purpose: inference
-  confidence: unverified
+  confidence: verified_docs
   sources:
-    - https://cloud.google.com/vertex-ai/docs/reference/rest
-  notes: Regional Vertex AI endpoint for europe-west1.
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for europe-west1 (Belgium).
+
+- host_pattern: europe-west4-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for europe-west4 (Netherlands).
+
+- host_pattern: asia-northeast1-aiplatform.googleapis.com
+  match_type: exact
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for asia-northeast1 (Tokyo).
+
+- host_pattern: "^[a-z0-9-]+-aiplatform\\.googleapis\\.com$"
+  match_type: regex
+  provider: gcp
+  provider_category: hyperscaler_ai
+  endpoint_purpose: inference
+  confidence: verified_docs
+  sources:
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest
+  notes: Regional Google Cloud Gemini Enterprise Agent Platform (formerly Vertex AI) API endpoints across all Google Cloud regions.

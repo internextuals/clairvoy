@@ -12,7 +12,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
       "https://platform.claude.com/docs/en/api/overview"
     ],
@@ -31,7 +31,7 @@
     "provider_category": "frontier_lab_ui",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_observed",
     "sources": [
       "https://claude.ai",
       "https://support.claude.com"
@@ -51,7 +51,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "web_ui",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
       "https://code.claude.com/docs/en/network-config"
     ],
@@ -70,7 +70,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "console",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_observed",
     "sources": [
       "https://console.anthropic.com",
       "https://platform.claude.com/docs/en/api/overview"
@@ -90,7 +90,7 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
       "https://code.claude.com/docs/en/network-config"
     ],
@@ -109,11 +109,182 @@
     "provider_category": "frontier_lab_api",
     "endpoint_purpose": "auth",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
       "https://code.claude.com/docs/en/network-config"
     ],
     "notes": "Enterprise SSO sign-in endpoint for Claude.ai and Claude Code."
+  },
+  {
+    "host_pattern": "^bedrock(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock control plane API endpoints (model management, provisioning, guardrails) across all AWS regions, including FIPS variants."
+  },
+  {
+    "host_pattern": "^bedrock-agent(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Agents for Amazon Bedrock build-time API endpoints (agent, knowledge base, and prompt management) across all AWS regions, including FIPS variants."
+  },
+  {
+    "host_pattern": "^bedrock-agent-runtime(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Agents for Amazon Bedrock runtime API endpoints (agent invocation, knowledge base queries, flows) across all AWS regions, including FIPS variants."
+  },
+  {
+    "host_pattern": "^bedrock-data-automation(-fips)?\\.[a-z0-9-]+\\.(amazonaws\\.com|api\\.aws)$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock Data Automation build-time API endpoints across all AWS regions, including FIPS and dual-stack (api.aws) variants."
+  },
+  {
+    "host_pattern": "^bedrock-data-automation-runtime(-fips)?\\.[a-z0-9-]+\\.(amazonaws\\.com|api\\.aws)$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock Data Automation runtime API endpoints across all AWS regions, including FIPS and dual-stack (api.aws) variants."
+  },
+  {
+    "host_pattern": "^bedrock-runtime(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime (data plane) API endpoints across all AWS regions, including FIPS variants."
+  },
+  {
+    "host_pattern": "bedrock-runtime.ap-northeast-1.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime inference endpoint for ap-northeast-1 (Tokyo)."
+  },
+  {
+    "host_pattern": "bedrock-runtime.eu-central-1.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime inference endpoint for eu-central-1 (Frankfurt)."
+  },
+  {
+    "host_pattern": "bedrock-runtime.eu-west-1.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime inference endpoint for eu-west-1 (Ireland)."
   },
   {
     "host_pattern": "bedrock-runtime.us-east-1.amazonaws.com",
@@ -128,11 +299,30 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
       "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
     ],
-    "notes": "Amazon Bedrock runtime inference endpoint for us-east-1."
+    "notes": "Amazon Bedrock runtime inference endpoint for us-east-1 (N. Virginia)."
+  },
+  {
+    "host_pattern": "bedrock-runtime.us-east-2.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock runtime inference endpoint for us-east-2 (Ohio)."
   },
   {
     "host_pattern": "bedrock-runtime.us-west-2.amazonaws.com",
@@ -147,11 +337,49 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
       "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
     ],
-    "notes": "Amazon Bedrock runtime inference endpoint for us-west-2."
+    "notes": "Amazon Bedrock runtime inference endpoint for us-west-2 (Oregon)."
+  },
+  {
+    "host_pattern": "bedrock.us-east-1.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock control plane API endpoint for us-east-1 (N. Virginia)."
+  },
+  {
+    "host_pattern": "bedrock.us-west-2.amazonaws.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "aws",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "console",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ],
+    "notes": "Amazon Bedrock control plane API endpoint for us-west-2 (Oregon)."
   },
   {
     "host_pattern": "openai.azure.com",
@@ -576,6 +804,25 @@
     "notes": "Codebase indexing and semantic search endpoint (requires HTTP/2)."
   },
   {
+    "host_pattern": "^[a-z0-9-]+-aiplatform\\.googleapis\\.com$",
+    "match_type": "regex",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
+    ],
+    "notes": "Regional Google Cloud Gemini Enterprise Agent Platform (formerly Vertex AI) API endpoints across all Google Cloud regions."
+  },
+  {
     "host_pattern": "aiplatform.googleapis.com",
     "match_type": "exact",
     "protocols": [
@@ -588,11 +835,30 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
-      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
     ],
-    "notes": "Global Vertex AI API endpoint."
+    "notes": "Global Google Cloud Gemini Enterprise Agent Platform (formerly Vertex AI) API endpoint."
+  },
+  {
+    "host_pattern": "asia-northeast1-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
+    ],
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for asia-northeast1 (Tokyo)."
   },
   {
     "host_pattern": "europe-west1-aiplatform.googleapis.com",
@@ -607,11 +873,30 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
-      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
     ],
-    "notes": "Regional Vertex AI endpoint for europe-west1."
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for europe-west1 (Belgium)."
+  },
+  {
+    "host_pattern": "europe-west4-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
+    ],
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for europe-west4 (Netherlands)."
   },
   {
     "host_pattern": "us-central1-aiplatform.googleapis.com",
@@ -626,11 +911,30 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
-      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
     ],
-    "notes": "Regional Vertex AI endpoint for us-central1."
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-central1 (Iowa)."
+  },
+  {
+    "host_pattern": "us-east4-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
+    ],
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-east4 (Northern Virginia)."
   },
   {
     "host_pattern": "us-east5-aiplatform.googleapis.com",
@@ -645,11 +949,30 @@
     "provider_category": "hyperscaler_ai",
     "endpoint_purpose": "inference",
     "shared_infrastructure": false,
-    "confidence": "unverified",
+    "confidence": "verified_docs",
     "sources": [
-      "https://cloud.google.com/vertex-ai/docs/reference/rest"
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
     ],
-    "notes": "Regional Vertex AI endpoint for us-east5 (commonly used for Anthropic Claude on Vertex)."
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-east5 (commonly used for Anthropic Claude on Google Cloud)."
+  },
+  {
+    "host_pattern": "us-west1-aiplatform.googleapis.com",
+    "match_type": "exact",
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "provider": "gcp",
+    "provider_category": "hyperscaler_ai",
+    "endpoint_purpose": "inference",
+    "shared_infrastructure": false,
+    "confidence": "verified_docs",
+    "sources": [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest"
+    ],
+    "notes": "Regional Gemini Enterprise Agent Platform (formerly Vertex AI) endpoint for us-west1 (Oregon)."
   },
   {
     "host_pattern": "api.github.com",
