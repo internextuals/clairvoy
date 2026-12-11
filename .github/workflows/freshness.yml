@@ -15,10 +15,10 @@ jobs:
   freshness:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -33,7 +33,7 @@ jobs:
         run: go run ./cmd/clairvoy resolve --report-stale --threshold 7 --output /tmp/stale.json
 
       - name: Open PR with freshness updates
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: freshness/auto
           commit-message: "chore(freshness): nightly endpoint resolution"
@@ -48,7 +48,7 @@ jobs:
             automated
 
       - name: Create or update tracking issue for chronically-failing endpoints
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
