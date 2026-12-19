@@ -3,38 +3,31 @@
     "ai-gateway.kilo.ai": {
       "provider": "kilo",
       "cidr_ranges": [
-        "64.239.109.1/32",
-        "64.239.123.1/32"
+        "64.239.109.129/32",
+        "64.239.123.129/32"
       ],
       "tls_san_patterns": [
         "ai-gateway.kilo.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "aiplatform.googleapis.com": {
       "provider": "gcp",
       "cidr_ranges": [
-        "142.250.177.234/32",
-        "142.250.177.74/32",
-        "142.250.188.170/32",
-        "142.250.189.106/32",
-        "142.250.189.138/32",
-        "142.250.217.106/32",
-        "142.251.210.106/32",
-        "142.251.210.202/32",
-        "142.251.210.234/32",
-        "142.251.211.42/32",
-        "142.251.214.202/32",
-        "142.251.214.74/32",
-        "142.251.32.10/32",
-        "142.251.34.234/32",
-        "142.251.41.138/32",
-        "142.251.41.74/32",
-        "2607:f8b0:4009:803::200a/128",
-        "2607:f8b0:4009:812::200a/128",
-        "2607:f8b0:4009:815::200a/128",
-        "2607:f8b0:4009:81c::200a/128"
+        "142.250.69.170/32",
+        "142.250.73.106/32",
+        "142.250.73.138/32",
+        "142.250.73.74/32",
+        "142.250.99.95/32",
+        "142.251.33.202/32",
+        "142.251.34.202/32",
+        "142.251.45.138/32",
+        "142.251.46.74/32",
+        "2607:f8b0:400a:800::200a/128",
+        "2607:f8b0:400a:801::200a/128",
+        "2607:f8b0:400a:802::200a/128",
+        "2607:f8b0:400a:80c::200a/128"
       ],
       "tls_san_patterns": [
         "*.clients.google.com",
@@ -55,86 +48,21 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "aistudio.google.com": {
       "provider": "google",
       "cidr_ranges": [
-        "142.250.217.110/32",
-        "2607:f8b0:4009:816::200e/128"
+        "142.251.34.206/32",
+        "2607:f8b0:400a:802::200e/128"
       ],
       "tls_san_patterns": [
-        "*.admin.google.com",
         "*.aistudio.google.com",
-        "*.android.com",
-        "*.appengine.google.com",
-        "*.bdn.dev",
-        "*.cloud.google.com",
-        "*.crowdsource.google.com",
-        "*.datacompute.google.com",
-        "*.flash.android.com",
-        "*.g.co",
-        "*.gcp.gvt2.com",
-        "*.gcpcdn.gvt1.com",
-        "*.gemini.cloud.google.com",
-        "*.google-analytics.com",
-        "*.google.ca",
-        "*.google.cl",
-        "*.google.co.in",
-        "*.google.co.jp",
-        "*.google.co.uk",
-        "*.google.com",
-        "*.google.com.ar",
-        "*.google.com.au",
-        "*.google.com.br",
-        "*.google.com.co",
-        "*.google.com.mx",
-        "*.google.com.tr",
-        "*.google.com.vn",
-        "*.google.de",
-        "*.google.es",
-        "*.google.fr",
-        "*.google.hu",
-        "*.google.it",
-        "*.google.nl",
-        "*.google.pl",
-        "*.google.pt",
-        "*.googlecommerce.com",
-        "*.gstatic.com",
-        "*.gvt1.com",
-        "*.gvt2.com",
-        "*.labs.google.com",
-        "*.metric.gstatic.com",
-        "*.music.youtube.com",
-        "*.origin-test.bdn.dev",
-        "*.urchin.com",
-        "*.url.google.com",
-        "*.youtube-nocookie.com",
-        "*.youtube.com",
-        "*.youtubeeducation.com",
-        "*.youtubekids.com",
-        "*.yt.be",
-        "*.ytimg.com",
-        "ai.android",
-        "android.clients.google.com",
-        "android.com",
-        "g.co",
-        "goo.gl",
-        "google-analytics.com",
-        "google.com",
-        "googlecommerce.com",
-        "music.youtube.com",
-        "urchin.com",
-        "www.goo.gl",
-        "youtu.be",
-        "youtube.com",
-        "youtubeeducation.com",
-        "youtubekids.com",
-        "yt.be"
+        "aistudio.google.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "ampcode.com": {
       "provider": "sourcegraph",
@@ -144,8 +72,8 @@
       "tls_san_patterns": [
         "ampcode.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "antigravity.google": {
       "provider": "google",
@@ -156,12 +84,12 @@
         "antigravity.google",
         "www.antigravity.google"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "api.ampcode.com": {
       "provider": "sourcegraph",
-      "consecutive_failures": 1
+      "consecutive_failures": 2
     },
     "api.anthropic.com": {
       "provider": "anthropic",
@@ -172,8 +100,8 @@
       "tls_san_patterns": [
         "api.anthropic.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:51Z",
-      "last_success": "2026-12-11T22:47:51Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "api.cline.bot": {
       "provider": "cline",
@@ -183,8 +111,8 @@
       "tls_san_patterns": [
         "api.cline.bot"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "api.cursor.com": {
       "provider": "cursor",
@@ -197,67 +125,67 @@
         "*.api.cursor.com",
         "api.cursor.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "api.devin.ai": {
       "provider": "cognition",
       "cidr_ranges": [
-        "2600:1f14:36ec:d00:0:5ab:21f8:5700/128",
-        "2600:1f14:36ec:d00:0:8911:4cff:b2e3/128",
-        "2600:1f14:36ec:d01:0:cfcb:dab9:181f/128",
-        "2600:1f14:36ec:d01:0:d1a9:e306:bd5c/128",
-        "2600:1f14:36ec:d02:0:b350:9630:b3c5/128",
-        "2600:1f14:36ec:d02:0:c52d:a1ee:32e7/128",
-        "32.184.227.225/32",
-        "35.161.3.139/32",
-        "35.166.89.163/32",
-        "52.24.68.80/32",
-        "52.35.102.11/32",
-        "54.212.221.61/32"
+        "184.35.143.230/32",
+        "2600:1f14:36ec:d00:0:3a12:99c7:cef5/128",
+        "2600:1f14:36ec:d00:0:5412:ff59:3282/128",
+        "2600:1f14:36ec:d01:0:1caa:fd56:19a6/128",
+        "2600:1f14:36ec:d01:0:6533:3a4d:a0b5/128",
+        "2600:1f14:36ec:d02:0:3717:bf44:c435/128",
+        "2600:1f14:36ec:d02:0:b77:d9db:27c9/128",
+        "35.164.54.14/32",
+        "35.165.150.65/32",
+        "44.246.52.122/32",
+        "44.253.250.233/32",
+        "52.36.118.222/32"
       ],
       "tls_san_patterns": [
         "*.devin.ai",
         "devin.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "api.github.com": {
       "provider": "github",
       "cidr_ranges": [
-        "140.82.114.6/32"
+        "20.29.134.17/32"
       ],
       "tls_san_patterns": [
         "*.github.com",
         "github.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "api.githubcopilot.com": {
       "provider": "github",
       "cidr_ranges": [
-        "140.82.113.21/32"
+        "140.82.113.22/32"
       ],
       "tls_san_patterns": [
         "*.githubcopilot.com",
         "githubcopilot.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "api.kilo.ai": {
       "provider": "kilo",
       "cidr_ranges": [
-        "64.239.109.1/32",
-        "64.239.123.1/32"
+        "64.239.109.65/32",
+        "64.239.123.65/32"
       ],
       "tls_san_patterns": [
         "api.kilo.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "api.openai.com": {
       "provider": "openai",
@@ -271,8 +199,8 @@
         "*.api.openai.com",
         "api.openai.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "api2.cursor.sh": {
       "provider": "cursor",
@@ -286,8 +214,8 @@
         "api2.cursor.sh",
         "prod.authentication.cursor.sh"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "api3.cursor.sh": {
       "provider": "cursor",
@@ -301,8 +229,8 @@
         "*.api3.cursor.sh",
         "api3.cursor.sh"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "api4.cursor.sh": {
       "provider": "cursor",
@@ -314,8 +242,8 @@
         "*.api4.cursor.sh",
         "api4.cursor.sh"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "app.cline.bot": {
       "provider": "cline",
@@ -326,23 +254,23 @@
       "tls_san_patterns": [
         "app.cline.bot"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "app.devin.ai": {
       "provider": "cognition",
       "cidr_ranges": [
-        "18.160.200.20/32",
-        "18.160.200.49/32",
-        "18.160.200.84/32",
-        "18.160.200.95/32"
+        "143.204.1.16/32",
+        "143.204.1.39/32",
+        "143.204.1.71/32",
+        "143.204.1.93/32"
       ],
       "tls_san_patterns": [
         "*.devin.ai",
         "*.devinenterprise.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "app.kilo.ai": {
       "provider": "kilo",
@@ -353,21 +281,21 @@
       "tls_san_patterns": [
         "app.kilo.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "app.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
         "3.91.165.211/32",
         "32.197.173.206/32",
-        "34.200.115.14/32"
+        "52.201.29.233/32"
       ],
       "tls_san_patterns": [
         "app.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "asia-northeast1-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -408,30 +336,30 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "assets.app.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
-        "13.32.205.110/32",
-        "13.32.205.21/32",
-        "13.32.205.36/32",
-        "13.32.205.96/32",
-        "2600:9000:2015:2000:3:426b:7a40:93a1/128",
-        "2600:9000:2015:3a00:3:426b:7a40:93a1/128",
-        "2600:9000:2015:5200:3:426b:7a40:93a1/128",
-        "2600:9000:2015:ca00:3:426b:7a40:93a1/128",
-        "2600:9000:2015:cc00:3:426b:7a40:93a1/128",
-        "2600:9000:2015:d200:3:426b:7a40:93a1/128",
-        "2600:9000:2015:e400:3:426b:7a40:93a1/128",
-        "2600:9000:2015:f600:3:426b:7a40:93a1/128"
+        "143.204.1.111/32",
+        "143.204.1.124/32",
+        "143.204.1.71/32",
+        "143.204.1.72/32",
+        "2600:9000:2000:1800:3:426b:7a40:93a1/128",
+        "2600:9000:2000:4600:3:426b:7a40:93a1/128",
+        "2600:9000:2000:5a00:3:426b:7a40:93a1/128",
+        "2600:9000:2000:7600:3:426b:7a40:93a1/128",
+        "2600:9000:2000:9200:3:426b:7a40:93a1/128",
+        "2600:9000:2000:9a00:3:426b:7a40:93a1/128",
+        "2600:9000:2000:c00:3:426b:7a40:93a1/128",
+        "2600:9000:2000:e400:3:426b:7a40:93a1/128"
       ],
       "tls_san_patterns": [
         "assets.app.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "auth.ampcode.com": {
       "provider": "sourcegraph",
@@ -444,8 +372,8 @@
       "tls_san_patterns": [
         "auth.ampcode.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "auth0.openai.com": {
       "provider": "openai",
@@ -462,144 +390,136 @@
       "tls_san_patterns": [
         "auth0.openai.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "bedrock-runtime.ap-northeast-1.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "13.196.225.173/32",
-        "35.73.121.176/32",
-        "35.76.159.94/32",
-        "35.76.80.194/32",
-        "52.192.71.234/32",
-        "52.69.134.121/32",
-        "54.238.79.22/32",
-        "54.95.185.183/32"
+        "18.176.143.27/32",
+        "52.193.90.55/32",
+        "54.92.72.105/32"
       ],
       "tls_san_patterns": [
         "bedrock-runtime.ap-northeast-1.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "bedrock-runtime.eu-central-1.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "3.69.251.57/32",
-        "63.184.173.74/32",
-        "63.185.5.243/32",
-        "63.185.56.190/32",
-        "63.186.150.46/32",
-        "63.186.169.128/32"
+        "3.120.59.242/32",
+        "52.29.136.158/32",
+        "63.178.128.155/32"
       ],
       "tls_san_patterns": [
         "bedrock-runtime.eu-central-1.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "bedrock-runtime.eu-west-1.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "3.254.255.4/32",
-        "34.240.103.209/32",
-        "34.241.78.193/32",
-        "40.180.186.83/32",
-        "52.18.194.82/32",
-        "52.210.222.87/32",
-        "52.213.155.115/32",
-        "52.215.239.29/32"
+        "108.128.94.116/32",
+        "108.132.180.182/32",
+        "108.133.219.238/32",
+        "34.240.101.183/32",
+        "40.180.185.105/32",
+        "52.211.229.39/32",
+        "54.77.244.173/32",
+        "63.32.76.210/32"
       ],
       "tls_san_patterns": [
         "bedrock-runtime.eu-west-1.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "bedrock-runtime.us-east-1.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "100.49.215.180/32",
-        "184.197.101.91/32",
-        "184.73.121.10/32",
-        "34.192.33.3/32",
+        "100.58.26.167/32",
+        "100.59.111.196/32",
+        "52.86.38.114/32",
+        "54.158.118.149/32",
+        "54.159.39.241/32",
+        "54.173.235.24/32",
         "54.196.78.196/32",
-        "54.211.245.15/32",
-        "98.82.44.177/32",
-        "98.90.1.216/32"
+        "98.90.138.209/32"
       ],
       "tls_san_patterns": [
         "bedrock-runtime.us-east-1.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "bedrock-runtime.us-east-2.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "18.116.148.166/32",
-        "18.219.172.41/32",
-        "18.223.224.170/32",
-        "18.223.49.49/32",
-        "18.226.145.255/32",
-        "3.13.40.96/32",
-        "3.141.243.156/32",
-        "77.113.152.211/32"
+        "13.184.125.85/32",
+        "13.185.35.112/32",
+        "13.185.71.245/32",
+        "3.128.157.228/32",
+        "3.130.149.205/32",
+        "3.133.17.43/32",
+        "3.137.88.77/32",
+        "3.146.172.7/32"
       ],
       "tls_san_patterns": [
         "bedrock-runtime.us-east-2.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "bedrock-runtime.us-west-2.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "16.144.96.130/32",
-        "32.185.152.188/32",
-        "32.187.233.95/32",
-        "34.211.135.226/32",
-        "35.155.173.127/32",
-        "35.95.240.196/32",
-        "52.88.2.33/32",
-        "54.187.175.244/32"
+        "100.23.153.71/32",
+        "184.34.145.129/32",
+        "32.188.244.81/32",
+        "32.189.118.191/32",
+        "34.216.245.45/32",
+        "35.80.228.69/32",
+        "52.11.85.133/32",
+        "54.68.94.207/32"
       ],
       "tls_san_patterns": [
         "bedrock-runtime.us-west-2.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "bedrock.us-east-1.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "13.216.153.163/32",
+        "100.51.117.71/32",
         "184.197.226.204/32",
-        "23.23.116.155/32",
-        "3.212.95.58/32",
-        "34.192.179.167/32",
-        "52.206.182.29/32"
+        "23.22.48.137/32",
+        "32.192.13.28/32",
+        "52.206.182.29/32",
+        "52.206.241.60/32"
       ],
       "tls_san_patterns": [
         "bedrock.us-east-1.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "bedrock.us-west-2.amazonaws.com": {
       "provider": "aws",
       "cidr_ranges": [
-        "184.34.70.98/32",
-        "32.189.69.84/32",
-        "44.237.75.166/32",
-        "52.10.137.226/32"
+        "32.188.182.220/32",
+        "32.190.220.107/32",
+        "35.155.84.171/32",
+        "35.83.194.184/32"
       ],
       "tls_san_patterns": [
         "bedrock.us-west-2.amazonaws.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "chat.openai.com": {
       "provider": "openai",
@@ -613,24 +533,24 @@
         "*.chat.openai.com",
         "chat.openai.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "cli.devin.ai": {
       "provider": "cognition",
       "cidr_ranges": [
-        "13.32.164.102/32",
-        "13.32.164.108/32",
-        "13.32.164.33/32",
-        "13.32.164.85/32"
+        "143.204.1.104/32",
+        "143.204.1.35/32",
+        "143.204.1.42/32",
+        "143.204.1.65/32"
       ],
       "tls_san_patterns": [
         "cli.devin.ai",
         "cli.devinenterprise.com",
         "cli.windsurf.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "cline.bot": {
       "provider": "cline",
@@ -640,8 +560,8 @@
       "tls_san_patterns": [
         "cline.bot"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "cloudcode-pa.googleapis.com": {
       "provider": "google",
@@ -682,8 +602,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "console.anthropic.com": {
       "provider": "anthropic",
@@ -695,20 +615,20 @@
         "*.console.anthropic.com",
         "console.anthropic.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:51Z",
-      "last_success": "2026-12-11T22:47:51Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "copilot-proxy.githubusercontent.com": {
       "provider": "github",
       "cidr_ranges": [
-        "4.249.131.160/32"
+        "138.91.182.224/32"
       ],
       "tls_san_patterns": [
         "*.githubusercontent.com",
         "githubusercontent.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "cursor.com": {
       "provider": "cursor",
@@ -718,8 +638,8 @@
       "tls_san_patterns": [
         "cursor.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "daily-cloudcode-pa.googleapis.com": {
       "provider": "google",
@@ -760,8 +680,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "data.cline.bot": {
       "provider": "cline",
@@ -773,12 +693,12 @@
       "tls_san_patterns": [
         "data.cline.bot"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "desktop.chat.openai.com": {
       "provider": "openai",
-      "consecutive_failures": 1
+      "consecutive_failures": 2
     },
     "downloads.cursor.com": {
       "provider": "cursor",
@@ -791,8 +711,8 @@
       "tls_san_patterns": [
         "downloads.cursor.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "eu.openrouter.ai": {
       "provider": "openrouter",
@@ -810,8 +730,8 @@
         "*.openrouter.ai",
         "openrouter.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "europe-west1-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -852,8 +772,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "europe-west4-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -894,8 +814,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "gemini.google.com": {
       "provider": "google",
@@ -986,8 +906,8 @@
         "youtubekids.com",
         "yt.be"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "generativelanguage.googleapis.com": {
       "provider": "google",
@@ -1028,20 +948,20 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "github.com": {
       "provider": "github",
       "cidr_ranges": [
-        "140.82.112.3/32"
+        "48.202.10.80/32"
       ],
       "tls_san_patterns": [
         "github.com",
         "www.github.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "inference-api.nousresearch.com": {
       "provider": "nous-research",
@@ -1055,8 +975,8 @@
         "*.nousresearch.com",
         "nousresearch.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "kilo.ai": {
       "provider": "kilo",
@@ -1066,21 +986,21 @@
       "tls_san_patterns": [
         "kilo.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "management.us-east-1.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
+        "100.25.191.206/32",
         "100.49.0.132/32",
-        "44.215.244.79/32",
-        "54.86.93.65/32"
+        "3.215.65.99/32"
       ],
       "tls_san_patterns": [
         "management.us-east-1.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "opencode.ai": {
       "provider": "opencode",
@@ -1091,12 +1011,11 @@
         "2606:4700::6812:b42/128"
       ],
       "tls_san_patterns": [
-        "*.eval.opencode.ai",
-        "eval.opencode.ai",
+        "docs.opencode.ai",
         "opencode.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "openrouter.ai": {
       "provider": "openrouter",
@@ -1107,11 +1026,12 @@
         "2606:4700::6812:373/128"
       ],
       "tls_san_patterns": [
+        "*.provider-dashboard.openrouter.ai",
         "openrouter.ai",
-        "probe.internal.openrouter.ai"
+        "provider-dashboard.openrouter.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "platform.claude.com": {
       "provider": "anthropic",
@@ -1122,8 +1042,8 @@
       "tls_san_patterns": [
         "platform.claude.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:51Z",
-      "last_success": "2026-12-11T22:47:51Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "platform.openai.com": {
       "provider": "openai",
@@ -1137,48 +1057,48 @@
         "*.platform.openai.com",
         "platform.openai.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "portal.nousresearch.com": {
       "provider": "nous-research",
       "cidr_ranges": [
-        "66.33.60.129/32",
-        "76.76.21.22/32"
+        "66.33.60.193/32",
+        "76.76.21.241/32"
       ],
       "tls_san_patterns": [
         "portal.nousresearch.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "prod.download.desktop.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
-        "3.168.51.128/32",
-        "3.168.51.19/32",
-        "3.168.51.23/32",
-        "3.168.51.35/32"
+        "143.204.1.107/32",
+        "143.204.1.25/32",
+        "143.204.1.54/32",
+        "143.204.1.74/32"
       ],
       "tls_san_patterns": [
         "prod.download.desktop.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "prod.us-east-1.auth.desktop.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
-        "3.171.85.110/32",
-        "3.171.85.14/32",
-        "3.171.85.38/32",
-        "3.171.85.96/32"
+        "143.204.1.110/32",
+        "143.204.1.45/32",
+        "143.204.1.72/32",
+        "143.204.1.85/32"
       ],
       "tls_san_patterns": [
         "prod.us-east-1.auth.desktop.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "repo42.cursor.sh": {
       "provider": "cursor",
@@ -1191,26 +1111,26 @@
         "*.repo42.cursor.sh",
         "repo42.cursor.sh"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "runtime.us-east-1.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
-        "18.204.72.124/32",
-        "184.197.148.94/32",
-        "3.232.216.123/32",
-        "32.193.31.233/32",
+        "100.60.103.112/32",
+        "184.73.199.185/32",
+        "32.193.85.81/32",
+        "32.194.11.82/32",
         "34.206.101.235/32",
-        "44.205.57.112/32",
-        "52.5.115.221/32",
-        "52.6.55.18/32"
+        "50.17.32.246/32",
+        "54.85.102.222/32",
+        "54.89.141.131/32"
       ],
       "tls_san_patterns": [
         "runtime.us-east-1.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "sourcegraph.com": {
       "provider": "sourcegraph",
@@ -1222,8 +1142,8 @@
         "*.sourcegraph.com",
         "sourcegraph.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "sso.claude.com": {
       "provider": "anthropic",
@@ -1234,8 +1154,8 @@
       "tls_san_patterns": [
         "sso.claude.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:51Z",
-      "last_success": "2026-12-11T22:47:51Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "static.ampcode.com": {
       "provider": "sourcegraph",
@@ -1245,8 +1165,8 @@
       "tls_san_patterns": [
         "static.ampcode.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "static.devin.ai": {
       "provider": "cognition",
@@ -1257,26 +1177,26 @@
         "static.devin.ai",
         "static.devinenterprise.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "telemetry.us-east-1.kiro.dev": {
       "provider": "kiro",
       "cidr_ranges": [
-        "100.49.6.125/32",
-        "100.57.7.135/32",
-        "3.217.16.216/32",
-        "34.234.20.107/32",
-        "44.217.187.143/32",
-        "44.217.199.12/32",
-        "52.21.36.120/32",
-        "52.5.145.175/32"
+        "100.30.169.127/32",
+        "18.208.17.64/32",
+        "3.223.242.189/32",
+        "3.229.62.47/32",
+        "52.86.167.123/32",
+        "54.196.79.94/32",
+        "98.87.105.134/32",
+        "98.94.206.135/32"
       ],
       "tls_san_patterns": [
         "telemetry.us-east-1.kiro.dev"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "tunnel.ampcode.com": {
       "provider": "sourcegraph",
@@ -1286,8 +1206,8 @@
       "tls_san_patterns": [
         "tunnel.ampcode.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "us-central1-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -1328,8 +1248,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "us-east4-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -1370,8 +1290,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "us-east5-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -1412,8 +1332,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "us-west1-aiplatform.googleapis.com": {
       "provider": "gcp",
@@ -1454,8 +1374,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:40Z",
+      "last_success": "2026-12-19T11:24:40Z"
     },
     "us.openrouter.ai": {
       "provider": "openrouter",
@@ -1473,8 +1393,8 @@
         "*.openrouter.ai",
         "openrouter.ai"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     },
     "workspacemcp.googleapis.com": {
       "provider": "google",
@@ -1515,8 +1435,8 @@
         "upload.youtube.com",
         "uploads.stage.gdata.youtube.com"
       ],
-      "last_resolved_at": "2026-12-11T22:47:52Z",
-      "last_success": "2026-12-11T22:47:52Z"
+      "last_resolved_at": "2026-12-19T11:24:41Z",
+      "last_success": "2026-12-19T11:24:41Z"
     }
   }
 }
