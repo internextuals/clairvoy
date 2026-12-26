@@ -24,7 +24,7 @@
     "tls_san_patterns": [
       "api.anthropic.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:51Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "claude.ai",
@@ -92,7 +92,7 @@
       "*.console.anthropic.com",
       "console.anthropic.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:51Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "platform.claude.com",
@@ -119,7 +119,7 @@
     "tls_san_patterns": [
       "platform.claude.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:51Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "sso.claude.com",
@@ -146,7 +146,7 @@
     "tls_san_patterns": [
       "sso.claude.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:51Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "^bedrock(-fips)?\\.[a-z0-9-]+\\.amazonaws\\.com$",
@@ -281,19 +281,14 @@
     ],
     "notes": "Amazon Bedrock runtime inference endpoint for ap-northeast-1 (Tokyo).",
     "cidr_ranges": [
-      "13.196.225.173/32",
-      "35.73.121.176/32",
-      "35.76.159.94/32",
-      "35.76.80.194/32",
-      "52.192.71.234/32",
-      "52.69.134.121/32",
-      "54.238.79.22/32",
-      "54.95.185.183/32"
+      "13.193.70.37/32",
+      "52.199.252.208/32",
+      "57.181.65.14/32"
     ],
     "tls_san_patterns": [
       "bedrock-runtime.ap-northeast-1.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock-runtime.eu-central-1.amazonaws.com",
@@ -314,17 +309,14 @@
     ],
     "notes": "Amazon Bedrock runtime inference endpoint for eu-central-1 (Frankfurt).",
     "cidr_ranges": [
-      "3.69.251.57/32",
-      "63.184.173.74/32",
-      "63.185.5.243/32",
-      "63.185.56.190/32",
-      "63.186.150.46/32",
-      "63.186.169.128/32"
+      "18.193.231.191/32",
+      "3.77.250.154/32",
+      "52.57.212.240/32"
     ],
     "tls_san_patterns": [
       "bedrock-runtime.eu-central-1.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock-runtime.eu-west-1.amazonaws.com",
@@ -345,19 +337,19 @@
     ],
     "notes": "Amazon Bedrock runtime inference endpoint for eu-west-1 (Ireland).",
     "cidr_ranges": [
-      "3.254.255.4/32",
-      "34.240.103.209/32",
-      "34.241.78.193/32",
-      "40.180.186.83/32",
-      "52.18.194.82/32",
-      "52.210.222.87/32",
-      "52.213.155.115/32",
-      "52.215.239.29/32"
+      "108.132.210.158/32",
+      "18.202.136.17/32",
+      "34.253.243.6/32",
+      "52.30.254.91/32",
+      "54.228.39.152/32",
+      "54.74.183.162/32",
+      "99.80.170.65/32",
+      "99.81.179.58/32"
     ],
     "tls_san_patterns": [
       "bedrock-runtime.eu-west-1.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock-runtime.us-east-1.amazonaws.com",
@@ -378,19 +370,19 @@
     ],
     "notes": "Amazon Bedrock runtime inference endpoint for us-east-1 (N. Virginia).",
     "cidr_ranges": [
-      "100.49.215.180/32",
-      "184.197.101.91/32",
-      "184.73.121.10/32",
-      "34.192.33.3/32",
-      "54.196.78.196/32",
-      "54.211.245.15/32",
-      "98.82.44.177/32",
-      "98.90.1.216/32"
+      "100.25.142.19/32",
+      "100.56.122.78/32",
+      "32.201.127.75/32",
+      "32.201.172.176/32",
+      "35.168.73.41/32",
+      "44.205.109.254/32",
+      "44.208.18.39/32",
+      "98.89.17.203/32"
     ],
     "tls_san_patterns": [
       "bedrock-runtime.us-east-1.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock-runtime.us-east-2.amazonaws.com",
@@ -411,19 +403,19 @@
     ],
     "notes": "Amazon Bedrock runtime inference endpoint for us-east-2 (Ohio).",
     "cidr_ranges": [
-      "18.116.148.166/32",
-      "18.219.172.41/32",
-      "18.223.224.170/32",
-      "18.223.49.49/32",
-      "18.226.145.255/32",
-      "3.13.40.96/32",
-      "3.141.243.156/32",
-      "77.113.152.211/32"
+      "13.185.240.43/32",
+      "18.216.228.174/32",
+      "18.224.35.163/32",
+      "3.136.185.197/32",
+      "3.143.186.64/32",
+      "3.147.175.146/32",
+      "3.16.170.134/32",
+      "77.113.172.195/32"
     ],
     "tls_san_patterns": [
       "bedrock-runtime.us-east-2.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock-runtime.us-west-2.amazonaws.com",
@@ -444,19 +436,19 @@
     ],
     "notes": "Amazon Bedrock runtime inference endpoint for us-west-2 (Oregon).",
     "cidr_ranges": [
-      "16.144.96.130/32",
-      "32.185.152.188/32",
-      "32.187.233.95/32",
-      "34.211.135.226/32",
-      "35.155.173.127/32",
-      "35.95.240.196/32",
-      "52.88.2.33/32",
-      "54.187.175.244/32"
+      "184.33.204.14/32",
+      "34.216.117.11/32",
+      "35.81.51.215/32",
+      "44.235.110.17/32",
+      "44.235.120.23/32",
+      "52.38.33.238/32",
+      "54.186.23.1/32",
+      "54.68.179.90/32"
     ],
     "tls_san_patterns": [
       "bedrock-runtime.us-west-2.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock.us-east-1.amazonaws.com",
@@ -477,17 +469,17 @@
     ],
     "notes": "Amazon Bedrock control plane API endpoint for us-east-1 (N. Virginia).",
     "cidr_ranges": [
-      "13.216.153.163/32",
-      "184.197.226.204/32",
-      "23.23.116.155/32",
-      "3.212.95.58/32",
-      "34.192.179.167/32",
-      "52.206.182.29/32"
+      "100.51.117.71/32",
+      "18.232.212.187/32",
+      "23.22.48.137/32",
+      "32.192.13.28/32",
+      "32.194.227.123/32",
+      "52.206.241.60/32"
     ],
     "tls_san_patterns": [
       "bedrock.us-east-1.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "bedrock.us-west-2.amazonaws.com",
@@ -508,15 +500,15 @@
     ],
     "notes": "Amazon Bedrock control plane API endpoint for us-west-2 (Oregon).",
     "cidr_ranges": [
-      "184.34.70.98/32",
-      "32.189.69.84/32",
-      "44.237.75.166/32",
-      "52.10.137.226/32"
+      "184.35.66.28/32",
+      "35.167.45.198/32",
+      "44.246.144.18/32",
+      "52.10.56.237/32"
     ],
     "tls_san_patterns": [
       "bedrock.us-west-2.amazonaws.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "openai.azure.com",
@@ -582,7 +574,7 @@
     "tls_san_patterns": [
       "api.cline.bot"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "app.cline.bot",
@@ -610,7 +602,7 @@
     "tls_san_patterns": [
       "app.cline.bot"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "cline.bot",
@@ -636,7 +628,7 @@
     "tls_san_patterns": [
       "cline.bot"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "data.cline.bot",
@@ -665,7 +657,7 @@
     "tls_san_patterns": [
       "data.cline.bot"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.devin.ai",
@@ -686,24 +678,24 @@
     ],
     "notes": "Devin REST API for programmatic sessions, CLI backend, and organization workflows.",
     "cidr_ranges": [
-      "2600:1f14:36ec:d00:0:5ab:21f8:5700/128",
-      "2600:1f14:36ec:d00:0:8911:4cff:b2e3/128",
-      "2600:1f14:36ec:d01:0:cfcb:dab9:181f/128",
-      "2600:1f14:36ec:d01:0:d1a9:e306:bd5c/128",
-      "2600:1f14:36ec:d02:0:b350:9630:b3c5/128",
-      "2600:1f14:36ec:d02:0:c52d:a1ee:32e7/128",
-      "32.184.227.225/32",
-      "35.161.3.139/32",
-      "35.166.89.163/32",
-      "52.24.68.80/32",
-      "52.35.102.11/32",
-      "54.212.221.61/32"
+      "184.33.62.189/32",
+      "184.33.71.169/32",
+      "2600:1f14:36ec:d00:0:3a12:99c7:cef5/128",
+      "2600:1f14:36ec:d00:0:72d6:90eb:c23c/128",
+      "2600:1f14:36ec:d01:0:3d66:100a:b4f5/128",
+      "2600:1f14:36ec:d01:0:786b:76f3:957b/128",
+      "2600:1f14:36ec:d02:0:55d8:e3de:1e24/128",
+      "2600:1f14:36ec:d02:0:8674:e720:dff2/128",
+      "35.163.232.50/32",
+      "35.165.150.65/32",
+      "52.33.71.160/32",
+      "52.40.208.145/32"
     ],
     "tls_san_patterns": [
       "*.devin.ai",
       "devin.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "app.devin.ai",
@@ -724,16 +716,16 @@
     ],
     "notes": "Devin Cloud web dashboard and interactive session workspace.",
     "cidr_ranges": [
-      "18.160.200.20/32",
-      "18.160.200.49/32",
-      "18.160.200.84/32",
-      "18.160.200.95/32"
+      "18.160.10.128/32",
+      "18.160.10.49/32",
+      "18.160.10.76/32",
+      "18.160.10.96/32"
     ],
     "tls_san_patterns": [
       "*.devin.ai",
       "*.devinenterprise.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "cli.devin.ai",
@@ -754,17 +746,17 @@
     ],
     "notes": "Devin CLI installer script and binary distribution.",
     "cidr_ranges": [
-      "13.32.164.102/32",
-      "13.32.164.108/32",
-      "13.32.164.33/32",
-      "13.32.164.85/32"
+      "3.170.42.10/32",
+      "3.170.42.106/32",
+      "3.170.42.47/32",
+      "3.170.42.58/32"
     ],
     "tls_san_patterns": [
       "cli.devin.ai",
       "cli.devinenterprise.com",
       "cli.windsurf.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "static.devin.ai",
@@ -791,7 +783,7 @@
       "static.devin.ai",
       "static.devinenterprise.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.cursor.com",
@@ -820,7 +812,7 @@
       "*.api.cursor.com",
       "api.cursor.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api2.cursor.sh",
@@ -850,7 +842,7 @@
       "api2.cursor.sh",
       "prod.authentication.cursor.sh"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api3.cursor.sh",
@@ -880,7 +872,7 @@
       "*.api3.cursor.sh",
       "api3.cursor.sh"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api4.cursor.sh",
@@ -908,7 +900,7 @@
       "*.api4.cursor.sh",
       "api4.cursor.sh"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api5.cursor.sh",
@@ -972,7 +964,7 @@
     "tls_san_patterns": [
       "cursor.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "cursor.sh",
@@ -1058,7 +1050,7 @@
     "tls_san_patterns": [
       "downloads.cursor.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "repo42.cursor.sh",
@@ -1087,7 +1079,7 @@
       "*.repo42.cursor.sh",
       "repo42.cursor.sh"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "^[a-z0-9-]+-aiplatform\\.googleapis\\.com$",
@@ -1127,26 +1119,20 @@
     ],
     "notes": "Global Google Cloud Gemini Enterprise Agent Platform (formerly Vertex AI) API endpoint.",
     "cidr_ranges": [
-      "142.250.177.234/32",
-      "142.250.177.74/32",
-      "142.250.188.170/32",
-      "142.250.189.106/32",
-      "142.250.189.138/32",
-      "142.250.217.106/32",
-      "142.251.210.106/32",
-      "142.251.210.202/32",
-      "142.251.210.234/32",
-      "142.251.211.42/32",
-      "142.251.214.202/32",
-      "142.251.214.74/32",
-      "142.251.32.10/32",
-      "142.251.34.234/32",
-      "142.251.41.138/32",
-      "142.251.41.74/32",
-      "2607:f8b0:4009:803::200a/128",
-      "2607:f8b0:4009:812::200a/128",
-      "2607:f8b0:4009:815::200a/128",
-      "2607:f8b0:4009:81c::200a/128"
+      "142.250.31.95/32",
+      "142.251.16.95/32",
+      "142.251.163.95/32",
+      "142.251.167.95/32",
+      "142.251.179.95/32",
+      "172.253.115.95/32",
+      "172.253.122.95/32",
+      "172.253.63.95/32",
+      "192.179.24.95/32",
+      "2607:f8b0:4004:c1b::5f/128",
+      "2607:f8b0:4004:c1d::5f/128",
+      "2607:f8b0:4004:c1f::5f/128",
+      "2607:f8b0:4004:c23::5f/128",
+      "64.233.180.95/32"
     ],
     "tls_san_patterns": [
       "*.clients.google.com",
@@ -1167,7 +1153,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "asia-northeast1-aiplatform.googleapis.com",
@@ -1224,7 +1210,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "europe-west1-aiplatform.googleapis.com",
@@ -1281,7 +1267,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "europe-west4-aiplatform.googleapis.com",
@@ -1338,7 +1324,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "us-central1-aiplatform.googleapis.com",
@@ -1395,7 +1381,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "us-east4-aiplatform.googleapis.com",
@@ -1452,7 +1438,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "us-east5-aiplatform.googleapis.com",
@@ -1509,7 +1495,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "us-west1-aiplatform.googleapis.com",
@@ -1566,7 +1552,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.github.com",
@@ -1587,13 +1573,13 @@
     ],
     "notes": "GitHub REST API used for Copilot token exchange, user verification, and org membership.",
     "cidr_ranges": [
-      "140.82.114.6/32"
+      "140.82.112.6/32"
     ],
     "tls_san_patterns": [
       "*.github.com",
       "github.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.githubcopilot.com",
@@ -1614,13 +1600,13 @@
     ],
     "notes": "Primary GitHub Copilot inference, chat, and Copilot CLI API endpoint.",
     "cidr_ranges": [
-      "140.82.113.21/32"
+      "140.82.114.22/32"
     ],
     "tls_san_patterns": [
       "*.githubcopilot.com",
       "githubcopilot.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "copilot-proxy.githubusercontent.com",
@@ -1641,13 +1627,13 @@
     ],
     "notes": "GitHub Copilot inline completion proxy endpoint.",
     "cidr_ranges": [
-      "4.249.131.160/32"
+      "20.85.130.105/32"
     ],
     "tls_san_patterns": [
       "*.githubusercontent.com",
       "githubusercontent.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "github.com",
@@ -1668,13 +1654,13 @@
     ],
     "notes": "GitHub OAuth login and web UI surfaces for Copilot.",
     "cidr_ranges": [
-      "140.82.112.3/32"
+      "40.121.125.192/32"
     ],
     "tls_san_patterns": [
       "github.com",
       "www.github.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "githubcopilot.com",
@@ -1734,79 +1720,22 @@
     ],
     "notes": "Google AI Studio - the developer console for Gemini API keys, prompts, and tuning.",
     "cidr_ranges": [
-      "142.250.217.110/32",
-      "2607:f8b0:4009:816::200e/128"
+      "142.251.163.100/32",
+      "142.251.163.101/32",
+      "142.251.163.102/32",
+      "142.251.163.113/32",
+      "142.251.163.138/32",
+      "142.251.163.139/32",
+      "2607:f8b0:4004:c23::64/128",
+      "2607:f8b0:4004:c23::66/128",
+      "2607:f8b0:4004:c23::8a/128",
+      "2607:f8b0:4004:c23::8b/128"
     ],
     "tls_san_patterns": [
-      "*.admin.google.com",
       "*.aistudio.google.com",
-      "*.android.com",
-      "*.appengine.google.com",
-      "*.bdn.dev",
-      "*.cloud.google.com",
-      "*.crowdsource.google.com",
-      "*.datacompute.google.com",
-      "*.flash.android.com",
-      "*.g.co",
-      "*.gcp.gvt2.com",
-      "*.gcpcdn.gvt1.com",
-      "*.gemini.cloud.google.com",
-      "*.google-analytics.com",
-      "*.google.ca",
-      "*.google.cl",
-      "*.google.co.in",
-      "*.google.co.jp",
-      "*.google.co.uk",
-      "*.google.com",
-      "*.google.com.ar",
-      "*.google.com.au",
-      "*.google.com.br",
-      "*.google.com.co",
-      "*.google.com.mx",
-      "*.google.com.tr",
-      "*.google.com.vn",
-      "*.google.de",
-      "*.google.es",
-      "*.google.fr",
-      "*.google.hu",
-      "*.google.it",
-      "*.google.nl",
-      "*.google.pl",
-      "*.google.pt",
-      "*.googlecommerce.com",
-      "*.gstatic.com",
-      "*.gvt1.com",
-      "*.gvt2.com",
-      "*.labs.google.com",
-      "*.metric.gstatic.com",
-      "*.music.youtube.com",
-      "*.origin-test.bdn.dev",
-      "*.urchin.com",
-      "*.url.google.com",
-      "*.youtube-nocookie.com",
-      "*.youtube.com",
-      "*.youtubeeducation.com",
-      "*.youtubekids.com",
-      "*.yt.be",
-      "*.ytimg.com",
-      "ai.android",
-      "android.clients.google.com",
-      "android.com",
-      "g.co",
-      "goo.gl",
-      "google-analytics.com",
-      "google.com",
-      "googlecommerce.com",
-      "music.youtube.com",
-      "urchin.com",
-      "www.goo.gl",
-      "youtu.be",
-      "youtube.com",
-      "youtubeeducation.com",
-      "youtubekids.com",
-      "yt.be"
+      "aistudio.google.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "antigravity.google",
@@ -1834,7 +1763,7 @@
       "antigravity.google",
       "www.antigravity.google"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "cloudcode-pa.googleapis.com",
@@ -1892,7 +1821,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "daily-cloudcode-pa.googleapis.com",
@@ -1950,7 +1879,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "gemini.google.com",
@@ -2058,7 +1987,7 @@
       "youtubekids.com",
       "yt.be"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "generativelanguage.googleapis.com",
@@ -2116,7 +2045,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "workspacemcp.googleapis.com",
@@ -2173,7 +2102,7 @@
       "upload.youtube.com",
       "uploads.stage.gdata.youtube.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "ai-gateway.kilo.ai",
@@ -2194,13 +2123,13 @@
     ],
     "notes": "Kilo AI Gateway OpenAI-compatible inference endpoint.",
     "cidr_ranges": [
-      "64.239.109.1/32",
-      "64.239.123.1/32"
+      "64.239.109.129/32",
+      "64.239.123.129/32"
     ],
     "tls_san_patterns": [
       "ai-gateway.kilo.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.kilo.ai",
@@ -2228,7 +2157,7 @@
     "tls_san_patterns": [
       "api.kilo.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "app.kilo.ai",
@@ -2256,7 +2185,7 @@
     "tls_san_patterns": [
       "app.kilo.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "kilo.ai",
@@ -2282,7 +2211,7 @@
     "tls_san_patterns": [
       "kilo.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "app.kiro.dev",
@@ -2303,14 +2232,14 @@
     ],
     "notes": "Main Kiro sign-in portal and web application.",
     "cidr_ranges": [
-      "3.91.165.211/32",
-      "32.197.173.206/32",
-      "34.200.115.14/32"
+      "184.196.197.212/32",
+      "52.71.0.217/32",
+      "52.87.87.234/32"
     ],
     "tls_san_patterns": [
       "app.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "assets.app.kiro.dev",
@@ -2331,23 +2260,23 @@
     ],
     "notes": "Kiro application static assets and UI components.",
     "cidr_ranges": [
-      "13.32.205.110/32",
-      "13.32.205.21/32",
-      "13.32.205.36/32",
-      "13.32.205.96/32",
-      "2600:9000:2015:2000:3:426b:7a40:93a1/128",
-      "2600:9000:2015:3a00:3:426b:7a40:93a1/128",
-      "2600:9000:2015:5200:3:426b:7a40:93a1/128",
-      "2600:9000:2015:ca00:3:426b:7a40:93a1/128",
-      "2600:9000:2015:cc00:3:426b:7a40:93a1/128",
-      "2600:9000:2015:d200:3:426b:7a40:93a1/128",
-      "2600:9000:2015:e400:3:426b:7a40:93a1/128",
-      "2600:9000:2015:f600:3:426b:7a40:93a1/128"
+      "18.165.83.112/32",
+      "18.165.83.119/32",
+      "18.165.83.43/32",
+      "18.165.83.78/32",
+      "2600:9000:24f4:1800:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:2600:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:2a00:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:4e00:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:6a00:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:b400:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:e00:3:426b:7a40:93a1/128",
+      "2600:9000:24f4:ee00:3:426b:7a40:93a1/128"
     ],
     "tls_san_patterns": [
       "assets.app.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "kiro.aws.dev",
@@ -2406,14 +2335,14 @@
     ],
     "notes": "Kiro management and access control endpoint for us-east-1.",
     "cidr_ranges": [
-      "100.49.0.132/32",
-      "44.215.244.79/32",
-      "54.86.93.65/32"
+      "100.25.191.206/32",
+      "13.223.146.61/32",
+      "3.215.65.99/32"
     ],
     "tls_san_patterns": [
       "management.us-east-1.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "prod.download.desktop.kiro.dev",
@@ -2434,15 +2363,15 @@
     ],
     "notes": "Kiro IDE and CLI automatic update downloads.",
     "cidr_ranges": [
-      "3.168.51.128/32",
-      "3.168.51.19/32",
-      "3.168.51.23/32",
-      "3.168.51.35/32"
+      "18.67.76.127/32",
+      "18.67.76.14/32",
+      "18.67.76.46/32",
+      "18.67.76.52/32"
     ],
     "tls_san_patterns": [
       "prod.download.desktop.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "prod.us-east-1.auth.desktop.kiro.dev",
@@ -2471,7 +2400,7 @@
     "tls_san_patterns": [
       "prod.us-east-1.auth.desktop.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "runtime.us-east-1.kiro.dev",
@@ -2492,19 +2421,17 @@
     ],
     "notes": "Kiro runtime inference service endpoint for us-east-1.",
     "cidr_ranges": [
-      "18.204.72.124/32",
-      "184.197.148.94/32",
-      "3.232.216.123/32",
-      "32.193.31.233/32",
-      "34.206.101.235/32",
-      "44.205.57.112/32",
-      "52.5.115.221/32",
-      "52.6.55.18/32"
+      "174.129.35.236/32",
+      "184.73.199.185/32",
+      "32.200.218.238/32",
+      "35.153.233.37/32",
+      "35.169.65.216/32",
+      "52.201.154.92/32"
     ],
     "tls_san_patterns": [
       "runtime.us-east-1.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "telemetry.us-east-1.kiro.dev",
@@ -2525,19 +2452,19 @@
     ],
     "notes": "Kiro telemetry endpoint for us-east-1.",
     "cidr_ranges": [
-      "100.49.6.125/32",
-      "100.57.7.135/32",
-      "3.217.16.216/32",
-      "34.234.20.107/32",
-      "44.217.187.143/32",
-      "44.217.199.12/32",
-      "52.21.36.120/32",
-      "52.5.145.175/32"
+      "107.22.222.238/32",
+      "18.208.17.64/32",
+      "184.192.246.11/32",
+      "32.201.218.199/32",
+      "34.236.124.118/32",
+      "54.157.38.185/32",
+      "98.87.105.134/32",
+      "98.94.206.135/32"
     ],
     "tls_san_patterns": [
       "telemetry.us-east-1.kiro.dev"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "inference-api.nousresearch.com",
@@ -2572,7 +2499,7 @@
       "*.nousresearch.com",
       "nousresearch.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "portal.nousresearch.com",
@@ -2594,13 +2521,13 @@
     ],
     "notes": "Nous Research Portal OAuth login, subscription management, and Tool Gateway hub for hermes-agent.",
     "cidr_ranges": [
-      "66.33.60.129/32",
-      "76.76.21.22/32"
+      "66.33.60.130/32",
+      "76.76.21.61/32"
     ],
     "tls_san_patterns": [
       "portal.nousresearch.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.openai.com",
@@ -2630,7 +2557,7 @@
       "*.api.openai.com",
       "api.openai.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "auth.openai.com",
@@ -2682,7 +2609,7 @@
     "tls_san_patterns": [
       "auth0.openai.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "chat.openai.com",
@@ -2712,7 +2639,7 @@
       "*.chat.openai.com",
       "chat.openai.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "chatgpt.com",
@@ -2838,7 +2765,7 @@
       "*.platform.openai.com",
       "platform.openai.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "opencode.ai",
@@ -2866,11 +2793,10 @@
       "2606:4700::6812:b42/128"
     ],
     "tls_san_patterns": [
-      "*.eval.opencode.ai",
-      "eval.opencode.ai",
+      "docs.opencode.ai",
       "opencode.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "eu.openrouter.ai",
@@ -2904,7 +2830,7 @@
       "*.openrouter.ai",
       "openrouter.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "openrouter.ai",
@@ -2932,10 +2858,11 @@
       "2606:4700::6812:373/128"
     ],
     "tls_san_patterns": [
+      "*.provider-dashboard.openrouter.ai",
       "openrouter.ai",
-      "probe.internal.openrouter.ai"
+      "provider-dashboard.openrouter.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "us.openrouter.ai",
@@ -2969,7 +2896,7 @@
       "*.openrouter.ai",
       "openrouter.ai"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "ampcode.com",
@@ -2996,7 +2923,7 @@
     "tls_san_patterns": [
       "ampcode.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "api.ampcode.com",
@@ -3044,7 +2971,7 @@
     "tls_san_patterns": [
       "auth.ampcode.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "onamp.dev",
@@ -3091,7 +3018,7 @@
       "*.sourcegraph.com",
       "sourcegraph.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "static.ampcode.com",
@@ -3117,7 +3044,7 @@
     "tls_san_patterns": [
       "static.ampcode.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   },
   {
     "host_pattern": "tunnel.ampcode.com",
@@ -3143,6 +3070,6 @@
     "tls_san_patterns": [
       "tunnel.ampcode.com"
     ],
-    "last_resolved_at": "2026-12-11T22:47:52Z"
+    "last_resolved_at": "2026-12-26T12:20:00Z"
   }
 ]
